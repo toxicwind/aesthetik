@@ -1,0 +1,34 @@
+{
+  // aesthetik look/presets — JSONC: comments + trailing commas allowed, edit directly.
+  // Each preset = a "fluxling" rewriter voice: same content, rendered in another
+  // publisher/aesthetic. `lua` names the rewriter script in lua/<name>.lua.
+  "server": {
+    "port": 25270,
+    "host": "0.0.0.0",
+    "stateDir": "/home/toxic/.local/state/aesthetik", // on-disk store: pages/ + index.json
+    "cron": null
+  },
+  "theme": {
+    "dark": true,
+    "bg": "#0a0e14",
+    "fg": "#c9d1d9",
+    "accent": "#58a6ff",
+    "muted": "#4d5566",
+    "font": "ui-monospace, JetBrains Mono, Fira Code, monospace"
+  },
+  "presets": {
+    // substack: long-form serif essay voice, generous leading, no mono except code
+    // prompt: fluxling voice prompt (single source; rewrite.ts reads it from here). Copied verbatim from rewrite.ts PROMPTS.
+    "substack": { "lua": "substack", "name": "substack", "serif": true, "uppercaseHeaders": false, "accent": "#e06c75", "prompt": "Rewrite the following markdown as a serif essay in Substack voice: flowing paragraphs, a reflective first-person narrator, every fact, number, name, link and code block preserved exactly, markdown headings/lists/tables kept. Output ONLY the rewritten markdown, nothing else." },
+    // reddit: threaded compact, vote-tinted meta
+    "reddit": { "lua": "reddit", "name": "reddit", "serif": false, "uppercaseHeaders": false, "accent": "#ff4500", "prompt": "Rewrite the following markdown in a direct reddit voice: casual, plain-spoken, short paragraphs, every fact, number, name and link preserved exactly, markdown structure kept. Output ONLY the rewritten markdown, nothing else." },
+    // gwern: clinical-but-warm dark minimal, mathy, footnote-heavy
+    "gwern": { "lua": "gwern", "name": "gwern.net", "serif": true, "uppercaseHeaders": false, "accent": "#7a8bff", "footnotes": true, "prompt": "Rewrite the following markdown in a clinical minimal voice (Gwern.net style): precise, terse, dense sentences, footnote-style asides only where needed, every fact, number, name, link and code block preserved exactly. Output ONLY the rewritten markdown, nothing else." },
+    // wowhead: maximal item-database voice — structure from fluxling completions, Lua is feeder only
+    "wowhead": { "lua": "wowhead", "name": "wowhead-db", "serif": false, "uppercaseHeaders": true, "accent": "#ffd100", "prompt": "Rewrite the following markdown as a maximal Wowhead-style item database page for Dune: Awakening augments: open with a database title and one intro paragraph giving entry counts, then a Farm first list of S/A-tier targets, then per-category sections (Melee, Ranged, Armor / garment, Shield, Power pack, Old baselines) each with a markdown table (Augment | DB id | Tier | Grade 5 effects | vs old) sorted by tier S-to-C then name, followed by one verdict bullet per augment, and a Notes section with sources at the end. Every fact, number, name, DB id and link preserved exactly, no invented stats, markdown headings/tables/lists kept. Output ONLY the rewritten markdown, nothing else." },
+    // dune-visual: deterministic SVG charts generated in Lua from JSON data (format=json).
+    // prompt: null = explicitly inert — rewrite is SKIPPED for this preset (rewriteStatus "skipped"),
+    // replacing the old inert identity prompt string in rewrite.ts PROMPTS. Boot gate accepts null as explicit.
+    "dune-visual": { "lua": "dune-visual", "name": "dune-visual", "serif": false, "uppercaseHeaders": true, "accent": "#ffd100", "prompt": null }
+  }
+}

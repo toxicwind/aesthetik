@@ -1,0 +1,34 @@
+{
+  "name": "aesthetik",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "aesthetik — on-demand hosted aesthetic page-mint + gallery. POST content (md/code/diff/json/table) → a permanent /p/<slug> page; gallery at /. JSONC look, Lua renderers + fluxling rewriter presets.",
+  "license": "MIT",
+  "engines": {
+    "bun": ">=1.4.6"
+  },
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "mint": "bun run bin/aesthetik.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@flux/fluxling": "file:../../../flux/product/fluxling",
+    "fengari": "^0.1.4",
+    "zod": "^4.5.0-canary.20260828T171753"
+  },
+  "keywords": [
+    "aesthetic",
+    "pages",
+    "gallery",
+    "lua",
+    "jsonc",
+    "fluxling",
+    "md-to-html"
+  ],
+  "devDependencies": {
+    "vitest": "^5.2.0-beta.1"
+  }
+}
