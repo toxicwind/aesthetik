@@ -28,6 +28,8 @@ import { render } from "./render.ts";
 import { routerInfo } from "./rewrite.ts";
 import { initStore, savePage, listPages, getPage, deletePage, listSites, saveSite, getSiteFile, deleteSite, type Page, type PageMeta, type SiteFile } from "./store.ts";
 import { loadConfig, resolvePreset } from "./config.ts";
+import { renderRootDashboard } from "./dashboard.ts";
+import { generateSiteHtml, probePensHealth } from "./site-gen.ts";
 import { appendFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -124,56 +126,18 @@ const server = Bun.serve({
       // gallery index
       if (p === "/" && method === "GET") {
         const allPages = listPages();
-        const q = (url.searchParams.get("q") ?? "").toLowerCase();
-        const presetFilter = url.searchParams.get("preset") ?? "";
-        const pages = allPages.filter((pg) => (!q || pg.title.toLowerCase().includes(q) || pg.slug.includes(q)) && (!presetFilter || pg.preset === presetFilter));
-        const byPreset: Record<string, number> = {};
-        for (const pg of allPages) byPreset[pg.preset] = (byPreset[pg.preset] ?? 0) + 1;
-        const stats = Object.entries(byPreset).map(([k, v]) => `${escapeHtml(k)} ${v}`).join(" · ") || "none";
+        const allSites = listSites();
         const ri = routerInfo();
-        const rows = pages.map((pg) => `<li data-preset="${escapeHtml(pg.preset)}" data-title="${escapeHtml(pg.title.toLowerCase())}"><a href="/p/${escapeHtml(pg.slug)}">${escapeHtml(pg.title)}</a> <span class="meta">${pg.format} · ${pg.preset} · ${pg.mintedAt}</span> <button class="del" data-slug="${escapeHtml(pg.slug)}">delete</button></li>`).join("");
-        done(200, `gallery ${pages.length} pages`);
-        const dashStyle = `<style>.bar{color:${cfg.theme.muted};font-size:12px;margin:8px 0 18px}.stats{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;padding:12px 14px;border:1px solid #30363d;border-radius:10px;background:rgba(255,255,255,.03)}.stat b{display:block;font-size:20px;color:${cfg.theme.accent}}.stat span{font-size:11px;color:${cfg.theme.muted};text-transform:uppercase;letter-spacing:1px}form.mint{border:1px solid #30363d;border-radius:10px;padding:14px;margin:18px 0;background:rgba(255,255,255,.02)}form.mint h2{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${cfg.theme.accent};margin:0 0 10px}form.mint input,form.mint select,form.mint textarea{width:100%;box-sizing:border-box;background:#0d1117;color:${cfg.theme.fg};border:1px solid #30363d;border-radius:6px;padding:8px;margin:0 0 8px;font:inherit;font-size:13px}form.mint textarea{min-height:140px;font-family:ui-monospace,monospace}form.mint .row{display:flex;gap:8px}form.mint button{background:${cfg.theme.accent};color:#0a0e14;border:0;border-radius:6px;padding:8px 16px;font-weight:700;cursor:pointer}form.mint button:hover{opacity:.85}#mint-result{font-size:12px;color:${cfg.theme.muted};margin-top:8px}.filters{display:flex;gap:8px;margin:14px 0}.filters input,.filters select{background:#0d1117;color:${cfg.theme.fg};border:1px solid #30363d;border-radius:6px;padding:7px;font:inherit;font-size:13px}.del{background:none;border:1px solid #30363d;color:${cfg.theme.muted};border-radius:5px;font-size:11px;padding:2px 8px;cursor:pointer;margin-left:8px}.del:hover{color:#ff7b72;border-color:#ff7b72}</style>`;
-        const dashScript = `<script>
-document.getElementById('mint-form').addEventListener('submit', async function (e) {
-  e.preventDefault();
-  var out = document.getElementById('mint-result');
-  out.textContent = 'minting…';
-  var body = {
-    source: document.getElementById('f-source').value,
-    format: document.getElementById('f-format').value,
-    title: document.getElementById('f-title').value || 'minted page',
-    preset: document.getElementById('f-preset').value,
-    slug: document.getElementById('f-slug').value || undefined,
-    update: document.getElementById('f-update').checked,
-    ttlMs: parseInt(document.getElementById('f-ttl').value || '300000', 10),
-  };
-  try {
-    var r = await fetch('/mint', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-    var j = await r.json();
-    out.innerHTML = j.ok ? ('minted: <a href="' + j.url + '">' + j.url + '</a> · preset ' + j.preset + ' · model ' + j.model) : ('error: ' + (j.error || r.status));
-    if (j.ok) setTimeout(function () { location.reload(); }, 600);
-  } catch (err) { out.textContent = 'error: ' + err; }
-});
-function applyFilter() {
-  var q = document.getElementById('filter-q').value.toLowerCase();
-  var pr = document.getElementById('filter-preset').value;
-  document.querySelectorAll('.gallery li[data-title]').forEach(function (li) {
-    var ok = (!q || li.dataset.title.indexOf(q) >= 0) && (!pr || li.dataset.preset === pr);
-    li.style.display = ok ? '' : 'none';
-  });
-}
-document.getElementById('filter-q').addEventListener('input', applyFilter);
-document.getElementById('filter-preset').addEventListener('change', applyFilter);
-document.querySelectorAll('.del').forEach(function (b) {
-  b.addEventListener('click', async function () {
-    if (!confirm('delete ' + b.dataset.slug + '?')) return;
-    await fetch('/p/' + b.dataset.slug, { method: 'DELETE' });
-    location.reload();
-  });
-});
-</script>`;
-        return html(`<!doctype html><html><head><meta charset="utf8"><title>aesthetik — dashboard</title>${style(cfg)}${dashStyle}</head><body><div class="wrap"><h1>aesthetik <span class="dim">— dashboard</span></h1><div class="stats"><div class="stat"><b>${pages.length}</b><span>pages</span></div><div class="stat"><b>${escapeHtml(stats)}</b><span>by preset</span></div><div class="stat"><b>${ri.enabled ? "on" : "off"}</b><span>fluxling rewrite · ${escapeHtml(ri.model)}</span></div><div class="stat"><b>${PORT}</b><span>port</span></div></div><form class="mint" id="mint-form"><h2>mint a page</h2><input id="f-title" placeholder="title"><div class="row"><select id="f-format"><option value="md">md</option><option value="code">code</option><option value="diff">diff</option><option value="json">json</option><option value="table">table</option><option value="live">live (source = URL)</option></select><select id="f-preset"><option value="reddit">reddit</option><option value="gwern">gwern</option><option value="substack">substack</option><option value="wowhead">wowhead</option></select><input id="f-slug" placeholder="slug (optional)"><input id="f-ttl" placeholder="live ttl ms (300000)" style="width:150px"><label style="font-size:12px;color:var(--muted,#4d5566)"><input type="checkbox" id="f-update" style="width:auto"> update if slug exists</label></div><textarea id="f-source" placeholder="source… (for live: an http(s) URL)"></textarea><button type="submit">mint</button><div id="mint-result"></div></form><div class="filters"><input id="filter-q" placeholder="filter by title…"><select id="filter-preset"><option value="">all presets</option><option value="reddit">reddit</option><option value="gwern">gwern</option><option value="substack">substack</option><option value="wowhead">wowhead</option></select></div><ul class="gallery">${rows || "<li class='empty'>no pages minted yet</li>"}</ul></div>${dashScript}</body></html>`);
+        done(200, `studio ${allPages.length} pages ${allSites.length} sites`);
+        return html(renderRootDashboard({ cfg, pages: allPages, sites: allSites, router: ri, port: PORT }));
+      }
+      // live core pens service health proxy (CORS-free for /s/<slug>/ dashboards)
+      if (p === "/api/pens-health" && method === "GET") {
+        const report = await probePensHealth();
+        done(200, `pens-health ${report.services.filter((s) => s.ok).length}/${report.services.length}`);
+        return new Response(JSON.stringify(report), {
+          headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "cache-control": "no-store" },
+        });
       }
       // health
       if (p === "/health") { const all = listPages(); const live = all.filter((x) => x.format === "live"); done(200); return Response.json({ ok: true, port: PORT, rewrite: routerInfo(), live: { pages: live.length, stale: live.filter(isStale).length }, sites: listSites().length }); }
@@ -216,6 +180,50 @@ document.querySelectorAll('.del').forEach(function (b) {
           done(400);
           return Response.json({ ok: false, error: String(e).slice(0, 300) }, { status: 400 });
         }
+      }
+      // autonomous interactive site generation (aesthetik -> @flux/fluxling -> mimetite)
+      if (p === "/site/generate" && method === "POST") {
+        const body = await req.json();
+        const title = typeof body.title === "string" && body.title.trim() ? body.title.trim() : "generated site";
+        const slugs = listSites().map((s) => s.slug);
+        const slug = typeof body.slug === "string" && body.slug.trim() ? slugify(body.slug.trim(), []) : slugify(title, slugs);
+        if (slugs.includes(slug) && body.update === false) {
+          done(409);
+          return Response.json({ ok: false, error: `site '${slug}' exists; pass update=true`, existing: `/s/${slug}/` }, { status: 409 });
+        }
+        const gen = await generateSiteHtml({
+          slug,
+          title,
+          prompt: typeof body.prompt === "string" ? body.prompt : undefined,
+          source: typeof body.source === "string" ? body.source : undefined,
+          data: body.data && typeof body.data === "object" ? body.data : undefined,
+          model: typeof body.model === "string" ? body.model : undefined,
+          models: Array.isArray(body.models) ? body.models.filter((m: unknown) => typeof m === "string") : undefined,
+          update: body.update !== false,
+          deterministic: body.deterministic === true,
+        });
+        const files: SiteFile[] = [{
+          path: "index.html",
+          contentType: "text/html; charset=utf-8",
+          dataBase64: Buffer.from(gen.html, "utf8").toString("base64"),
+        }];
+        const meta = saveSite(slug, title, files);
+        announceSquawk("site", title, slug, `/s/${slug}/`, `gen=${gen.genStatus}${gen.genModel ? " · " + gen.genModel : ""}`);
+        done(200, `site-gen slug=${slug} status=${gen.genStatus} bytes=${meta.totalBytes} ms=${gen.genLatencyMs}`);
+        return Response.json({
+          ok: true,
+          slug,
+          url: `/s/${slug}/`,
+          title,
+          fileCount: meta.fileCount,
+          totalBytes: meta.totalBytes,
+          updated: slugs.includes(slug),
+          genStatus: gen.genStatus,
+          genModel: gen.genModel,
+          genError: gen.genError,
+          genLatencyMs: gen.genLatencyMs,
+          chainAttempted: gen.chainAttempted,
+        });
       }
       // serve static site files (SPA fallback to index.html)
       if (p.startsWith("/s/") && method === "GET") {
@@ -293,7 +301,7 @@ document.querySelectorAll('.del').forEach(function (b) {
         return Response.json({ ok, slug });
       }
       done(404);
-      return new Response("aesthetik: POST /mint · POST /site · GET / gallery · GET /sites · GET /s/<slug>/… · GET /p/<slug> · GET /export/<slug>.html", { status: 404 });
+      return new Response("aesthetik: POST /mint · POST /site · POST /site/generate · GET /api/pens-health · GET / studio · GET /sites · GET /s/<slug>/… · GET /p/<slug> · GET /export/<slug>.html", { status: 404 });
     } catch (e) {
       const ms = Math.round(performance.now() - t0);
       log(`ERROR ${method} ${p} (${ms}ms): ${e}`);
