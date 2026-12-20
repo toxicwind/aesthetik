@@ -75,7 +75,7 @@ function rewriteEnabled() {
 export function modelChain(): string[] {
 	if (process.env.AESTHETIK_MODEL) return [process.env.AESTHETIK_MODEL];
 	if (process.env.AESTHETIK_MODELS) return process.env.AESTHETIK_MODELS.split(",").map((s) => s.trim()).filter(Boolean);
-	return ["muse-ember-1.1", "openai/gpt-oss-120b"];
+	return ["openai/gpt-oss-120b", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"];
 }
 /** Chain ordered by proven success latency (fast path hot); unknown models keep config order. */
 export function orderedChain(chain: string[] = modelChain()): string[] {
