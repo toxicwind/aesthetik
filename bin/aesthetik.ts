@@ -1,22 +1,55 @@
 #!/usr/bin/env bun
 /**
- * aesthetik CLI — mint a page against the running daemon.
+ * aesthetik CLI — mint pages and manage static sites against the running daemon.
  *
- *   aesthetik post <file-or-stdin> [--format md|code|diff|json|table|live] [--preset reddit|gwern|substack|wowhead|dune-visual] [--title "..."] [--slug ...] [--update]
- *   aesthetik mint-folder DIR [--preset ..] [--slug-prefix ..]  # batch-mint every .md in DIR plus an index page
- *   aesthetik site DIR [--slug ..] [--title ..]  # deploy a built static site (Vite/Svelte dist) → /s/<slug>/
- *   aesthetik list              # gallery pages (JSON, via GET /pages)
- *   aesthetik export <slug>      # print standalone html URL
+ *   aesthetik post <file-or-stdin> [--format md|code|diff|json|table|html|live] [--preset reddit|gwern|substack|wowhead|dune-visual] [--title "..."] [--slug ...] [--update]
+ *   aesthetik mint-folder DIR [--preset ..] [--slug-prefix ..]
+ *   aesthetik site DIR [--slug ..] [--title ..]
+ *   aesthetik sites
+ *   aesthetik list
+ *   aesthetik delete <slug>
+ *   aesthetik site-delete <slug>
+ *   aesthetik export <slug>
  *   aesthetik health
- *
- * Agent hook: shell out to this (or expose via MCP). Defaults: format=md,
- * preset=reddit (default), title=basename.
+ *   aesthetik mcp
  */
 import { readFileSync, readdirSync } from "node:fs";
 
 const PORT = process.env.AESTHETIK_PORT ?? "25270";
 const HOST = process.env.AESTHETIK_HOST ?? "127.0.0.1";
 const BASE = `http://${HOST}:${PORT}`;
+
+const MIME_BY_EXT: Record<string, string> = {
+  html: "text/html; charset=utf-8",
+  htm: "text/html; charset=utf-8",
+  js: "text/javascript; charset=utf-8",
+  mjs: "text/javascript; charset=utf-8",
+  css: "text/css; charset=utf-8",
+  json: "application/json; charset=utf-8",
+  svg: "image/svg+xml",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  gif: "image/gif",
+  webp: "image/webp",
+  avif: "image/avif",
+  ico: "image/x-icon",
+  woff: "font/woff",
+  woff2: "font/woff2",
+  ttf: "font/ttf",
+  otf: "font/otf",
+  txt: "text/plain; charset=utf-8",
+  md: "text/markdown; charset=utf-8",
+  csv: "text/csv; charset=utf-8",
+  xml: "application/xml; charset=utf-8",
+  wasm: "application/wasm",
+  map: "application/json",
+};
+
+function inferMime(relPath: string): string {
+  const ext = relPath.split(".").pop()?.toLowerCase() ?? "";
+  return MIME_BY_EXT[ext] ?? "application/octet-stream";
+}
 
 const args = process.argv.slice(2);
 const cmd = args[0] ?? "help";
@@ -27,7 +60,6 @@ async function main() {
       const rest = args.slice(1);
       const flags: Record<string, string> = {};
       let path = "-";
-      // robust: --flag value OR --flag=value; first non-flag token = path
       for (let i = 0; i < rest.length; i++) {
         const a = rest[i];
         const m = a.match(/^--([a-z-]+)(?:=(.*))?$/);
@@ -93,8 +125,27 @@ async function main() {
       break;
     }
     case "list": { const res = await fetch(BASE + "/pages"); console.log(await res.text()); break; }
+    case "sites": { const res = await fetch(BASE + "/sites?format=json"); console.log(await res.text()); break; }
+    case "delete": {
+      const slug = args[1];
+      if (!slug) { console.error("FAIL: delete needs a slug"); process.exit(1); }
+      const res = await fetch(BASE + "/p/" + encodeURIComponent(slug), { method: "DELETE" });
+      console.log(await res.text());
+      break;
+    }
+    case "site-delete": {
+      const slug = args[1];
+      if (!slug) { console.error("FAIL: site-delete needs a slug"); process.exit(1); }
+      const res = await fetch(BASE + "/s/" + encodeURIComponent(slug), { method: "DELETE" });
+      console.log(await res.text());
+      break;
+    }
     case "health": { const res = await fetch(BASE + "/health"); console.log(await res.text()); break; }
-    case "export": { console.log(`${BASE}/export/${args[1]}.html`); break; }
+    case "export": {
+      if (!args[1]) { console.error("FAIL: export needs a slug"); process.exit(1); }
+      console.log(`${BASE}/export/${args[1]}.html`);
+      break;
+    }
     case "mcp": {
       const { spawn } = await import("node:child_process");
       const { fileURLToPath } = await import("node:url");
@@ -103,7 +154,6 @@ async function main() {
       process.exit(await new Promise((r) => child.on("exit", r)));
     }
     case "site": {
-      // aesthetik site DIR [--slug ..] [--title ..] — deploy a built static site (Vite/Svelte dist)
       const rest = args.slice(1);
       const flags: Record<string, string> = {};
       let dir = "";
@@ -122,7 +172,7 @@ async function main() {
         for (const e of readdirSync(d, { withFileTypes: true })) {
           const r = rel ? rel + "/" + e.name : e.name;
           if (e.isDirectory()) walk(d + "/" + e.name, r);
-          else if (e.isFile()) files.push({ path: r, contentType: "application/octet-stream", dataBase64: readFileSync(d + "/" + e.name).toString("base64") });
+          else if (e.isFile()) files.push({ path: r, contentType: inferMime(r), dataBase64: readFileSync(d + "/" + e.name).toString("base64") });
         }
       };
       walk(dir, "");
@@ -135,7 +185,7 @@ async function main() {
       break;
     }
     default:
-      console.log("aesthetik — on-demand aesthetic page-mint\n\n  post FILE [--format md|code|diff|json|table|live] [--preset reddit|gwern|substack|wowhead|dune-visual] [--title ..] [--slug ..] [--update]\n  mint-folder DIR [--preset ..] [--slug-prefix ..]\n  site DIR [--slug ..] [--title ..]\n  list | health | export SLUG | mcp\n\nAgent hook: aesthetik post FILE --preset reddit → hosted /p/SLUG (or `aesthetik mcp` for MCP clients)");
+      console.log("aesthetik — on-demand aesthetic page-mint & static site host\n\n  post FILE [--format md|code|diff|json|table|html|live] [--preset reddit|gwern|substack|wowhead|dune-visual] [--title ..] [--slug ..] [--update]\n  mint-folder DIR [--preset ..] [--slug-prefix ..]\n  site DIR [--slug ..] [--title ..]\n  sites | list | delete SLUG | site-delete SLUG | health | export SLUG | mcp\n\nAgent hook: aesthetik post FILE --preset reddit → hosted /p/SLUG (or `aesthetik mcp` for MCP clients)");
   }
 }
 main().catch((e) => { console.error(String(e)); process.exit(1); });

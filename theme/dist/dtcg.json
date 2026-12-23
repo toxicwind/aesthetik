@@ -1,0 +1,159 @@
+{
+  "$description": "pens mainline tokens (source: control-plane/product/pens-dashboard/src/index.css)",
+  "color": {
+    "background": {
+      "$value": "#0b0e14",
+      "$type": "color"
+    },
+    "foreground": {
+      "$value": "#e5e7eb",
+      "$type": "color"
+    },
+    "card": {
+      "$value": "#121826",
+      "$type": "color"
+    },
+    "card-foreground": {
+      "$value": "#e5e7eb",
+      "$type": "color"
+    },
+    "popover": {
+      "$value": "#121826",
+      "$type": "color"
+    },
+    "popover-foreground": {
+      "$value": "#e5e7eb",
+      "$type": "color"
+    },
+    "primary": {
+      "$value": "#5ad1c4",
+      "$type": "color"
+    },
+    "primary-foreground": {
+      "$value": "#0b0e14",
+      "$type": "color"
+    },
+    "secondary": {
+      "$value": "#151c28",
+      "$type": "color"
+    },
+    "secondary-foreground": {
+      "$value": "#c9d1d9",
+      "$type": "color"
+    },
+    "muted": {
+      "$value": "#141a24",
+      "$type": "color"
+    },
+    "muted-foreground": {
+      "$value": "#808998",
+      "$type": "color"
+    },
+    "aesthetik-muted": {
+      "$value": "#4d5566",
+      "$type": "color"
+    },
+    "accent": {
+      "$value": "#182232",
+      "$type": "color"
+    },
+    "accent-foreground": {
+      "$value": "#e6edf3",
+      "$type": "color"
+    },
+    "destructive": {
+      "$value": "#f87171",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "#1f2937",
+      "$type": "color"
+    },
+    "input": {
+      "$value": "#1f2937",
+      "$type": "color"
+    },
+    "ring": {
+      "$value": "#5ad1c4",
+      "$type": "color"
+    },
+    "sidebar": {
+      "$value": "#0f1522",
+      "$type": "color"
+    },
+    "sidebar-foreground": {
+      "$value": "#e5e7eb",
+      "$type": "color"
+    },
+    "sidebar-primary": {
+      "$value": "#5ad1c4",
+      "$type": "color"
+    },
+    "sidebar-primary-foreground": {
+      "$value": "#0b0e14",
+      "$type": "color"
+    },
+    "sidebar-accent": {
+      "$value": "#151d2b",
+      "$type": "color"
+    },
+    "sidebar-accent-foreground": {
+      "$value": "#e6edf3",
+      "$type": "color"
+    },
+    "sidebar-border": {
+      "$value": "#1f2937",
+      "$type": "color"
+    },
+    "sidebar-ring": {
+      "$value": "#5ad1c4",
+      "$type": "color"
+    },
+    "success": {
+      "$value": "#3fb950",
+      "$type": "color"
+    },
+    "warning": {
+      "$value": "#e8a13a",
+      "$type": "color"
+    },
+    "info": {
+      "$value": "#5ad1c4",
+      "$type": "color"
+    },
+    "chart-1": {
+      "$value": "#5ad1c4",
+      "$type": "color"
+    },
+    "chart-2": {
+      "$value": "#3fb950",
+      "$type": "color"
+    },
+    "chart-3": {
+      "$value": "#d29922",
+      "$type": "color"
+    },
+    "chart-4": {
+      "$value": "#a371f7",
+      "$type": "color"
+    },
+    "chart-5": {
+      "$value": "#f85149",
+      "$type": "color"
+    }
+  },
+  "radius": {
+    "base": {
+      "$value": "0.5rem",
+      "$type": "dimension"
+    },
+    "card": {
+      "$value": "10px",
+      "$type": "dimension"
+    },
+    "pill": {
+      "$value": "7px",
+      "$type": "dimension"
+    }
+  }
+}

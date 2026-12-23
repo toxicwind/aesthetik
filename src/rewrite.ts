@@ -42,6 +42,8 @@ import { resolvePreset, type AesthetikConfig } from "./config.ts";
 
 const BREAKER_THRESHOLD = 3;
 const BREAKER_COOLDOWN_MS = 30_000;
+const BREAKER_MAX_COOLDOWN_MS = 300_000;
+const PROBE_LEASE_MS = 50_000;
 /** Total rewrite budget across both rounds; env AESTHETIK_REWRITE_DEADLINE_MS overrides (read per call). */
 function rewriteDeadlineMs(): number {
 	const env = Number(process.env.AESTHETIK_REWRITE_DEADLINE_MS);
@@ -58,7 +60,8 @@ let pickedModel = "";
 let warnedNoKey = false;
 let winnersSeeded = false;
 const metrics = { ok: 0, failed: 0, skipped: 0, breakerSkips: 0 };
-const breakers = new Map<string, { failures: number; openedAt: number }>();
+type BreakerState = { failures: number; openedAt: number; cooldownMs: number; probeInFlight: boolean; probeUntil: number };
+const breakers = new Map<string, BreakerState>();
 const latency = new Map<string, { ewmaMs: number; samples: number; lastMs: number }>();
 const successEwma = new Map<string, { ewmaMs: number; samples: number }>();
 let inFlight = 0;
@@ -77,24 +80,57 @@ export function modelChain(): string[] {
 	if (process.env.AESTHETIK_MODELS) return process.env.AESTHETIK_MODELS.split(",").map((s) => s.trim()).filter(Boolean);
 	return ["openai/gpt-oss-120b", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"];
 }
-/** Chain ordered by proven success latency (fast path hot); unknown models keep config order. */
+/** Chain ordered by breaker readiness first, then proven success latency (fast path hot); unknown models keep config order. */
 export function orderedChain(chain: string[] = modelChain()): string[] {
-	return [...chain].sort((a, b) => (successEwma.get(a)?.ewmaMs ?? Infinity) - (successEwma.get(b)?.ewmaMs ?? Infinity));
+	return [...chain].sort((a, b) => {
+		const oa = breakerOpen(a) ? 1 : 0;
+		const ob = breakerOpen(b) ? 1 : 0;
+		if (oa !== ob) return oa - ob;
+		return (successEwma.get(a)?.ewmaMs ?? Infinity) - (successEwma.get(b)?.ewmaMs ?? Infinity);
+	});
 }
 function envKey(): string | undefined {
 	return process.env.PENS_ROUTER_API_KEY ?? process.env.FREEINFERENCE_API_KEY ?? process.env.AESTHETIK_ROUTER_API_KEY;
 }
-function breakerOpen(model: string): boolean {
+function breakerCooldownMs(failures: number): number {
+	const exp = Math.max(0, failures - BREAKER_THRESHOLD);
+	return Math.min(BREAKER_MAX_COOLDOWN_MS, BREAKER_COOLDOWN_MS * (2 ** exp));
+}
+function breakerOpen(model: string, now = Date.now()): boolean {
 	const b = breakers.get(model);
-	return !!b && b.failures >= BREAKER_THRESHOLD && Date.now() - b.openedAt < BREAKER_COOLDOWN_MS;
+	if (!b || b.failures < BREAKER_THRESHOLD) return false;
+	if (b.probeInFlight && b.probeUntil <= now) {
+		b.probeInFlight = false;
+		b.probeUntil = 0;
+	}
+	if (now - b.openedAt < b.cooldownMs) return true;
+	return b.probeInFlight && b.probeUntil > now;
+}
+function acquireProbe(model: string, now = Date.now()): boolean {
+	const b = breakers.get(model);
+	if (!b || b.failures < BREAKER_THRESHOLD) return true;
+	if (b.probeInFlight && b.probeUntil <= now) {
+		b.probeInFlight = false;
+		b.probeUntil = 0;
+	}
+	if (now - b.openedAt < b.cooldownMs) return false;
+	if (b.probeInFlight) return false;
+	b.probeInFlight = true;
+	b.probeUntil = now + PROBE_LEASE_MS;
+	return true;
 }
 function recordSuccess(model: string) {
 	breakers.delete(model);
 }
 function recordFailure(model: string) {
-	const b = breakers.get(model) ?? { failures: 0, openedAt: 0 };
+	const b = breakers.get(model) ?? { failures: 0, openedAt: 0, cooldownMs: BREAKER_COOLDOWN_MS, probeInFlight: false, probeUntil: 0 };
 	b.failures++;
-	if (b.failures >= BREAKER_THRESHOLD) b.openedAt = Date.now();
+	b.probeInFlight = false;
+	b.probeUntil = 0;
+	if (b.failures >= BREAKER_THRESHOLD) {
+		b.openedAt = Date.now();
+		b.cooldownMs = breakerCooldownMs(b.failures);
+	}
 	breakers.set(model, b);
 }
 function stateDir() {
@@ -224,9 +260,9 @@ export async function rewriteSource(spec: any, cfg: AesthetikConfig) {
 			console.error("[aesthetik] rewrite: no router key (env/kryptos), sending unauthenticated");
 		}
 		const chain = orderedChain().filter((m) => {
-			if (breakerOpen(m)) {
+			if (breakerOpen(m) || !acquireProbe(m)) {
 				metrics.breakerSkips++;
-				console.error(`[aesthetik] rewrite breaker open, skipping model=${m}`);
+				console.error(`[aesthetik] rewrite breaker open/probe-in-flight, skipping model=${m}`);
 				return false;
 			}
 			return true;
@@ -257,7 +293,7 @@ export async function rewriteSource(spec: any, cfg: AesthetikConfig) {
 							{ role: "system", content: prompt },
 							{ role: "user", content: spec.title + "\n\n" + spec.source },
 						],
-						key: key ?? "aesthetik-local",
+						key: key,
 						timeoutFor: attemptTimeoutMs,
 						maxTokens: 8000,
 						temperature: 0.3,

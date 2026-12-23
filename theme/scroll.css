@@ -1,0 +1,72 @@
+/* aesthetik hybrid Apple-style scroll primitives (CSS-first, zero JS scroll listeners) */
+.ak-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--ak-teal, #5ad1c4);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 50;
+}
+
+/* Sticky stage pattern: tall outer section, sticky inner viewport (never GSAP pin:true) */
+.ak-sticky-stage {
+  position: relative;
+  min-height: 200vh;
+}
+.ak-sticky-viewport {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Progressive enhancement with native CSS Scroll-Driven Animations */
+@supports (animation-timeline: scroll()) {
+  @keyframes ak-grow-x {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .ak-progress {
+    animation: ak-grow-x linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @keyframes ak-rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .ak-reveal {
+    animation: ak-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 35%;
+  }
+}
+
+/* IntersectionObserver fallback state for browsers without view() timelines */
+.ak-reveal[data-ak-io="pending"] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.ak-reveal[data-ak-io="shown"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-progress { display: none; }
+  .ak-reveal, .ak-reveal[data-ak-io] {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

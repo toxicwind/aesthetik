@@ -1,0 +1,20 @@
+{
+  "name": "pens-mainline",
+  "bg": "#0b0e14",
+  "surface": "#121826",
+  "sidebar": "#0f1522",
+  "border": "#1f2937",
+  "fg": "#e5e7eb",
+  "muted": "#808998",
+  "accent": "#5ad1c4",
+  "ok": "#3fb950",
+  "warn": "#e8a13a",
+  "err": "#f87171",
+  "charts": {
+    "chart-1": "#5ad1c4",
+    "chart-2": "#3fb950",
+    "chart-3": "#d29922",
+    "chart-4": "#a371f7",
+    "chart-5": "#f85149"
+  }
+}

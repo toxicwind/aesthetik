@@ -1,12 +1,6 @@
 #!/usr/bin/env bun
 /**
- * aesthetik MCP server — page-mint tools for LLM clients (stdio, newline JSON-RPC).
- *
- * The agent surface the README promised: mint (fluxling rewrite + Lua render),
- * list (filter by query/preset), get, delete, health — same store and render
- * pipeline as the HTTP daemon, no HTTP self-call.
- * format "live": source is an http(s) URL fetched at mint time; the hosted
- * page re-fetches when ttlMs expires (daemon-side revalidation on view).
+ * aesthetik MCP server — page-mint + static site tools for LLM clients (stdio, newline JSON-RPC).
  *
  * Run: `bun src/mcp.ts` (or `aesthetik mcp`). Register with a gateway as a
  * stdio MCP server. stdout is the protocol channel; diagnostics go to stderr.
@@ -16,7 +10,18 @@ import { createInterface } from "node:readline";
 import { loadConfig, resolvePreset } from "./config.ts";
 import { render } from "./render.ts";
 import { routerInfo } from "./rewrite.ts";
-import { deletePage, getPage, initStore, listPages, savePage, type PageMeta } from "./store.ts";
+import {
+	deletePage,
+	deleteSite,
+	getPage,
+	initStore,
+	listPages,
+	listSites,
+	savePage,
+	saveSite,
+	type PageMeta,
+	type SiteFile,
+} from "./store.ts";
 
 const cfg = loadConfig();
 initStore(cfg.server.stateDir);
@@ -37,7 +42,7 @@ const TOOLS = [
 				source: { type: "string" },
 				format: { type: "string", enum: ["md", "code", "diff", "json", "table", "html", "live"] },
 				title: { type: "string" },
-				preset: { type: "string", enum: ["reddit", "gwern", "substack", "wowhead"] },
+				preset: { type: "string", enum: ["reddit", "gwern", "substack", "wowhead", "dune-visual"] },
 				slug: { type: "string" },
 				model: { type: "string" },
 				update: { type: "boolean" },
@@ -65,8 +70,42 @@ const TOOLS = [
 		inputSchema: { type: "object", properties: { slug: { type: "string" } }, required: ["slug"] },
 	},
 	{
+		name: "aesthetik_site_list",
+		description: "List deployed static sites served at /s/<slug>/.",
+		inputSchema: { type: "object", properties: {} },
+	},
+	{
+		name: "aesthetik_site_deploy",
+		description: "Deploy a static site (HTML/CSS/JS/SVG/MD/images) served at /s/<slug>/ with SPA fallback.",
+		inputSchema: {
+			type: "object",
+			properties: {
+				slug: { type: "string" },
+				title: { type: "string" },
+				files: {
+					type: "array",
+					items: {
+						type: "object",
+						properties: {
+							path: { type: "string" },
+							contentType: { type: "string" },
+							dataBase64: { type: "string" },
+						},
+						required: ["path", "dataBase64"],
+					},
+				},
+			},
+			required: ["files"],
+		},
+	},
+	{
+		name: "aesthetik_site_delete",
+		description: "Delete a deployed static site by slug.",
+		inputSchema: { type: "object", properties: { slug: { type: "string" } }, required: ["slug"] },
+	},
+	{
 		name: "aesthetik_health",
-		description: "Daemon state: port, page count, fluxling rewrite router status, live page stats.",
+		description: "Daemon state: port, page count, site count, fluxling rewrite router status, live page stats.",
 		inputSchema: { type: "object", properties: {} },
 	},
 ];
@@ -95,7 +134,16 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<un
 		case "aesthetik_health": {
 			const all = listPages();
 			const live = all.filter((x) => x.format === "live");
-			return { ok: true, port: cfg.server.port, pages: all.length, rewrite: routerInfo(), live: { pages: live.length, stale: live.filter(isStale).length } };
+			const sites = listSites();
+			return {
+				ok: true,
+				port: cfg.server.port,
+				pages: all.length,
+				sites: sites.length,
+				presets: Object.keys(cfg.presets),
+				rewrite: routerInfo(),
+				live: { pages: live.length, stale: live.filter(isStale).length },
+			};
 		}
 		case "aesthetik_list": {
 			const q = typeof args.q === "string" ? args.q.toLowerCase() : "";
@@ -115,6 +163,22 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<un
 		case "aesthetik_delete": {
 			const slug = typeof args.slug === "string" ? args.slug : "";
 			return { ok: deletePage(slug), slug };
+		}
+		case "aesthetik_site_list": {
+			return { ok: true, sites: listSites() };
+		}
+		case "aesthetik_site_deploy": {
+			const files = args.files as SiteFile[] | undefined;
+			if (!Array.isArray(files) || files.length === 0) throw new Error("files[] required");
+			const title = typeof args.title === "string" && args.title.trim() ? args.title.trim() : "site";
+			const existing = listSites().map((s) => s.slug);
+			const slug = typeof args.slug === "string" && args.slug.trim() ? slugify(args.slug.trim(), []) : slugify(title, existing);
+			const meta = saveSite(slug, title, files);
+			return { ok: true, slug, url: `/s/${slug}/`, title, fileCount: meta.fileCount, totalBytes: meta.totalBytes, updated: existing.includes(slug) };
+		}
+		case "aesthetik_site_delete": {
+			const slug = typeof args.slug === "string" ? args.slug : "";
+			return { ok: deleteSite(slug), slug };
 		}
 		case "aesthetik_mint": {
 			const source = typeof args.source === "string" ? args.source : "";

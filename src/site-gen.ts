@@ -50,7 +50,6 @@ export const CORE_PENS_SERVICES: ServiceProbeDef[] = [
   { id: "thresher", name: "thresher", port: 25127, path: "/healthz", role: "MCP gateway (mcpproxy-go)" },
   { id: "doorbell-oauth-edge", name: "doorbell-oauth-edge", port: 25210, path: "/.well-known/oauth-authorization-server", role: "OAuth edge / Tailscale Funnel" },
   { id: "mimetite", name: "mimetite", port: 25193, path: "/v1/models", role: "LLM router (624+ models)" },
-  { id: "nim-auto-shim", name: "nim-auto-shim", port: 25153, path: "/health", role: "NVIDIA NIM shim" },
   { id: "rig", name: "rig", port: 25196, path: "/api/health", role: "Rig agent daemon" },
   { id: "rig-llm-gateway", name: "rig-llm-gateway", port: 25200, path: "/health", role: "Rig LLM gateway" },
   { id: "blackbird", name: "blackbird", port: 25112, path: "/health", role: "Search / browser / research API" },

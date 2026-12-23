@@ -132,7 +132,8 @@ export function getSiteFile(slug: string, rel: string): { contentType: string; b
     svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg",
     gif: "image/gif", webp: "image/webp", ico: "image/x-icon",
     woff: "font/woff", woff2: "font/woff2", ttf: "font/ttf", otf: "font/otf",
-    txt: "text/plain; charset=utf-8", wasm: "application/wasm", map: "application/json",
+    txt: "text/plain; charset=utf-8", md: "text/markdown; charset=utf-8", csv: "text/csv; charset=utf-8",
+    xml: "application/xml; charset=utf-8", avif: "image/avif", wasm: "application/wasm", map: "application/json",
   };
   return { contentType: types[ext] ?? "application/octet-stream", body: readFileSync(dest) };
 }

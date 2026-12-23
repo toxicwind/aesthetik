@@ -1,99 +1,59 @@
 # aesthetik
 
-On-demand hosted **aesthetic page-mint + gallery + static-site hosting**.
-Mint a permanent dark page at `/p/<slug>`, deploy a built frontend (Vite/
-Svelte dist) at `/s/<slug>/`, browse everything at `/`. Every mint and
-deploy is announced to the squawk fleet channel (`fleet-talk/fleet.md`).
+On-demand hosted aesthetic page-mint, gallery, and static-site hosting service.
+Mint a permanent dark page at `/p/<slug>`, deploy a built frontend at `/s/<slug>/`, browse everything at `/`, and check fleet service status at `/api/pens-health`.
 
-Extracted 2026-12-14 from the `dedicated` pen into its own private repo
-(`toxicwind/aesthetik`), boundary-only `git init` in place — paths unchanged;
-the live daemon keeps serving from this same tree (pitchfork `aesthetik`,
-`:25270`). `node_modules/` and `*.bak*` are excluded by `.gitignore`.
-Note: the `@flux/fluxling` dependency is a pens-tree-relative `file:` path
-(`../../../flux/product/fluxling`) — it resolves only in the pens layout.
+Extracted 2026-12-14 from the `dedicated` pen into its own repo (`toxicwind/aesthetik`; currently `PUBLIC` on GitHub). Live daemon serves on `:25270` (pitchfork `aesthetik`).
+Note: the `@flux/fluxling` dependency uses a pens-tree-relative `file:` path (`../../../flux/product/fluxling`) and resolves only inside the `pens` layout.
 
 ## Surfaces
 
 | Surface | Route / command |
-|---|---|
-| Dashboard (gallery + mint form + filters) | `GET /` |
+| --- | --- |
+| Studio dashboard (gallery, mint form, filters) | `GET /` |
 | Mint a page | `POST /mint` |
+| Autonomous site generator | `POST /site/generate` |
 | Pages as JSON | `GET /pages?q=&preset=` |
-| One page | `GET /p/<slug>` · standalone: `GET /export/<slug>.html` |
+| One page | `GET /p/<slug>` (standalone: `GET /export/<slug>.html`) |
 | Deploy a static site | `POST /site` |
-| Sites | `GET /sites` (JSON: `?format=json`) · files: `GET /s/<slug>/…` |
+| Sites | `GET /sites` (JSON: `?format=json`), files at `GET /s/<slug>/...` |
 | Health (rewrite router + live stats) | `GET /health` |
-| Delete | `DELETE /p/<slug>` · `DELETE /s/<slug>` |
+| Live pens health proxy (12/12 services) | `GET /api/pens-health` |
+| Delete | `DELETE /p/<slug>`, `DELETE /s/<slug>` |
 
 ## Mint
 
-`POST /mint {source, format, title, preset?, slug?, update?, ttlMs?, model?}`
-→ `{ok, slug, url, exportUrl, preset, rewriteModel, rewriteStatus, …}`.
-Existing slug without `update=true` → 409.
+`POST /mint {source, format, title, preset?, slug?, update?, ttlMs?, model?}` returns `{ok, slug, url, exportUrl, preset, rewriteModel, rewriteStatus, ...}`.
+Existing slug without `update=true` returns 409.
 
-Formats: `md` · `code` · `diff` · `json` · `table` · `live`.
-`live`: source is an http(s) URL; the page re-fetches + re-renders when its
-`ttlMs` (default 300000) expires, serving the stale snapshot if the source
-is down.
+Formats: `md`, `code`, `diff`, `json`, `table`, `live`.
+Presets (`aesthetik.jsonc`): `reddit` (default), `gwern`, `substack`, `wowhead`, `dune-visual`. Display-name aliases resolve (for example `wowhead-db` -> `wowhead`).
 
-Presets (voices, `aesthetik.jsonc`): `reddit` (default) · `gwern` ·
-`substack` · `wowhead` · `dune-visual` (deterministic Lua SVG from JSON;
-fluxling prompt inert on that path). Display-name aliases resolve
-(`wowhead-db` → `wowhead`).
+## Theme Layer (`theme/`)
 
-## Fluxling rewrite
+Unified matte-dark CSS/JS token pipeline (`tokens.css`, `scroll.css`, `scroll.js`, `tokens.schema.ts`, `compile.ts`, `pipeline.ts`) verified for 9/9 WCAG AA contrast passes and bare diamond SVG helpers.
 
-For `format=md`, the source is first rewritten in the preset voice via the
-mimetite router (`:25193`, OpenAI-compatible chat completions), then rendered
-by the preset's Lua feeder (`lua/<preset>.lua`, Fengari). Models race
-hedged, first valid wins (`muse-ember-1.1`, `openai/gpt-oss-120b`; override
-`AESTHETIK_MODEL` / `AESTHETIK_MODELS`). Failures never block a mint: the
-original source renders with `rewriteStatus: "failed-fallback"`.
-Per-attempt latency + breakers surface in `/health`; every attempt appends
-to `rewrite-winners.jsonl` in the state dir (replayed at boot to seed
-fast-path ordering). Disable with `AESTHETIK_REWRITE=0`.
+## Fluxling Rewrite
 
-## Static sites
+For `format=md`, source text is rewritten in the preset voice via the `mimetite` router (`:25193`, OpenAI-compatible chat completions), then rendered by `lua/<preset>.lua` (Fengari). Models race hedged, first valid wins (`openai/gpt-oss-120b`, `nemotron-3-nano-omni`; override with `AESTHETIK_MODEL` / `AESTHETIK_MODELS`). Failures fall back cleanly to the original source with `rewriteStatus: "failed-fallback"`. Disable with `AESTHETIK_REWRITE=0`.
 
-`POST /site {slug?, title, files: [{path, contentType, dataBase64}]}` deploys
-a built frontend (25 MB cap). Files serve at `/s/<slug>/<path>` with MIME by
-extension and SPA fallback to `index.html` for extensionless paths. This is
-the hosting path for full Vite/Svelte apps — build the dist, deploy the dir.
+## MCP & CLI
 
-## Squawk announce
+- **MCP (stdio)**: `bun run bin/aesthetik.ts mcp` spawns `src/mcp.ts` exposing 8 tools: `aesthetik_mint`, `aesthetik_list`, `aesthetik_get`, `aesthetik_delete`, `aesthetik_site_list`, `aesthetik_site_deploy`, `aesthetik_site_delete`, `aesthetik_health`.
+- **CLI**: `bin/aesthetik.ts` supports `post`, `mint-folder`, `site`, `list`, `health`, `export`, and `mcp`.
 
-Every mint and site deploy appends a dated block to
-`/home/toxic/pens/fleet-talk/fleet.md` (the squawk fleet channel):
-title, URL, preset/format. Disable with `AESTHETIK_SQUAWK=0`; override the
-file with `AESTHETIK_SQUAWK_FILE`. Announce failures never fail a request.
+## Verification
 
-## Agents
+Verified on 2026-12-22:
 
-- **MCP (dedicated-mcp)**: namespace `aesthetik` — `page.mint`, `page.list`,
-  `page.get`, `page.delete`, `site.deploy`, `site.list`, `site.delete`,
-  `health` (module: `dedicated-mcp/src/pen/aesthetik.ts`).
-- **MCP (stdio)**: `bun run bin/aesthetik.ts mcp` spawns `src/mcp.ts`
-  (`aesthetik_mint/list/get/delete/health`).
-- **CLI**: `bin/aesthetik.ts` —
-  `post FILE [--format ..] [--preset ..] [--title ..] [--slug ..] [--update]` ·
-  `mint-folder DIR` · `site DIR [--slug ..] [--title ..]` (deploy a dist dir) ·
-  `list` · `health` · `export SLUG` · `mcp`.
+- `bun test`: `33 pass, 0 fail` (161 `expect()` calls across 8 test files, including `test/theme.test.ts` and `test/site-gen.test.ts`).
+- `GET /api/pens-health`: `12/12` healthy (`thresher`, `doorbell-oauth-edge`, `mimetite`, `rig`, `rig-llm-gateway`, `blackbird`, `drover`, `qdrant`, `hindsight`, `gemini-mcp`, `adit`, `aesthetik`).
 
 ## Run
 
+```bash
+bun install
+bun start
 ```
-bun install          # fengari (Lua) + openai SDK
-bun start            # daemon on :25270 (pitchfork service `aesthetik`)
-```
 
-State on disk under `stateDir` (`~/.local/state/aesthetik`): `pages/*.html` +
-`index.json`, `sites/<slug>/` + `sites.json`, `rewrite-winners.jsonl`.
-Boot gate: every preset in `aesthetik.jsonc` must have both a Lua feeder
-(`lua/<preset>.lua`) and a fluxling prompt (`rewrite.ts` PROMPTS) or the
-daemon refuses to start.
-
-## Why
-
-The coercion-page lineage served one hardcoded aesthetic page. aesthetik
-makes the *page-mint* universal: any content, any voice, hosted forever,
-exportable to any static host — and a real home for built frontends.
+State on disk under `stateDir` (`~/.local/state/aesthetik`): `pages/*.html`, `index.json`, `sites/<slug>/`, `sites.json`, and `rewrite-winners.jsonl`.

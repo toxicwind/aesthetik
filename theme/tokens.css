@@ -1,0 +1,46 @@
+/* aesthetik unified matte-dark design tokens (SSOT across pens) */
+:root {
+  --ak-bg: #0b0e14;
+  --ak-surface: #121826;
+  --ak-surface-2: #0f1522;
+  --ak-border: #1f2937;
+  --ak-border-hi: #2a3446;
+  --ak-text: #e5e7eb;
+  --ak-muted: #9ca3af;
+  --ak-dim: #6b7280;
+  --ak-teal: #5ad1c4;
+  --ak-warn: #e8a13a;
+  --ak-bad: #f87171;
+  --ak-radius-card: 10px;
+  --ak-radius-pill: 7px;
+  --ak-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ak-bg);
+  color: var(--ak-text);
+  font-family: var(--ak-mono);
+  -webkit-font-smoothing: antialiased;
+}
+.ak-card {
+  background: var(--ak-surface);
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-card);
+  padding: 16px 18px;
+}
+.ak-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: var(--ak-radius-pill);
+  border: 1px solid var(--ak-border-hi);
+  background: var(--ak-surface);
+  color: var(--ak-muted);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+.ak-pill--teal { color: var(--ak-teal); border-color: #214e4a; }
+.ak-pill--warn { color: var(--ak-warn); border-color: #4f3a18; }
+.ak-pill--bad { color: var(--ak-bad); border-color: #5c2323; }

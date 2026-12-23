@@ -1,0 +1,94 @@
+{
+  "rev": "27869b46283f",
+  "updatedAt": "2026-12-23T03:11:45.795Z",
+  "source": "control-plane/product/pens-dashboard/src/index.css",
+  "targets": [
+    "/theme/tokens.css",
+    "/theme/tailwind.css",
+    "/theme/dtcg.json",
+    "/theme/tui.json",
+    "/theme/kodi.xml",
+    "/theme/pen-diamonds.json",
+    "/theme/scroll.css",
+    "/theme/scroll.js"
+  ],
+  "contrast": {
+    "total": 9,
+    "aaPass": 9,
+    "aaFail": [],
+    "checks": [
+      {
+        "pair": "foreground/background",
+        "fg": "#e5e7eb",
+        "bg": "#0b0e14",
+        "ratio": 15.6,
+        "aa": true,
+        "aaa": true
+      },
+      {
+        "pair": "foreground/card",
+        "fg": "#e5e7eb",
+        "bg": "#121826",
+        "ratio": 14.32,
+        "aa": true,
+        "aaa": true
+      },
+      {
+        "pair": "primary/background",
+        "fg": "#5ad1c4",
+        "bg": "#0b0e14",
+        "ratio": 10.44,
+        "aa": true,
+        "aaa": true
+      },
+      {
+        "pair": "primary-fg/primary",
+        "fg": "#0b0e14",
+        "bg": "#5ad1c4",
+        "ratio": 10.44,
+        "aa": true,
+        "aaa": true
+      },
+      {
+        "pair": "warning/background",
+        "fg": "#e8a13a",
+        "bg": "#0b0e14",
+        "ratio": 8.82,
+        "aa": true,
+        "aaa": true
+      },
+      {
+        "pair": "destructive/background",
+        "fg": "#f87171",
+        "bg": "#0b0e14",
+        "ratio": 6.98,
+        "aa": true,
+        "aaa": false
+      },
+      {
+        "pair": "success/background",
+        "fg": "#3fb950",
+        "bg": "#0b0e14",
+        "ratio": 7.6,
+        "aa": true,
+        "aaa": true
+      },
+      {
+        "pair": "muted-fg/background",
+        "fg": "#808998",
+        "bg": "#0b0e14",
+        "ratio": 5.47,
+        "aa": true,
+        "aaa": false
+      },
+      {
+        "pair": "sidebar-fg/sidebar",
+        "fg": "#e5e7eb",
+        "bg": "#0f1522",
+        "ratio": 14.74,
+        "aa": true,
+        "aaa": true
+      }
+    ]
+  }
+}

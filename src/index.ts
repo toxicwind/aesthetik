@@ -19,6 +19,7 @@
  *   GET  /s/<slug>/…  static site files (SPA fallback to index.html)
  *   GET  /p/<slug>    the minted page (live pages revalidate when stale)
  *   GET  /export/<slug>.html   standalone self-contained .html
+ *   GET  /theme/diamond/<pen>.svg  per-pen bare diamond favicon SVG
  *   GET  /health      daemon state (rewrite router + live page stats)
  *   DELETE /p/<slug>  remove a page
  *   DELETE /s/<slug>  remove a static site
@@ -30,6 +31,8 @@ import { initStore, savePage, listPages, getPage, deletePage, listSites, saveSit
 import { loadConfig, resolvePreset } from "./config.ts";
 import { renderRootDashboard } from "./dashboard.ts";
 import { generateSiteHtml, probePensHealth } from "./site-gen.ts";
+import { compileTheme, createThemeSseStream, getThemeManifest, startThemeWatcher } from "../theme/pipeline.ts";
+import { renderPenDiamondSvg } from "../theme/tokens.schema.ts";
 import { appendFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -46,6 +49,9 @@ for (const [presetName, presetCfg] of Object.entries(cfg.presets)) {
 	if (presetCfg.prompt === undefined || presetCfg.prompt === "") { console.error(`[aesthetik] FATAL preset ${presetName}: missing fluxling prompt (aesthetik.jsonc presets.${presetName}.prompt)`); process.exit(1); }
 }
 console.error(`[aesthetik] registry ok: ${Object.keys(cfg.presets).length} presets (lua feeder + fluxling prompt each)`);
+const bootManifest = compileTheme();
+startThemeWatcher();
+console.error(`[aesthetik] theme mainline ok: rev=${bootManifest.rev} contrast=${bootManifest.contrast.aaPass}/${bootManifest.contrast.total} AA`);
 const PORT = cfg.server.port;
 
 // Verbose daemon log (always-on; the point of aesthetik is observability).
@@ -139,6 +145,81 @@ const server = Bun.serve({
           headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "cache-control": "no-store" },
         });
       }
+      // reactive theme manifest, manual recompile, and SSE live-update stream
+      if (p === "/theme/manifest.json" && (method === "GET" || method === "HEAD")) {
+        const m = getThemeManifest();
+        done(200, `theme manifest rev=${m.rev}`);
+        return new Response(method === "HEAD" ? null : JSON.stringify(m, null, 2) + "\n", {
+          headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "cache-control": "no-store" },
+        });
+      }
+      if (p === "/theme/compile" && method === "POST") {
+        const m = compileTheme();
+        done(200, `theme compile rev=${m.rev} aa=${m.contrast.aaPass}/${m.contrast.total}`);
+        return Response.json({ ok: true, ...m }, {
+          headers: { "access-control-allow-origin": "*" },
+        });
+      }
+      if (p === "/theme/events" && (method === "GET" || method === "HEAD")) {
+        const headers = {
+          "content-type": "text/event-stream; charset=utf-8",
+          "cache-control": "no-cache, no-transform",
+          "connection": "keep-alive",
+          "access-control-allow-origin": "*",
+        };
+        if (method === "HEAD") {
+          done(200, "theme sse head");
+          return new Response(null, { headers });
+        }
+        const stream = createThemeSseStream(req.signal);
+        done(200, "theme sse connected");
+        return new Response(stream, { headers });
+      }
+      // per-pen bare diamond favicon SVGs (unknown valid slugs fall back to mainline #5ad1c4)
+      const dm = p.match(/^\/theme\/diamond\/([a-z0-9-]+)\.svg$/);
+      if (dm && (method === "GET" || method === "HEAD")) {
+        const pen = dm[1];
+        const { svg, color, fallback } = renderPenDiamondSvg(pen);
+        const bytes = Buffer.byteLength(svg, "utf8");
+        done(200, `diamond ${pen} ${color}${fallback ? " fallback" : ""}`);
+        return new Response(method === "HEAD" ? null : svg, {
+          headers: {
+            "content-type": "image/svg+xml; charset=utf-8",
+            "content-length": String(bytes),
+            "access-control-allow-origin": "*",
+            "cache-control": "public, max-age=300",
+            ...(fallback ? { "x-diamond-fallback": "1" } : {}),
+          },
+        });
+      }
+      // unified theme/CSS/JS assets (tokens.css, scroll.css, scroll.js, pen-diamonds.json)
+      if (p.startsWith("/theme/") && (method === "GET" || method === "HEAD")) {
+        const name = p.slice("/theme/".length);
+        const allow: Record<string, [string, string]> = {
+          "tokens.css": ["dist/tokens.css", "text/css; charset=utf-8"],
+          "tailwind.css": ["dist/tailwind.css", "text/css; charset=utf-8"],
+          "dtcg.json": ["dist/dtcg.json", "application/json; charset=utf-8"],
+          "tui.json": ["dist/tui.json", "application/json; charset=utf-8"],
+          "kodi.xml": ["dist/kodi.xml", "application/xml; charset=utf-8"],
+          "pen-diamonds.json": ["dist/pen-diamonds.json", "application/json; charset=utf-8"],
+          "scroll.css": ["scroll.css", "text/css; charset=utf-8"],
+          "scroll.js": ["scroll.js", "application/javascript; charset=utf-8"],
+        };
+        const entry = allow[name];
+        if (!entry) { done(404); return new Response("not found", { status: 404 }); }
+        const [rel, ct] = entry;
+        const filePath = join(import.meta.dir, "..", "theme", rel);
+        const file = Bun.file(filePath);
+        done(200, `theme ${name}`);
+        return new Response(method === "HEAD" ? null : file, {
+          headers: {
+            "content-type": ct,
+            "content-length": String(file.size),
+            "access-control-allow-origin": "*",
+            "cache-control": "public, max-age=60",
+          },
+        });
+      }
       // health
       if (p === "/health") { const all = listPages(); const live = all.filter((x) => x.format === "live"); done(200); return Response.json({ ok: true, port: PORT, rewrite: routerInfo(), live: { pages: live.length, stale: live.filter(isStale).length }, sites: listSites().length }); }
       // pages index (JSON for MCP/CLI)
@@ -155,7 +236,7 @@ const server = Bun.serve({
         done(200, `sites ${sites.length}`);
         if ((url.searchParams.get("format") ?? "") === "json") return Response.json({ ok: true, sites });
         const rows = sites.map((s) => `<li><a href="/s/${escapeHtml(s.slug)}/">${escapeHtml(s.title)}</a> <span class="meta">${s.fileCount} files · ${s.totalBytes}B · ${s.mintedAt}</span></li>`).join("");
-        return html(`<!doctype html><html><head><meta charset="utf8"><title>aesthetik — sites</title>${style(cfg)}</head><body><div class="wrap"><h1>aesthetik <span class="dim">— sites</span></h1><div class="meta"><a class="back" href="/">← gallery</a></div><ul class="gallery">${rows || "<li class='empty'>no sites deployed</li>"}</ul></div></body></html>`);
+        return html(`<!doctype html><html><head><meta charset="utf8"><link rel="icon" type="image/svg+xml" href="/theme/diamond/dedicated.svg"><title>aesthetik — sites</title>${style(cfg)}</head><body><div class="wrap"><h1>aesthetik <span class="dim">— sites</span></h1><div class="meta"><a class="back" href="/">← gallery</a></div><ul class="gallery">${rows || "<li class='empty'>no sites deployed</li>"}</ul></div></body></html>`);
       }
       // deploy static site
       if (p === "/site" && method === "POST") {

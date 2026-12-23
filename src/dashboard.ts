@@ -11,6 +11,7 @@
  */
 import type { AesthetikConfig } from "./config.ts";
 import type { PageMeta, SiteMeta } from "./store.ts";
+import { PEN_DIAMONDS } from "../theme/tokens.schema.ts";
 
 function esc(s: string): string {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -33,6 +34,11 @@ export function renderRootDashboard({ cfg, pages, sites, router, port }: Dashboa
   const rewrittenCount = pages.filter((p) => Boolean(p.rewriteModel)).length;
   const fallbackOrPlainCount = pages.length - rewrittenCount;
   const liveCount = pages.filter((p) => p.format === "live").length;
+  const diamondStripHtml = Object.entries(PEN_DIAMONDS).map(([pen, hex]) =>
+    `<a class="pill" href="/theme/diamond/${esc(pen)}.svg" target="_blank" rel="noopener" style="text-decoration:none;gap:6px;padding:4px 8px" title="${esc(pen)} ${esc(hex)}">` +
+    `<img src="/theme/diamond/${esc(pen)}.svg" alt="${esc(pen)}" width="14" height="14" style="display:block;flex:none">` +
+    `<span>${esc(pen)}</span><span style="color:var(--dim)">${esc(hex)}</span></a>`
+  ).join("");
 
   const bootstrap = {
     port,
@@ -54,6 +60,7 @@ export function renderRootDashboard({ cfg, pages, sites, router, port }: Dashboa
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/theme/diamond/dedicated.svg">
 <title>aesthetik — studio</title>
 <style>
 :root{
@@ -279,6 +286,11 @@ section.panel.active{display:block}
 
   <div class="kpi-grid" id="kpi-grid"></div>
 
+  <div class="pipeline-bar" style="margin-bottom:14px;padding:10px 14px">
+    <div class="section-label" style="margin:0;width:100%;margin-bottom:4px"><span>Pen Diamonds (17)</span><a href="/theme/pen-diamonds.json" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:500">pen-diamonds.json</a></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${diamondStripHtml}</div>
+  </div>
+
   <div class="pipeline-bar">
     <div class="chain">
       <span class="node">aesthetik :${port}</span>
@@ -287,7 +299,6 @@ section.panel.active{display:block}
       <span class="arrow">→</span>
       <span class="node">mimetite (${esc(router.baseUrl.replace(/^https?:\/\//, ""))})</span>
       <a class="pill accent" href="http://127.0.0.1:25201/health" target="_blank" rel="noopener" style="text-decoration:none">mimetite-bin :25201</a>
-      <a class="pill" href="http://127.0.0.1:25153/health" target="_blank" rel="noopener" style="text-decoration:none">nim-auto :25153</a>
       <a class="pill" href="http://127.0.0.1:25203/health" target="_blank" rel="noopener" style="text-decoration:none">adit :25203</a>
       <span class="pill" title="geode/product/mimetite-dashboard source repo">geode: mimetite-dashboard</span>
     </div>

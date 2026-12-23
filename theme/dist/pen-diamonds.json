@@ -1,0 +1,25 @@
+{
+  "default": "#5ad1c4",
+  "viewBox": "0 0 32 32",
+  "points": "16,2 30,16 16,30 2,16",
+  "background": "#0b0e14",
+  "pens": {
+    "control-plane": "#5ad1c4",
+    "strawberrychips": "#ff5fa2",
+    "flux": "#f5a623",
+    "geode": "#a78bfa",
+    "dedicated": "#c084fc",
+    "kelpie": "#38bdf8",
+    "hermes": "#fbbf24",
+    "olympus": "#e2e8f0",
+    "forge": "#fb7185",
+    "mosaic": "#818cf8",
+    "barn": "#a3e635",
+    "fathom": "#2dd4bf",
+    "llama": "#fb923c",
+    "army": "#4ade80",
+    "netrace": "#22d3ee",
+    "agentic-moment": "#f472b6",
+    "rig": "#94a3b8"
+  }
+}
