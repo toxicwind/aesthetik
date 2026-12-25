@@ -101,14 +101,114 @@ export const PEN_DIAMONDS: Record<string, string> = {
   rig: "#94a3b8",
 };
 
-export function renderPenDiamondSvg(pen: string): { svg: string; color: string; fallback: boolean } {
+export type PenDiamondVariant = "double-lighter" | "agent-hexagon" | "product-cube";
+
+export const DEFAULT_DIAMOND_VARIANT: PenDiamondVariant = "double-lighter";
+
+export const DIAMOND_TINT_OUTER = 0.16;
+export const DIAMOND_TINT_INNER = 0.42;
+
+export const DIAMOND_VARIANTS = {
+  "double-lighter": {
+    number: 3,
+    label: "Double-Diamond (2 Lighter Shades)",
+    viewBox: "0 0 24 24",
+    outerPath: "M12 2L2 12l10 10 10-10L12 2z",
+    outerStrokeWidth: 2,
+    outerTint: DIAMOND_TINT_OUTER,
+    innerPath: "M12 7l-5 5 5 5 5-5-5-5z",
+    innerStrokeWidth: 1,
+    innerOpacity: 0.45,
+    innerTint: DIAMOND_TINT_INNER,
+  },
+  "agent-hexagon": {
+    number: 4,
+    label: "Agent Hexagon",
+    viewBox: "0 0 24 24",
+    outerPath: "M12 2L20.66 7v10L12 22 3.34 17V7L12 2z",
+    outerStrokeWidth: 2,
+    outerStrokeLinejoin: "round",
+    innerPath: "M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z",
+    innerOpacity: 0.28,
+  },
+  "product-cube": {
+    number: 3,
+    label: "Isometric Cube",
+    viewBox: "0 0 24 24",
+    outerPath: "M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z",
+    outerStrokeWidth: 2,
+    outerStrokeLinejoin: "round",
+    outerTint: DIAMOND_TINT_OUTER,
+    topFacePath: "M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z",
+    topFaceOpacity: 0.45,
+    innerEdgePath: "M3.8 7.25L12 12l8.2-4.75M12 12v9.5",
+    innerStrokeWidth: 1.4,
+    innerTint: DIAMOND_TINT_INNER,
+  },
+} as const;
+
+export function tintHex(hex: string, amount: number): string {
+  const h = hex.replace("#", "");
+  return (
+    "#" +
+    [0, 2, 4]
+      .map((i) => {
+        const c = parseInt(h.slice(i, i + 2), 16);
+        return Math.floor(c + (255 - c) * amount)
+          .toString(16)
+          .padStart(2, "0");
+      })
+      .join("")
+  );
+}
+
+export function normalizeDiamondVariant(raw?: string | null): PenDiamondVariant {
+  if (raw === "agent-hexagon" || raw === "hexagon" || raw === "4") return "agent-hexagon";
+  if (raw === "product-cube" || raw === "isometric-cube" || raw === "cube" || raw === "product") return "product-cube";
+  return DEFAULT_DIAMOND_VARIANT;
+}
+
+export function renderPenProductSvg(pen: string) {
+  return renderPenDiamondSvg(pen, "product-cube");
+}
+
+export function renderPenDiamondSvg(
+  pen: string,
+  variantInput?: string | null
+): { svg: string; color: string; fallback: boolean; variant: PenDiamondVariant; outerColor: string; innerColor: string } {
   const known = Object.prototype.hasOwnProperty.call(PEN_DIAMONDS, pen);
   const color = known ? PEN_DIAMONDS[pen] : DEFAULT_DIAMOND_COLOR;
+  const variant = normalizeDiamondVariant(variantInput);
+  if (variant === "agent-hexagon") {
+    const v = DIAMOND_VARIANTS["agent-hexagon"];
+    const svg =
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${v.viewBox}" fill="none" stroke="${color}" stroke-width="${v.outerStrokeWidth}" stroke-linejoin="${v.outerStrokeLinejoin}">` +
+      `<path d="${v.outerPath}"/>` +
+      `<path d="${v.innerPath}" fill="${color}" opacity="${v.innerOpacity}" stroke="none"/>` +
+      `</svg>\n`;
+    return { svg, color, fallback: !known, variant, outerColor: color, innerColor: color };
+  }
+  if (variant === "product-cube") {
+    const v = DIAMOND_VARIANTS["product-cube"];
+    const outerColor = tintHex(color, v.outerTint);
+    const innerColor = tintHex(color, v.innerTint);
+    const svg =
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${v.viewBox}" fill="none" stroke-linejoin="${v.outerStrokeLinejoin}">` +
+      `<path d="${v.outerPath}" stroke="${outerColor}" stroke-width="${v.outerStrokeWidth}"/>` +
+      `<path d="${v.topFacePath}" fill="${innerColor}" opacity="${v.topFaceOpacity}"/>` +
+      `<path d="${v.innerEdgePath}" stroke="${innerColor}" stroke-width="${v.innerStrokeWidth}" stroke-linecap="round"/>` +
+      `</svg>\n`;
+    return { svg, color, fallback: !known, variant, outerColor, innerColor };
+  }
+  const v = DIAMOND_VARIANTS["double-lighter"];
+  const outerColor = tintHex(color, v.outerTint);
+  const innerColor = tintHex(color, v.innerTint);
   const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">` +
-    `<polygon points="16,2 30,16 16,30 2,16" fill="${color}"/>` +
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${v.viewBox}" fill="none" stroke="${outerColor}" stroke-width="${v.outerStrokeWidth}">` +
+    `<path d="${v.outerPath}"/>` +
+    `<path d="${v.innerPath}" fill="${innerColor}" opacity="${v.innerOpacity}" stroke="${innerColor}" stroke-width="${v.innerStrokeWidth}"/>` +
     `</svg>\n`;
-  return { svg, color, fallback: !known };
+  return { svg, color, fallback: !known, variant, outerColor, innerColor };
 }
 
 function srgbChannel(hex2: string): number {

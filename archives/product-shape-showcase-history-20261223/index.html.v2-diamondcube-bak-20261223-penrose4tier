@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Product Shape Showcase | Diamond-Cube Icon Lab</title>
+<link id="live-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M12%202L2%2012l10%2010%2010-10L12%202z%22%20stroke%3D%22%23ff78b0%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M12%207l-5%205%205%205%205-5-5-5z%22%20fill%3D%22%23ffa2c9%22%20opacity%3D%220.45%22%20stroke%3D%22%23ffa2c9%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E" />
+<style>
+  :root {
+    color-scheme: dark;
+    --void: #040406;
+    --panel: #0b0e14;
+    --panel-2: #0f131c;
+    --line: #1a2130;
+    --line-hi: #2b354b;
+    --fg: #eef2f7;
+    --muted: #8b96ab;
+    --dim: #5d677c;
+    --accent: #ff5fa2;
+    --mono: ui-monospace, "JetBrains Mono", "Fira Code", SFMono-Regular, Menlo, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--void); color: var(--fg); font-family: var(--sans); }
+  body { min-height: 100vh; padding: 24px 20px 80px; }
+  .wrap { max-width: 1420px; margin: 0 auto; }
+
+  /* Top header */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .title-group h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #f8fafc;
+  }
+  .title-group h1 .accent-text { color: var(--accent); }
+  .subtitle {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 720px;
+    line-height: 1.45;
+  }
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .pill.safe {
+    border-color: rgba(74, 222, 128, 0.35);
+    color: #4ade80;
+  }
+  .pill.btn {
+    cursor: pointer;
+    transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+  }
+  .pill.btn:hover { border-color: var(--line-hi); color: var(--fg); background: var(--panel-2); }
+  .pill.btn.active {
+    border-color: var(--accent);
+    color: var(--fg);
+    background: var(--panel-2);
+  }
+
+  /* Controls / 17-pen palette bar */
+  .palette-bar {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 22px;
+  }
+  .palette-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--dim);
+  }
+  .active-readout {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 4px;
+    background: var(--void);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    cursor: pointer;
+    transition: border-color 120ms ease, color 120ms ease;
+  }
+  .swatch:hover { border-color: var(--line-hi); color: var(--fg); }
+  .swatch.active { border-color: var(--fg); color: var(--fg); background: var(--panel-2); }
+  .swatch .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* Section header */
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin: 26px 0 12px;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fg);
+    letter-spacing: 0.01em;
+  }
+  .sec-head .hint {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--dim);
+  }
+
+  /* Baseline row */
+  .baselines {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 960px) {
+    .baselines { grid-template-columns: 1fr; }
+  }
+  .base-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .base-card.warn {
+    border-color: rgba(251, 113, 133, 0.35);
+  }
+  .base-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .base-role {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--dim);
+  }
+  .base-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fg);
+    margin-top: 2px;
+  }
+  .base-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    background: var(--void);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .base-badge.not-cube {
+    border-color: rgba(251, 113, 133, 0.5);
+    color: #fb7185;
+  }
+  .base-scales {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 12px 14px;
+  }
+  .scale-pair {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+  }
+  .scale-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .scale-item .px {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--dim);
+  }
+  .endpoint {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--dim);
+    text-align: right;
+  }
+
+  /* 6 Mutations Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 1040px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: border-color 140ms ease;
+  }
+  .card:hover { border-color: var(--line-hi); }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .idx {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--void);
+    border: 1px solid var(--line-hi);
+    color: var(--fg);
+  }
+  .card h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #f8fafc;
+  }
+  .tech-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--line-hi);
+    background: var(--void);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .geo-note {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* Hero + scale row */
+  .stage-row {
+    display: grid;
+    grid-template-columns: 204px 1fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+  @media (max-width: 580px) {
+    .stage-row { grid-template-columns: 1fr; }
+  }
+  .hero-box {
+    background: #0b0e14;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    width: 100%;
+    min-height: 204px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .hero-box.show-grid {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 15px 15px;
+    background-position: center center;
+  }
+  .hero-pen-tag {
+    position: absolute;
+    left: 8px;
+    bottom: 7px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--dim);
+  }
+  .side-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .scale-box {
+    background: #0b0e14;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 12px 14px;
+  }
+  .scale-box .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--dim);
+    margin-bottom: 10px;
+  }
+  .scale-strip {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 2px;
+  }
+  .tab-sims {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .chrome-strip {
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    padding: 6px 8px 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    overflow: hidden;
+  }
+  .chrome-strip.dark {
+    background: #202124;
+    border-color: #2f333a;
+  }
+  .chrome-strip.light {
+    background: #dee1e6;
+    border-color: #c7ccd4;
+  }
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 6px 6px 0 0;
+    font-size: 11.5px;
+    font-family: var(--sans);
+    min-width: 148px;
+    max-width: 100%;
+    white-space: nowrap;
+  }
+  .chrome-strip.dark .tab.active {
+    background: #323639;
+    color: #e8eaed;
+  }
+  .chrome-strip.dark .tab.inactive {
+    background: transparent;
+    color: #9aa0a6;
+    min-width: 72px;
+    font-size: 11px;
+  }
+  .chrome-strip.light .tab.active {
+    background: #ffffff;
+    color: #202124;
+  }
+  .chrome-strip.light .tab.inactive {
+    background: transparent;
+    color: #5f6368;
+    min-width: 72px;
+    font-size: 11px;
+  }
+  .tab .fav {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .tab .close {
+    margin-left: auto;
+    opacity: 0.55;
+    font-size: 12px;
+    line-height: 1;
+  }
+  .tab-mode {
+    margin-left: auto;
+    align-self: center;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    padding-bottom: 5px;
+    text-transform: uppercase;
+  }
+  .chrome-strip.dark .tab-mode { color: #7a818c; }
+  .chrome-strip.light .tab-mode { color: #5f6368; }
+
+  /* Footer actions */
+  .card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .foot-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--dim);
+  }
+  .btn-group {
+    display: flex;
+    gap: 7px;
+  }
+  .btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--line-hi);
+    background: var(--void);
+    color: var(--fg);
+    cursor: pointer;
+    transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+  }
+  .btn:hover { background: var(--panel-2); border-color: var(--muted); }
+  .btn.copied { border-color: #4ade80; color: #4ade80; }
+  .btn.fav-active { border-color: var(--accent); color: var(--accent); }
+
+  /* 16px showdown strip */
+  .showdown {
+    margin-top: 24px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 16px;
+  }
+  .showdown-row {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  @media (max-width: 980px) {
+    .showdown-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .sd-cell {
+    background: #0b0e14;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 12px 8px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .sd-cell.baseline { border-style: dashed; }
+  .sd-name {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+  }
+  footer {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--dim);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="title-group">
+      <h1>Product Shape <span class="accent-text">Icon Lab</span></h1>
+      <p class="subtitle">
+        Matte-dark OLED showcase comparing the 3-shape icon grammar against 6 radical Diamond-as-Cube SVG mutations. Pure vector geometry on 24x24 viewBox, zero blur or filters, crisp at 16px favicon size.
+      </p>
+    </div>
+    <div class="status-row">
+      <span class="pill safe">LIVE /theme/product/&lt;pen&gt;.svg UNTOUCHED</span>
+      <button id="toggle-mix" class="pill btn" type="button">Mode: Single Pen</button>
+      <button id="toggle-grid" class="pill btn" type="button">Hero Grid: Off</button>
+    </div>
+  </header>
+
+  <section class="palette-bar" aria-label="17-pen palette switcher">
+    <div class="palette-head">
+      <span class="section-label">Approved 17-Pen Palette</span>
+      <div class="active-readout">
+        <span id="active-pen-name">strawberrychips</span>
+        <span id="active-pen-hex">#ff5fa2</span>
+        <span id="active-pen-tints">+16% #ff78b0 | +42% #ffa2c9</span>
+      </div>
+    </div>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <div class="sec-head">
+    <h2>Baseline 3-Shape Grammar</h2>
+    <span class="hint">Served live by aesthetik :25270 (/theme/{diamond,hexagon,product}/&lt;pen&gt;.svg)</span>
+  </div>
+  <section class="baselines" id="baselines"></section>
+
+  <div class="sec-head">
+    <h2>6 Diamond-Cube Mutations</h2>
+    <span class="hint">Hover or test at 16px, click Copy SVG for raw markup, click Tab Test to preview in browser tab</span>
+  </div>
+  <section class="grid" id="cards"></section>
+
+  <section class="showdown" aria-label="16px tab-size showdown">
+    <div class="sec-head" style="margin:0;">
+      <h2>16px Blind Readability Strip</h2>
+      <span class="hint">Exact favicon scale (16x16): 3 baselines (dashed) vs 6 candidates</span>
+    </div>
+    <div class="showdown-row" id="showdown"></div>
+  </section>
+
+  <footer>
+    <span>aesthetik :25270 | /s/product-shape-showcase/ | #040406 void / #0b0e14 matte icon cell</span>
+    <span>Backup preserved: index.html.bak-20261223-diamondcube</span>
+  </footer>
+</div>
+
+<script>
+const PENS = [
+  ["control-plane", "#5ad1c4"],
+  ["strawberrychips", "#ff5fa2"],
+  ["flux", "#f5a623"],
+  ["geode", "#a78bfa"],
+  ["dedicated", "#c084fc"],
+  ["kelpie", "#38bdf8"],
+  ["hermes", "#fbbf24"],
+  ["olympus", "#e2e8f0"],
+  ["forge", "#fb7185"],
+  ["mosaic", "#818cf8"],
+  ["barn", "#a3e635"],
+  ["fathom", "#2dd4bf"],
+  ["llama", "#fb923c"],
+  ["army", "#4ade80"],
+  ["netrace", "#22d3ee"],
+  ["agentic-moment", "#f472b6"],
+  ["rig", "#94a3b8"]
+];
+
+const MIX_ASSIGNMENTS = [
+  "strawberrychips",
+  "control-plane",
+  "flux",
+  "geode",
+  "kelpie",
+  "barn"
+];
+
+function tintHex(hex, amount) {
+  const h = hex.replace("#", "");
+  return (
+    "#" +
+    [0, 2, 4]
+      .map((i) => {
+        const c = parseInt(h.slice(i, i + 2), 16);
+        return Math.floor(c + (255 - c) * amount)
+          .toString(16)
+          .padStart(2, "0");
+      })
+      .join("")
+  );
+}
+
+// Baseline SVGs matching theme/tokens.schema.ts byte-for-byte
+const BASELINES = [
+  {
+    id: "base-diamond",
+    role: "Pens",
+    title: "#3 Double-Diamond",
+    badge: "double-lighter",
+    badgeClass: "",
+    endpoint: "GET /theme/diamond/<pen>.svg",
+    warn: false,
+    render: (hex) => {
+      const o = tintHex(hex, 0.16);
+      const i = tintHex(hex, 0.42);
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + o + '" stroke-width="2">' +
+        '<path d="M12 2L2 12l10 10 10-10L12 2z"/>' +
+        '<path d="M12 7l-5 5 5 5 5-5-5-5z" fill="' + i + '" opacity="0.45" stroke="' + i + '" stroke-width="1"/>' +
+      '</svg>';
+    }
+  },
+  {
+    id: "base-hexagon",
+    role: "Agents",
+    title: "#4 Agent Hexagon",
+    badge: "agent-hexagon",
+    badgeClass: "",
+    endpoint: "GET /theme/hexagon/<pen>.svg",
+    warn: false,
+    render: (hex) => {
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + hex + '" stroke-width="2" stroke-linejoin="round">' +
+        '<path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/>' +
+        '<path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="' + hex + '" opacity="0.28" stroke="none"/>' +
+      '</svg>';
+    }
+  },
+  {
+    id: "base-product",
+    role: "Products (Current)",
+    title: "#3 Isometric Cube",
+    badge: "not cube",
+    badgeClass: "not-cube",
+    endpoint: "GET /theme/product/<pen>.svg",
+    warn: true,
+    render: (hex) => {
+      const o = tintHex(hex, 0.16);
+      const i = tintHex(hex, 0.42);
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+        '<path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="' + o + '" stroke-width="2"/>' +
+        '<path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="' + i + '" opacity="0.45"/>' +
+        '<path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="' + i + '" stroke-width="1.4" stroke-linecap="round"/>' +
+      '</svg>';
+    }
+  }
+];
+
+// 6 radical Diamond-Cube mutations (pure vector, zero filters/blur)
+const CANDIDATES = [
+  {
+    id: "tesseract-fold",
+    num: "#1",
+    name: "Corner-On Tesseract Fold",
+    badge: "Schlegel Y + 18 deg",
+    note: "Double-diamond outer hull rotated corner-on with a skewed 3-axis Y-junction inner hypercube that snaps between flat diamond and deep cube.",
+    render: (hex) => {
+      const o = tintHex(hex, 0.16);
+      const i = tintHex(hex, 0.42);
+      // 3-axis Y-junction rotated 18 deg off vertical: angles -72, 48, 168 deg
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<path d="M12 2L2 12l10 10 10-10L12 2z" stroke="' + o + '" stroke-width="2"/>' +
+        // Inner skewed cube faces inside diamond hull
+        '<path d="M12 12.1L13.7 6.9 18.2 10.6 15.6 16.1Z" fill="' + i + '" opacity="0.5"/>' +
+        '<path d="M12 12.1L6.7 13.2 8.4 7.7 13.7 6.9Z" fill="' + i + '" opacity="0.24"/>' +
+        // Outer diamond-to-inner-tesseract struts
+        '<path d="M12 2l1.7 4.9M22 12l-3.8-1.4M12 22l3.6-5.9M2 12l4.7 1.2" stroke="' + o + '" stroke-width="1" opacity="0.65"/>' +
+        // Inner diamond frame tilted slightly via skewed vertex loop
+        '<path d="M13.7 6.9L18.2 10.6L15.6 16.1L10.3 17.1L6.7 13.2L8.4 7.7Z" stroke="' + i + '" stroke-width="1.25"/>' +
+        // Rotated 18 deg Y-junction rays from center (12, 12.1)
+        '<path d="M12 12.1L13.7 6.9M12 12.1L15.6 16.1M12 12.1L6.7 13.2" stroke="' + i + '" stroke-width="1.5"/>' +
+      '</svg>';
+    }
+  },
+  {
+    id: "anamorphic-shear",
+    num: "#2",
+    name: "Anamorphic Shear Diamond",
+    badge: "transform=matrix()",
+    note: "Exact double-lighter diamond duplicated across 3 sheared affine planes with 4 oblique vertex connectors forming an extruded diamond-prism cube.",
+    render: (hex) => {
+      const o = tintHex(hex, 0.16);
+      const i = tintHex(hex, 0.42);
+      // 3 affine matrix planes computed around center with diagonal extrusion
+      // Front vertices (shifted right/down), back vertices (shifted left/up)
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        // Back plane (matrix scale 0.68, slight shear)
+        '<g transform="matrix(0.68 -0.09 0.09 0.68 0.35 1.85)">' +
+          '<path d="M12 2L2 12l10 10 10-10L12 2z" stroke="' + o + '" stroke-width="1.8" opacity="0.48"/>' +
+        '</g>' +
+        // 4 oblique prism edge connectors (back -> front exact transformed vertices)
+        '<path d="M8.69 2.13L13.5 5.4M1.01 9.81L5.82 13.08M10.31 17.53L15.12 20.8M17.99 9.85L22.8 13.12" stroke="' + i + '" stroke-width="1.1" opacity="0.72"/>' +
+        // Mid translucent plane
+        '<g transform="matrix(0.71 -0.09 0.09 0.71 2.75 3.48)">' +
+          '<path d="M12 2L2 12l10 10 10-10L12 2z" fill="' + i + '" opacity="0.22" stroke="' + i + '" stroke-width="1.15" stroke-opacity="0.65"/>' +
+        '</g>' +
+        // Front crisp double-lighter plane
+        '<g transform="matrix(0.74 -0.09 0.09 0.74 5.15 5.1)">' +
+          '<path d="M12 2L2 12l10 10 10-10L12 2z" stroke="' + o + '" stroke-width="2.45"/>' +
+          '<path d="M12 7l-5 5 5 5 5-5-5-5z" fill="' + i + '" opacity="0.5" stroke="' + i + '" stroke-width="1.25"/>' +
+        '</g>' +
+      '</svg>';
+    }
+  },
+  {
+    id: "necker-flip",
+    num: "#3",
+    name: "Necker Optical Flip Diamond",
+    badge: "<mask> over-under",
+    note: "Interlocking 0 deg and 22.5 deg counter-rotated diamonds with transparent masked over-under gaps and inverted facets that flip like a tumbling cube.",
+    render: (hex, uid) => {
+      const o = tintHex(hex, 0.16);
+      const i = tintHex(hex, 0.42);
+      const mid = uid || "necker";
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+        '<defs>' +
+          '<mask id="m-' + mid + '">' +
+            '<rect width="24" height="24" fill="white"/>' +
+            // True transparent knockout gaps where 22.5 deg frame crosses over 0 deg diamond
+            '<path d="M12 3.6L19.8 11.4" stroke="black" stroke-width="2.8" transform="rotate(22.5 12 12)"/>' +
+            '<path d="M12 20.4L4.2 12.6" stroke="black" stroke-width="2.8" transform="rotate(22.5 12 12)"/>' +
+          '</mask>' +
+        '</defs>' +
+        // Alternating Necker luminance facets
+        '<path d="M12 2L22 12 12 12Z" fill="' + i + '" opacity="0.34"/>' +
+        '<path d="M12 22L2 12 12 12Z" fill="' + i + '" opacity="0.22"/>' +
+        // 0 deg outer diamond with transparent over-under weave
+        '<path d="M12 2L2 12l10 10 10-10L12 2z" stroke="' + o + '" stroke-width="2" mask="url(#m-' + mid + ')"/>' +
+        // 22.5 deg counter-rotated diamond
+        '<g transform="rotate(22.5 12 12)">' +
+          '<path d="M12 3.2L3.2 12 12 20.8 20.8 12Z" stroke="' + i + '" stroke-width="1.65" opacity="0.92"/>' +
+          '<path d="M12 8.2L8.2 12 12 15.8 15.8 12Z" fill="' + i + '" opacity="0.52" stroke="' + o + '" stroke-width="1"/>' +
+        '</g>' +
+        // Cross-axis horizon lock lines
+        '<path d="M12 12L12 2M12 12L22 12" stroke="' + o + '" stroke-width="0.9" opacity="0.55"/>' +
+      '</svg>';
+    }
+  },
+  {
+    id: "origami-corner",
+    num: "#4",
+    name: "Cutaway Origami Corner",
+    badge: "<clipPath> fold",
+    note: "Outer diamond intact at +16% stroke with the bottom-right quadrant clipped and folded inward into a crisp 3D isometric corner popping off the sheet.",
+    render: (hex, uid) => {
+      const o = tintHex(hex, 0.16);
+      const i = tintHex(hex, 0.42);
+      const cid = uid || "origami";
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<defs>' +
+          '<clipPath id="c-' + cid + '">' +
+            '<path d="M12 2L2 12l10 10 10-10L12 2z"/>' +
+          '</clipPath>' +
+        '</defs>' +
+        // Clipped 3D folded interior inside diamond sheet
+        '<g clip-path="url(#c-' + cid + ')">' +
+          // Top folded cube face popping out of upper-left diamond
+          '<path d="M12 2L22 12 12 13.8 2 12Z" fill="' + i + '" opacity="0.18"/>' +
+          // Right folded box wall (bright)
+          '<path d="M12 12.2L22 12 12 22Z" fill="' + i + '" opacity="0.56"/>' +
+          // Bottom-left deep shadow fold
+          '<path d="M12 12.2L2 12 12 22Z" fill="' + o + '" opacity="0.26"/>' +
+          // Cutaway corner crease bevel
+          '<path d="M12 7L17 12 12 17 7 12Z" fill="' + i + '" opacity="0.32" stroke="' + i + '" stroke-width="1"/>' +
+          // Fold ridge lines creating box corner illusion
+          '<path d="M2 12L12 12.2L22 12M12 12.2L12 22" stroke="' + i + '" stroke-width="1.6"/>' +
+          // Diagonal origami cutaway fold flap in lower-right
+          '<path d="M17 12L12 17L17 17Z" fill="' + i + '" opacity="0.72" stroke="' + o + '" stroke-width="1.2"/>' +
+        '</g>' +
+        // Crisp intact outer diamond stroke (+16%)
+        '<path d="M12 2L2 12l10 10 10-10L12 2z" stroke="' + o + '" stroke-width="2"/>' +
+      '</svg>';
+    }
+  },
+  {
+    id: "axon-stack",
+    num: "#5",
+    name: "Exploded Axonometric Stack",
+    badge: "3-plate vector",
+    note: "Three compressed diamond plates stepped along an isometric Z-vector with thin corner registration ticks, reading like a layered cube chip corner-on.",
+    render: (hex) => {
+      const o = tintHex(hex, 0.16);
+      const i = tintHex(hex, 0.42);
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        // Registration ticks linking plate corners vertically
+        '<path d="M3.2 8.2V15.8M20.8 8.2V15.8M12 12.8V20.6" stroke="' + o + '" stroke-width="1.15" opacity="0.58"/>' +
+        // Bottom dim wireframe plate
+        '<path d="M12 11.2L20.8 15.8 12 20.6 3.2 15.8Z" fill="' + hex + '" fill-opacity="0.08" stroke="' + hex + '" stroke-width="1.45" opacity="0.52"/>' +
+        // Mid translucent plate
+        '<path d="M12 7.3L20.8 12 12 16.7 3.2 12Z" fill="' + i + '" opacity="0.28" stroke="' + i + '" stroke-width="1.45" stroke-opacity="0.82"/>' +
+        // Top crisp hero diamond cap (+16% outer, +42% inner core)
+        '<path d="M12 3.4L20.8 8.2 12 12.8 3.2 8.2Z" fill="' + i + '" fill-opacity="0.46" stroke="' + o + '" stroke-width="2"/>' +
+        '<path d="M12 5.6L16.8 8.2 12 10.7 7.2 8.2Z" fill="' + i + '" opacity="0.6" stroke="none"/>' +
+      '</svg>';
+    }
+  },
+  {
+    id: "penrose-ribbon",
+    num: "#6",
+    name: "Penrose Twisted Diamond-Cube",
+    badge: "3-ribbon hull",
+    note: "Impossible triple-ribbon loop constrained inside the diamond outer hull, wrapping three luminance-stepped faces continuously around an inner diamond void.",
+    render: (hex) => {
+      const o = tintHex(hex, 0.16);
+      const i = tintHex(hex, 0.42);
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        // Outer diamond hull reference (+16% stroke)
+        '<path d="M12 2L2 12l10 10 10-10L12 2z" stroke="' + o + '" stroke-width="2"/>' +
+        // Ribbon A (top-right bright cap wrapping toward center)
+        '<path d="M12 2.9L19.6 10.5L15.4 12L12 8.6L8.6 12L6 9.4Z" fill="' + i + '" opacity="0.72" stroke="' + o + '" stroke-width="1.15"/>' +
+        // Ribbon B (lower-left mid face wrapping up the left edge)
+        '<path d="M2.9 12L6 9.4L12 15.4L12 21.1L2.9 12Z" fill="' + i + '" opacity="0.4" stroke="' + i + '" stroke-width="1.15"/>' +
+        // Ribbon C (lower-right dark structural return loop)
+        '<path d="M21.1 12L12 21.1L12 15.4L15.4 12L19.6 10.5Z" fill="' + o + '" opacity="0.24" stroke="' + i + '" stroke-width="1.15"/>' +
+        // Crisp inner diamond void anchor
+        '<path d="M12 8.6L15.4 12L12 15.4L8.6 12Z" stroke="' + i + '" stroke-width="1.35"/>' +
+      '</svg>';
+    }
+  }
+];
+
+let activePen = "strawberrychips";
+let mixMode = false;
+let showGrid = false;
+let activeTabFav = null;
+
+function getHex(pen) {
+  const found = PENS.find((p) => p[0] === pen);
+  return found ? found[1] : "#ff5fa2";
+}
+
+function getCardPen(idx) {
+  return mixMode ? MIX_ASSIGNMENTS[idx % MIX_ASSIGNMENTS.length] : activePen;
+}
+
+function renderSwatches() {
+  const el = document.getElementById("swatches");
+  el.innerHTML = "";
+  for (const [name, hex] of PENS) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "swatch" + (!mixMode && activePen === name ? " active" : "");
+    btn.innerHTML = '<span class="dot" style="background:' + hex + '"></span><span>' + name + '</span>';
+    btn.addEventListener("click", () => {
+      activePen = name;
+      mixMode = false;
+      updateUI();
+    });
+    el.appendChild(btn);
+  }
+}
+
+function renderBaselines() {
+  const el = document.getElementById("baselines");
+  const hex = getHex(activePen);
+  el.innerHTML = BASELINES.map((b) => {
+    const sizes = [16, 24, 32, 64];
+    const items = sizes.map((sz) => {
+      const svg = b.render(hex, b.id + "-" + sz).replace("<svg ", '<svg width="' + sz + '" height="' + sz + '" ');
+      return '<div class="scale-item">' + svg + '<span class="px">' + sz + 'px</span></div>';
+    }).join("");
+    return '<article class="base-card' + (b.warn ? " warn" : "") + '">' +
+      '<div class="base-top">' +
+        '<div>' +
+          '<div class="base-role">' + b.role + '</div>' +
+          '<div class="base-title">' + b.title + '</div>' +
+        '</div>' +
+        '<span class="base-badge ' + b.badgeClass + '">' + b.badge + '</span>' +
+      '</div>' +
+      '<div class="base-scales">' +
+        '<div class="scale-pair">' + items + '</div>' +
+        '<div class="endpoint">' + b.endpoint.replace("<pen>", activePen) + '</div>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+}
+
+function sizedSvg(raw, sz) {
+  return raw.replace("<svg ", '<svg width="' + sz + '" height="' + sz + '" ');
+}
+
+function renderCards() {
+  const el = document.getElementById("cards");
+  el.innerHTML = CANDIDATES.map((c, idx) => {
+    const pen = getCardPen(idx);
+    const hex = getHex(pen);
+    const o = tintHex(hex, 0.16);
+    const i = tintHex(hex, 0.42);
+    const heroSvg = sizedSvg(c.render(hex, c.id + "-hero"), 180);
+    const scaleSizes = [16, 24, 32, 64];
+    const scaleHtml = scaleSizes.map((sz) => {
+      return '<div class="scale-item">' + sizedSvg(c.render(hex, c.id + "-s" + sz), sz) + '<span class="px">' + sz + 'px</span></div>';
+    }).join("");
+    const darkFav = sizedSvg(c.render(hex, c.id + "-td"), 16);
+    const lightFav = sizedSvg(c.render(hex, c.id + "-tl"), 16);
+    const favActive = activeTabFav === c.id;
+    return '<article class="card" data-id="' + c.id + '">' +
+      '<div class="card-head">' +
+        '<div>' +
+          '<div class="card-title-row">' +
+            '<span class="idx">' + c.num + '</span>' +
+            '<h3>' + c.name + '</h3>' +
+          '</div>' +
+          '<p class="geo-note">' + c.note + '</p>' +
+        '</div>' +
+        '<span class="tech-badge">' + c.badge + '</span>' +
+      '</div>' +
+      '<div class="stage-row">' +
+        '<div class="hero-box' + (showGrid ? " show-grid" : "") + '">' +
+          heroSvg +
+          '<span class="hero-pen-tag">180px | ' + pen + ' ' + hex + '</span>' +
+        '</div>' +
+        '<div class="side-panel">' +
+          '<div class="scale-box">' +
+            '<div class="label">Live Vector Scale Check</div>' +
+            '<div class="scale-strip">' + scaleHtml + '</div>' +
+          '</div>' +
+          '<div class="tab-sims">' +
+            '<div class="chrome-strip dark">' +
+              '<div class="tab active"><span class="fav">' + darkFav + '</span><span>' + pen + ' product</span><span class="close">&times;</span></div>' +
+              '<div class="tab inactive"><span>docs</span></div>' +
+              '<span class="tab-mode">Dark Tab</span>' +
+            '</div>' +
+            '<div class="chrome-strip light">' +
+              '<div class="tab active"><span class="fav">' + lightFav + '</span><span>' + pen + ' product</span><span class="close">&times;</span></div>' +
+              '<div class="tab inactive"><span>docs</span></div>' +
+              '<span class="tab-mode">Light Tab</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card-foot">' +
+        '<span class="foot-meta">outer ' + o + ' (+16%) | inner ' + i + ' (+42%)</span>' +
+        '<div class="btn-group">' +
+          '<button class="btn fav-btn' + (favActive ? " fav-active" : "") + '" type="button" data-fav="' + c.id + '" data-idx="' + idx + '">' + (favActive ? "Tab Active" : "Try in Tab") + '</button>' +
+          '<button class="btn copy-btn" type="button" data-copy="' + c.id + '" data-idx="' + idx + '">Copy SVG</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+
+  el.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const idx = Number(btn.getAttribute("data-idx"));
+      const cand = CANDIDATES[idx];
+      const pen = getCardPen(idx);
+      const raw = cand.render(getHex(pen), cand.id);
+      try {
+        await navigator.clipboard.writeText(raw);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = raw;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      btn.textContent = "Copied";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = "Copy SVG";
+        btn.classList.remove("copied");
+      }, 1400);
+    });
+  });
+
+  el.querySelectorAll(".fav-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-idx"));
+      const cand = CANDIDATES[idx];
+      const pen = getCardPen(idx);
+      const raw = cand.render(getHex(pen), cand.id + "-tabfav");
+      const link = document.getElementById("live-favicon");
+      link.href = "data:image/svg+xml," + encodeURIComponent(raw);
+      activeTabFav = cand.id;
+      updateUI();
+    });
+  });
+}
+
+function renderShowdown() {
+  const el = document.getElementById("showdown");
+  const hex = getHex(activePen);
+  const baseCells = BASELINES.map((b) => {
+    return '<div class="sd-cell baseline">' +
+      sizedSvg(b.render(hex, "sd-" + b.id), 16) +
+      '<span class="sd-name">' + (b.warn ? "current (not cube)" : b.role.toLowerCase()) + '</span>' +
+    '</div>';
+  });
+  const candCells = CANDIDATES.map((c, idx) => {
+    const h = getHex(getCardPen(idx));
+    return '<div class="sd-cell">' +
+      sizedSvg(c.render(h, "sd-" + c.id), 16) +
+      '<span class="sd-name">' + c.num + ' ' + c.name.split(" ")[0] + '</span>' +
+    '</div>';
+  });
+  el.innerHTML = baseCells.concat(candCells).join("");
+}
+
+function updateUI() {
+  const hex = getHex(activePen);
+  document.documentElement.style.setProperty("--accent", hex);
+  document.getElementById("active-pen-name").textContent = mixMode ? "multi-pen mix" : activePen;
+  document.getElementById("active-pen-hex").textContent = mixMode ? "6 vivid pens" : hex;
+  document.getElementById("active-pen-tints").textContent = mixMode
+    ? "strawberrychips, control-plane, flux, geode, kelpie, barn"
+    : "+16% " + tintHex(hex, 0.16) + " | +42% " + tintHex(hex, 0.42);
+  document.getElementById("toggle-mix").textContent = mixMode ? "Mode: Multi-Pen Mix" : "Mode: Single Pen";
+  document.getElementById("toggle-mix").classList.toggle("active", mixMode);
+  document.getElementById("toggle-grid").textContent = showGrid ? "Hero Grid: On" : "Hero Grid: Off";
+  document.getElementById("toggle-grid").classList.toggle("active", showGrid);
+
+  renderSwatches();
+  renderBaselines();
+  renderCards();
+  renderShowdown();
+}
+
+document.getElementById("toggle-mix").addEventListener("click", () => {
+  mixMode = !mixMode;
+  updateUI();
+});
+
+document.getElementById("toggle-grid").addEventListener("click", () => {
+  showGrid = !showGrid;
+  updateUI();
+});
+
+updateUI();
+</script>
+</body>
+</html>

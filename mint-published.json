@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-25T01:58:09.076Z",
+  "publicUrl": "https://mint.mildlyawesome.com",
+  "slugs": {
+    "dune-crafting-u1-slot": {
+      "slug": "dune-crafting-u1-slot",
+      "rev": "r0001-2026-12-25T015013621Z",
+      "title": "U1: Arrakis Slot Machine - Dune L100 Crafting",
+      "url": "https://mint.mildlyawesome.com/dune-crafting-u1-slot/",
+      "approvedAt": "2026-12-25T01:58:07.869Z",
+      "history": []
+    },
+    "dune-crafting-u2-drop": {
+      "slug": "dune-crafting-u2-drop",
+      "rev": "r0001-2026-12-25T015013622Z",
+      "title": "U2: 999-Token Physics Bin Drop - Dune L100",
+      "url": "https://mint.mildlyawesome.com/dune-crafting-u2-drop/",
+      "approvedAt": "2026-12-25T01:58:08.282Z",
+      "history": []
+    },
+    "dune-crafting-u3-dial": {
+      "slug": "dune-crafting-u3-dial",
+      "rev": "r0001-2026-12-25T015013623Z",
+      "title": "U3: Arcade Dial & Myth-Buster Cards - Dune L100",
+      "url": "https://mint.mildlyawesome.com/dune-crafting-u3-dial/",
+      "approvedAt": "2026-12-25T01:58:08.675Z",
+      "history": []
+    },
+    "dune-crafting-u4-toybox": {
+      "slug": "dune-crafting-u4-toybox",
+      "rev": "r0001-2026-12-25T015013624Z",
+      "title": "U4: Brutalist OLED Toybox - Dune L100",
+      "url": "https://mint.mildlyawesome.com/dune-crafting-u4-toybox/",
+      "approvedAt": "2026-12-25T01:58:09.076Z",
+      "history": []
+    }
+  }
+}

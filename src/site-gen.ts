@@ -14,6 +14,7 @@
  */
 import { raceChat, getKey } from "@flux/fluxling";
 import { orderedChain, modelChain } from "./rewrite.ts";
+import { injectFaviconHead } from "../theme/favicon-stack.ts";
 
 export interface SiteGenInput {
   slug?: string;

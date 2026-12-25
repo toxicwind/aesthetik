@@ -1,0 +1,44 @@
+{
+  "theme": "04 Isometric Monolith",
+  "grammar": "[ pens > pen > product ] | agent",
+  "dna": "30 deg axonometric",
+  "defaultPen": "control-plane",
+  "defaultColor": "#5ad1c4",
+  "background": "#0b0e14",
+  "roles": {
+    "pens": "iso plaza",
+    "pen": "open slab",
+    "product": "monolith cube",
+    "agent": "iso pylon"
+  },
+  "pens": {
+    "control-plane": "#5ad1c4",
+    "strawberrychips": "#ff5fa2",
+    "flux": "#f5a623",
+    "geode": "#a78bfa",
+    "dedicated": "#c084fc",
+    "kelpie": "#38bdf8",
+    "hermes": "#fbbf24",
+    "olympus": "#e2e8f0",
+    "forge": "#fb7185",
+    "mosaic": "#818cf8",
+    "barn": "#a3e635",
+    "fathom": "#2dd4bf",
+    "llama": "#fb923c",
+    "army": "#4ade80",
+    "netrace": "#22d3ee",
+    "agentic-moment": "#f472b6",
+    "rig": "#94a3b8"
+  },
+  "endpoints": {
+    "svg": "/theme/iso/<role>/<pen>.svg",
+    "faviconSvg": "/theme/iso/<role>/<pen>/favicon.svg",
+    "faviconIco": "/theme/iso/<role>/<pen>/favicon.ico",
+    "favicon96": "/theme/iso/<role>/<pen>/favicon-96x96.png",
+    "appleTouchIcon": "/theme/iso/<role>/<pen>/apple-touch-icon.png",
+    "manifest192": "/theme/iso/<role>/<pen>/web-app-manifest-192x192.png",
+    "manifest512": "/theme/iso/<role>/<pen>/web-app-manifest-512x512.png",
+    "webmanifest": "/theme/iso/<role>/<pen>/site.webmanifest",
+    "legacyCompatible": "/theme/<diamond|product|hexagon>/<pen>.svg?style=iso"
+  }
+}

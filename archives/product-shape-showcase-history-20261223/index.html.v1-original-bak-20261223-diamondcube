@@ -1,0 +1,2315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Product Shape Showcase - pens icon grammar</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%225%22%20ry%3D%225%22%20stroke%3D%22%2374d8cd%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%227.5%22%20y%3D%227.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%222.5%22%20ry%3D%222.5%22%20fill%3D%22%239fe4dc%22%20opacity%3D%220.45%22%20stroke%3D%22%239fe4dc%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E" />
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 24px 96px;
+    background: #0b0e14;
+    color: #e5e7eb;
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+  header {
+    max-width: 1380px;
+    margin: 0 auto 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 14px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #f8fafc;
+  }
+  h1 span { color: #5ad1c4; }
+  p.lead {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+  .tag {
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    color: #5ad1c4;
+    border: 1px solid rgba(90, 209, 196, 0.28);
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #0f1520;
+  }
+  .main { max-width: 1380px; margin: 0 auto; }
+  .anchors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .anchor-box {
+    background: #10151f;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .anchor-glyphs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .anchor-meta strong {
+    display: block;
+    font-size: 13px;
+    color: #f1f5f9;
+  }
+  .anchor-meta span {
+    display: block;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 2px;
+  }
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .nav-pills a {
+    text-decoration: none;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    color: #cbd5e1;
+    background: #10151f;
+    border: 1px solid #1e293b;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .nav-pills a:hover {
+    border-color: #5ad1c4;
+    color: #5ad1c4;
+  }
+  h2.section-title {
+    margin: 28px 0 12px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #94a3b8;
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 8px;
+  }
+  .wrap {
+    overflow-x: auto;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0d1119;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    padding: 10px 10px;
+    border-bottom: 1px solid #1e293b;
+    white-space: nowrap;
+    background: #10151f;
+  }
+  th small {
+    display: block;
+    font-size: 10px;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #64748b;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+  th.ref-sep, td.ref-sep {
+    border-right: 1px solid #263348;
+  }
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #141a24;
+    vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(90, 209, 196, 0.03); }
+  td.pen .name {
+    display: block;
+    font-weight: 600;
+    color: #f1f5f9;
+    white-space: nowrap;
+  }
+  td.pen .hex, td.pen .sub {
+    display: block;
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    color: #64748b;
+  }
+  td.ref-col {
+    background: #0b0f17;
+  }
+  label.pick {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    border-radius: 7px;
+    padding: 6px;
+    border: 1px solid transparent;
+  }
+  label.pick:hover { background: rgba(90, 209, 196, 0.05); }
+  label.pick:has(input:checked) {
+    border-color: rgba(90, 209, 196, 0.6);
+    background: rgba(90, 209, 196, 0.1);
+  }
+  .grp {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  input[type="checkbox"] {
+    accent-color: #5ad1c4;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+    margin: 0;
+  }
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .variant-card {
+    background: #0f131c;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .variant-card:has(.variant-title input:checked) {
+    border-color: #5ad1c4;
+    background: #111924;
+  }
+  .variant-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .variant-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    color: #f8fafc;
+  }
+  .vnum {
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    color: #5ad1c4;
+    background: #122126;
+    border: 1px solid rgba(90, 209, 196, 0.35);
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+  .variant-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+  }
+  .spec {
+    color: #cbd5e1;
+    background: #161d2b;
+    border: 1px solid #263348;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  .shades {
+    color: #94a3b8;
+    background: #0b0e14;
+    border: 1px solid #1e293b;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  .vnote {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    color: #94a3b8;
+    line-height: 1.45;
+  }
+  .scale-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .scale-block {
+    background: #0b0e14;
+    border: 1px solid #1a2232;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .scale-label {
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+  .scale-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 12px;
+    min-height: 116px;
+  }
+  .scale-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .scale-item span {
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    color: #94a3b8;
+  }
+  .scale-item.ref span { color: #64748b; }
+  .palette-bar {
+    border-top: 1px solid #1a2232;
+    padding-top: 10px;
+  }
+  .palette-label {
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+    margin-bottom: 8px;
+  }
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 8px;
+  }
+  .swatch-cell {
+    background: #0b0e14;
+    border: 1px solid #1a2232;
+    border-radius: 7px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .swatch-icons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .icon-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-slot.ref {
+    opacity: 0.88;
+  }
+  .swatch-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .swatch-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+  .swatch-hex {
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    color: #64748b;
+  }
+  .bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #0b0e14;
+    border-top: 1px solid #1e293b;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 50;
+  }
+  .bar .count {
+    font-size: 12px;
+    color: #5ad1c4;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .bar .readout {
+    flex: 1;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  button {
+    background: #142228;
+    color: #5ad1c4;
+    border: 1px solid rgba(90, 209, 196, 0.4);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  button:hover { background: #1a2d35; }
+  button.ghost {
+    background: #0b0e14;
+    color: #94a3b8;
+    border-color: #334155;
+  }
+  button.ghost:hover {
+    border-color: #64748b;
+    color: #e2e8f0;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>pens <span>PRODUCT_SHAPES</span> vs Pen #3 &amp; Agent #4</h1>
+      <p class="lead">8 dual-layer geometric shape candidates for Products compared side-by-side at 16px, 24px, 48px, and 96px across 6 approved pen colors on matte #0b0e14 (zero glass blur).</p>
+    </div>
+    <span class="tag">aesthetik :25270 · matte dark · 24x24 viewBox</span>
+  </header>
+
+  <main class="main">
+    <section class="anchors">
+      <div class="anchor-box">
+        <div class="anchor-glyphs">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+        </div>
+        <div class="anchor-meta">
+          <strong>#3 Double-Diamond (Pen Anchor)</strong>
+          <span>outer +16%, inner +42% @ 0.45 · pens, dashboards, repos, apps</span>
+        </div>
+      </div>
+      <div class="anchor-box">
+        <div class="anchor-glyphs">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+        </div>
+        <div class="anchor-meta">
+          <strong>#4 Agent Hexagon (Agent Anchor)</strong>
+          <span>stroke 2 + inner fill 0.28 · any agent surface or badge</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="nav-pills">
+      <a href="#v1">#1 Double Squircle</a><a href="#v2">#2 Chamfered Square</a><a href="#v3">#3 Isometric Cube</a><a href="#v4">#4 Stacked Tiles</a><a href="#v5">#5 Concentric Ring</a><a href="#v6">#6 Shield / Badge</a><a href="#v7">#7 Plus-Box / Aperture</a><a href="#v8">#8 Rounded Triangle / Prism</a>
+    </nav>
+
+    <h2 class="section-title">At-a-Glance Comparison Matrix (16px favicon &amp; 24px UI)</h2>
+    <div class="wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Pen / Palette</th>
+            <th>#3 Pen<small>Double-Diamond</small></th>
+            <th class="ref-sep">#4 Agent<small>Hexagon</small></th>
+            <th>#1 Double Squircle<small>16px / 24px</small></th><th>#2 Chamfered Square<small>16px / 24px</small></th><th>#3 Isometric Cube<small>16px / 24px</small></th><th>#4 Stacked Tiles<small>16px / 24px</small></th><th>#5 Concentric Ring<small>16px / 24px</small></th><th>#6 Shield / Badge<small>16px / 24px</small></th><th>#7 Plus-Box / Aperture<small>16px / 24px</small></th><th>#8 Rounded Triangle / Prism<small>16px / 24px</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          
+    <tr>
+      <td class="pen">
+        <span class="name">control-plane</span>
+        <span class="hex">#5ad1c4</span>
+        <span class="sub">#74d8cd / #9fe4dc</span>
+      </td>
+      <td class="ref-col">
+        <div class="grp">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+        </div>
+      </td>
+      <td class="ref-col ref-sep">
+        <div class="grp">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+        </div>
+      </td>
+      
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="double-squircle:control-plane" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#74d8cd" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#74d8cd" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="chamfered-square:control-plane" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#74d8cd" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#74d8cd" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="isometric-cube:control-plane" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#74d8cd" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#9fe4dc" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#9fe4dc" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#74d8cd" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#9fe4dc" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#9fe4dc" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="stacked-tiles:control-plane" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#9fe4dc" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#9fe4dc" fill-opacity="0.35" stroke="#74d8cd" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#9fe4dc" opacity="0.65"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#9fe4dc" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#9fe4dc" fill-opacity="0.35" stroke="#74d8cd" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#9fe4dc" opacity="0.65"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="concentric-ring:control-plane" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><circle cx="12" cy="12" r="9" stroke="#74d8cd" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#9fe4dc" opacity="0.52" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="9" stroke="#74d8cd" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#9fe4dc" opacity="0.52" stroke="#9fe4dc" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="shield-badge:control-plane" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#74d8cd" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#74d8cd" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="plus-box-aperture:control-plane" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#74d8cd" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#9fe4dc" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#9fe4dc" opacity="0.72"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#74d8cd" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#9fe4dc" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#9fe4dc" opacity="0.72"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="rounded-triangle-prism:control-plane" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#74d8cd" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#74d8cd" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+    </tr>
+    <tr>
+      <td class="pen">
+        <span class="name">strawberrychips</span>
+        <span class="hex">#ff5fa2</span>
+        <span class="sub">#ff78b0 / #ffa2c9</span>
+      </td>
+      <td class="ref-col">
+        <div class="grp">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ff78b0" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff78b0" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg>
+        </div>
+      </td>
+      <td class="ref-col ref-sep">
+        <div class="grp">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ff5fa2" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#ff5fa2" opacity="0.28" stroke="none"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff5fa2" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#ff5fa2" opacity="0.28" stroke="none"/></svg>
+        </div>
+      </td>
+      
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="double-squircle:strawberrychips" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#ff78b0" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#ff78b0" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="chamfered-square:strawberrychips" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#ff78b0" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#ff78b0" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="isometric-cube:strawberrychips" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#ff78b0" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#ffa2c9" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#ffa2c9" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#ff78b0" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#ffa2c9" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#ffa2c9" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="stacked-tiles:strawberrychips" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#ffa2c9" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#ffa2c9" fill-opacity="0.35" stroke="#ff78b0" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#ffa2c9" opacity="0.65"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#ffa2c9" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#ffa2c9" fill-opacity="0.35" stroke="#ff78b0" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#ffa2c9" opacity="0.65"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="concentric-ring:strawberrychips" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><circle cx="12" cy="12" r="9" stroke="#ff78b0" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#ffa2c9" opacity="0.52" stroke="#ffa2c9" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="9" stroke="#ff78b0" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#ffa2c9" opacity="0.52" stroke="#ffa2c9" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="shield-badge:strawberrychips" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#ff78b0" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#ff78b0" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="plus-box-aperture:strawberrychips" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#ff78b0" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#ffa2c9" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#ffa2c9" opacity="0.72"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#ff78b0" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#ffa2c9" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#ffa2c9" opacity="0.72"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="rounded-triangle-prism:strawberrychips" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#ff78b0" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#ff78b0" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+    </tr>
+    <tr>
+      <td class="pen">
+        <span class="name">flux</span>
+        <span class="hex">#f5a623</span>
+        <span class="sub">#f6b446 / #f9cb7f</span>
+      </td>
+      <td class="ref-col">
+        <div class="grp">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#f6b446" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f6b446" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg>
+        </div>
+      </td>
+      <td class="ref-col ref-sep">
+        <div class="grp">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#f5a623" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f5a623" opacity="0.28" stroke="none"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f5a623" opacity="0.28" stroke="none"/></svg>
+        </div>
+      </td>
+      
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="double-squircle:flux" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#f6b446" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#f6b446" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="chamfered-square:flux" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#f6b446" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#f6b446" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="isometric-cube:flux" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#f6b446" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#f9cb7f" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#f9cb7f" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#f6b446" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#f9cb7f" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#f9cb7f" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="stacked-tiles:flux" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#f9cb7f" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#f9cb7f" fill-opacity="0.35" stroke="#f6b446" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#f9cb7f" opacity="0.65"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#f9cb7f" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#f9cb7f" fill-opacity="0.35" stroke="#f6b446" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#f9cb7f" opacity="0.65"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="concentric-ring:flux" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><circle cx="12" cy="12" r="9" stroke="#f6b446" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#f9cb7f" opacity="0.52" stroke="#f9cb7f" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="9" stroke="#f6b446" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#f9cb7f" opacity="0.52" stroke="#f9cb7f" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="shield-badge:flux" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#f6b446" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#f6b446" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="plus-box-aperture:flux" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#f6b446" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#f9cb7f" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#f9cb7f" opacity="0.72"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#f6b446" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#f9cb7f" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#f9cb7f" opacity="0.72"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="rounded-triangle-prism:flux" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#f6b446" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#f6b446" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+    </tr>
+    <tr>
+      <td class="pen">
+        <span class="name">agentic-moment</span>
+        <span class="hex">#f472b6</span>
+        <span class="sub">#f588c1 / #f8add4</span>
+      </td>
+      <td class="ref-col">
+        <div class="grp">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#f588c1" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f588c1" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg>
+        </div>
+      </td>
+      <td class="ref-col ref-sep">
+        <div class="grp">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f472b6" opacity="0.28" stroke="none"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f472b6" opacity="0.28" stroke="none"/></svg>
+        </div>
+      </td>
+      
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="double-squircle:agentic-moment" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#f588c1" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#f588c1" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="chamfered-square:agentic-moment" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#f588c1" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#f588c1" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="isometric-cube:agentic-moment" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#f588c1" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#f8add4" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#f8add4" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#f588c1" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#f8add4" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#f8add4" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="stacked-tiles:agentic-moment" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#f8add4" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#f8add4" fill-opacity="0.35" stroke="#f588c1" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#f8add4" opacity="0.65"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#f8add4" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#f8add4" fill-opacity="0.35" stroke="#f588c1" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#f8add4" opacity="0.65"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="concentric-ring:agentic-moment" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><circle cx="12" cy="12" r="9" stroke="#f588c1" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#f8add4" opacity="0.52" stroke="#f8add4" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="9" stroke="#f588c1" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#f8add4" opacity="0.52" stroke="#f8add4" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="shield-badge:agentic-moment" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#f588c1" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#f588c1" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="plus-box-aperture:agentic-moment" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#f588c1" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#f8add4" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#f8add4" opacity="0.72"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#f588c1" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#f8add4" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#f8add4" opacity="0.72"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="rounded-triangle-prism:agentic-moment" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#f588c1" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#f588c1" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+    </tr>
+    <tr>
+      <td class="pen">
+        <span class="name">dedicated</span>
+        <span class="hex">#c084fc</span>
+        <span class="sub">#ca97fc / #dab7fd</span>
+      </td>
+      <td class="ref-col">
+        <div class="grp">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ca97fc" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ca97fc" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg>
+        </div>
+      </td>
+      <td class="ref-col ref-sep">
+        <div class="grp">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#c084fc" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#c084fc" opacity="0.28" stroke="none"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#c084fc" opacity="0.28" stroke="none"/></svg>
+        </div>
+      </td>
+      
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="double-squircle:dedicated" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#ca97fc" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#ca97fc" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="chamfered-square:dedicated" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#ca97fc" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#ca97fc" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="isometric-cube:dedicated" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#ca97fc" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#dab7fd" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#dab7fd" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#ca97fc" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#dab7fd" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#dab7fd" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="stacked-tiles:dedicated" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#dab7fd" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#dab7fd" fill-opacity="0.35" stroke="#ca97fc" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#dab7fd" opacity="0.65"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#dab7fd" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#dab7fd" fill-opacity="0.35" stroke="#ca97fc" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#dab7fd" opacity="0.65"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="concentric-ring:dedicated" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><circle cx="12" cy="12" r="9" stroke="#ca97fc" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#dab7fd" opacity="0.52" stroke="#dab7fd" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="9" stroke="#ca97fc" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#dab7fd" opacity="0.52" stroke="#dab7fd" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="shield-badge:dedicated" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#ca97fc" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#ca97fc" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="plus-box-aperture:dedicated" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#ca97fc" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#dab7fd" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#dab7fd" opacity="0.72"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#ca97fc" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#dab7fd" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#dab7fd" opacity="0.72"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="rounded-triangle-prism:dedicated" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#ca97fc" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#ca97fc" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+    </tr>
+    <tr>
+      <td class="pen">
+        <span class="name">rig</span>
+        <span class="hex">#94a3b8</span>
+        <span class="sub">#a5b1c3 / #c0c9d5</span>
+      </td>
+      <td class="ref-col">
+        <div class="grp">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#a5b1c3" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a5b1c3" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg>
+        </div>
+      </td>
+      <td class="ref-col ref-sep">
+        <div class="grp">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#94a3b8" opacity="0.28" stroke="none"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#94a3b8" opacity="0.28" stroke="none"/></svg>
+        </div>
+      </td>
+      
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="double-squircle:rig" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#a5b1c3" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#a5b1c3" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="chamfered-square:rig" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#a5b1c3" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#a5b1c3" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="isometric-cube:rig" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#a5b1c3" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#c0c9d5" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#c0c9d5" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#a5b1c3" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#c0c9d5" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#c0c9d5" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="stacked-tiles:rig" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#c0c9d5" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#c0c9d5" fill-opacity="0.35" stroke="#a5b1c3" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#c0c9d5" opacity="0.65"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#c0c9d5" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#c0c9d5" fill-opacity="0.35" stroke="#a5b1c3" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#c0c9d5" opacity="0.65"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="concentric-ring:rig" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><circle cx="12" cy="12" r="9" stroke="#a5b1c3" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#c0c9d5" opacity="0.52" stroke="#c0c9d5" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="9" stroke="#a5b1c3" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#c0c9d5" opacity="0.52" stroke="#c0c9d5" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="shield-badge:rig" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#a5b1c3" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#a5b1c3" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="plus-box-aperture:rig" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#a5b1c3" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#c0c9d5" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#c0c9d5" opacity="0.72"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#a5b1c3" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#c0c9d5" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#c0c9d5" opacity="0.72"/></svg>
+          </div>
+        </label>
+      </td>
+      <td>
+        <label class="pick">
+          <input type="checkbox" data-variant="rounded-triangle-prism:rig" />
+          <div class="grp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#a5b1c3" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#a5b1c3" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg>
+          </div>
+        </label>
+      </td>
+    </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">Detailed Scale &amp; Family Cohesion (16px / 24px / 48px / 96px)</h2>
+    <div class="cards">
+      
+  <section class="variant-card" id="v1">
+    <div class="variant-head">
+      <label class="variant-title">
+        <input type="checkbox" data-variant="PRODUCT:double-squircle" />
+        <span class="vnum">#1</span>
+        <span class="vname">Double Squircle</span>
+      </label>
+      <div class="variant-badges">
+        <span class="spec">rx 5 outer +16%, rx 2.5 inner +42%</span>
+        <span class="shades">#74d8cd / #9fe4dc</span>
+      </div>
+    </div>
+    <p class="vnote">16px: rock-solid upright silhouette with zero aliasing. Fit: classic app/product tile that mirrors #3 Double-Diamond grammar.</p>
+    <div class="scale-grid">
+      <div class="scale-block">
+        <div class="scale-label">16px favicon</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#74d8cd" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #1</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">24px UI</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#74d8cd" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #1</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">48px</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#74d8cd" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #1</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">96px</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#74d8cd" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #1</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div></div>
+    <div class="palette-bar">
+      <div class="palette-label">6 approved pen colors (Product / Pen #3 / Agent #4 at 24px)</div>
+      <div class="swatch-grid">
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="control-plane Product #1 (#5ad1c4)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#74d8cd" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="control-plane Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="control-plane Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">control-plane</span>
+          <span class="swatch-hex">#5ad1c4</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="strawberrychips Product #1 (#ff5fa2)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#ff78b0" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="strawberrychips Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff78b0" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="strawberrychips Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff5fa2" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#ff5fa2" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">strawberrychips</span>
+          <span class="swatch-hex">#ff5fa2</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="flux Product #1 (#f5a623)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#f6b446" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="flux Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f6b446" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="flux Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f5a623" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">flux</span>
+          <span class="swatch-hex">#f5a623</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="agentic-moment Product #1 (#f472b6)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#f588c1" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="agentic-moment Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f588c1" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="agentic-moment Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f472b6" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">agentic-moment</span>
+          <span class="swatch-hex">#f472b6</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="dedicated Product #1 (#c084fc)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#ca97fc" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="dedicated Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ca97fc" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="dedicated Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#c084fc" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">dedicated</span>
+          <span class="swatch-hex">#c084fc</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="rig Product #1 (#94a3b8)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke="#a5b1c3" stroke-width="2"/><rect x="7.5" y="7.5" width="9" height="9" rx="2.5" ry="2.5" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="rig Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a5b1c3" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="rig Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#94a3b8" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">rig</span>
+          <span class="swatch-hex">#94a3b8</span>
+        </div>
+      </div></div>
+    </div>
+  </section>
+  <section class="variant-card" id="v2">
+    <div class="variant-head">
+      <label class="variant-title">
+        <input type="checkbox" data-variant="PRODUCT:chamfered-square" />
+        <span class="vnum">#2</span>
+        <span class="vname">Chamfered Square</span>
+      </label>
+      <div class="variant-badges">
+        <span class="spec">beveled 8-edge tile +16% / +42%</span>
+        <span class="shades">#74d8cd / #9fe4dc</span>
+      </div>
+    </div>
+    <p class="vnote">16px: crisp flat sides resist rounding into a circle. Fit: machined hardware/module feel distinct from Pen diamond and Agent hex.</p>
+    <div class="scale-grid">
+      <div class="scale-block">
+        <div class="scale-label">16px favicon</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#74d8cd" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #2</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">24px UI</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#74d8cd" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #2</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">48px</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#74d8cd" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #2</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">96px</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#74d8cd" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #2</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div></div>
+    <div class="palette-bar">
+      <div class="palette-label">6 approved pen colors (Product / Pen #3 / Agent #4 at 24px)</div>
+      <div class="swatch-grid">
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="control-plane Product #2 (#5ad1c4)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#74d8cd" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="control-plane Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="control-plane Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">control-plane</span>
+          <span class="swatch-hex">#5ad1c4</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="strawberrychips Product #2 (#ff5fa2)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#ff78b0" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="strawberrychips Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff78b0" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="strawberrychips Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff5fa2" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#ff5fa2" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">strawberrychips</span>
+          <span class="swatch-hex">#ff5fa2</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="flux Product #2 (#f5a623)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#f6b446" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="flux Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f6b446" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="flux Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f5a623" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">flux</span>
+          <span class="swatch-hex">#f5a623</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="agentic-moment Product #2 (#f472b6)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#f588c1" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="agentic-moment Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f588c1" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="agentic-moment Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f472b6" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">agentic-moment</span>
+          <span class="swatch-hex">#f472b6</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="dedicated Product #2 (#c084fc)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#ca97fc" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="dedicated Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ca97fc" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="dedicated Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#c084fc" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">dedicated</span>
+          <span class="swatch-hex">#c084fc</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="rig Product #2 (#94a3b8)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M7.5 3h9L21 7.5v9L16.5 21h-9L3 16.5v-9L7.5 3z" stroke="#a5b1c3" stroke-width="2"/><path d="M9.75 7.5h4.5L16.5 9.75v4.5l-2.25 2.25h-4.5L7.5 14.25v-4.5L9.75 7.5z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="rig Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a5b1c3" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="rig Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#94a3b8" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">rig</span>
+          <span class="swatch-hex">#94a3b8</span>
+        </div>
+      </div></div>
+    </div>
+  </section>
+  <section class="variant-card" id="v3">
+    <div class="variant-head">
+      <label class="variant-title">
+        <input type="checkbox" data-variant="PRODUCT:isometric-cube" />
+        <span class="vnum">#3</span>
+        <span class="vname">Isometric Cube</span>
+      </label>
+      <div class="variant-badges">
+        <span class="spec">3D package outline + tinted top face</span>
+        <span class="shades">#74d8cd / #9fe4dc</span>
+      </div>
+    </div>
+    <p class="vnote">16px: outer outline approaches Agent hex unless Y-ribs stay bright. Fit: strongest literal package/build/service metaphor.</p>
+    <div class="scale-grid">
+      <div class="scale-block">
+        <div class="scale-label">16px favicon</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#74d8cd" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#9fe4dc" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#9fe4dc" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span>Product #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">24px UI</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#74d8cd" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#9fe4dc" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#9fe4dc" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span>Product #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">48px</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#74d8cd" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#9fe4dc" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#9fe4dc" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span>Product #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">96px</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#74d8cd" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#9fe4dc" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#9fe4dc" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span>Product #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div></div>
+    <div class="palette-bar">
+      <div class="palette-label">6 approved pen colors (Product / Pen #3 / Agent #4 at 24px)</div>
+      <div class="swatch-grid">
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="control-plane Product #3 (#5ad1c4)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#74d8cd" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#9fe4dc" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#9fe4dc" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <div class="icon-slot ref" title="control-plane Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="control-plane Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">control-plane</span>
+          <span class="swatch-hex">#5ad1c4</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="strawberrychips Product #3 (#ff5fa2)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#ff78b0" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#ffa2c9" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#ffa2c9" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <div class="icon-slot ref" title="strawberrychips Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff78b0" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="strawberrychips Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff5fa2" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#ff5fa2" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">strawberrychips</span>
+          <span class="swatch-hex">#ff5fa2</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="flux Product #3 (#f5a623)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#f6b446" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#f9cb7f" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#f9cb7f" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <div class="icon-slot ref" title="flux Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f6b446" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="flux Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f5a623" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">flux</span>
+          <span class="swatch-hex">#f5a623</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="agentic-moment Product #3 (#f472b6)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#f588c1" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#f8add4" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#f8add4" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <div class="icon-slot ref" title="agentic-moment Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f588c1" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="agentic-moment Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f472b6" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">agentic-moment</span>
+          <span class="swatch-hex">#f472b6</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="dedicated Product #3 (#c084fc)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#ca97fc" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#dab7fd" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#dab7fd" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <div class="icon-slot ref" title="dedicated Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ca97fc" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="dedicated Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#c084fc" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">dedicated</span>
+          <span class="swatch-hex">#c084fc</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="rig Product #3 (#94a3b8)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" stroke="#a5b1c3" stroke-width="2"/><path d="M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z" fill="#c0c9d5" opacity="0.45"/><path d="M3.8 7.25L12 12l8.2-4.75M12 12v9.5" stroke="#c0c9d5" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <div class="icon-slot ref" title="rig Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a5b1c3" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="rig Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#94a3b8" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">rig</span>
+          <span class="swatch-hex">#94a3b8</span>
+        </div>
+      </div></div>
+    </div>
+  </section>
+  <section class="variant-card" id="v4">
+    <div class="variant-head">
+      <label class="variant-title">
+        <input type="checkbox" data-variant="PRODUCT:stacked-tiles" />
+        <span class="vnum">#4</span>
+        <span class="vname">Stacked Tiles</span>
+      </label>
+      <div class="variant-badges">
+        <span class="spec">offset rear edge + front tinted card</span>
+        <span class="shades">#74d8cd / #9fe4dc</span>
+      </div>
+    </div>
+    <p class="vnote">16px: asymmetric L-cap reads cleanly as depth at favicon scale. Fit: clearly conveys product bundle, suite, or layered module.</p>
+    <div class="scale-grid">
+      <div class="scale-block">
+        <div class="scale-label">16px favicon</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#9fe4dc" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#9fe4dc" fill-opacity="0.35" stroke="#74d8cd" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#9fe4dc" opacity="0.65"/></svg>
+            <span>Product #4</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">24px UI</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#9fe4dc" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#9fe4dc" fill-opacity="0.35" stroke="#74d8cd" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#9fe4dc" opacity="0.65"/></svg>
+            <span>Product #4</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">48px</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#9fe4dc" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#9fe4dc" fill-opacity="0.35" stroke="#74d8cd" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#9fe4dc" opacity="0.65"/></svg>
+            <span>Product #4</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">96px</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#9fe4dc" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#9fe4dc" fill-opacity="0.35" stroke="#74d8cd" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#9fe4dc" opacity="0.65"/></svg>
+            <span>Product #4</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div></div>
+    <div class="palette-bar">
+      <div class="palette-label">6 approved pen colors (Product / Pen #3 / Agent #4 at 24px)</div>
+      <div class="swatch-grid">
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="control-plane Product #4 (#5ad1c4)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#9fe4dc" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#9fe4dc" fill-opacity="0.35" stroke="#74d8cd" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#9fe4dc" opacity="0.65"/></svg></div>
+          <div class="icon-slot ref" title="control-plane Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="control-plane Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">control-plane</span>
+          <span class="swatch-hex">#5ad1c4</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="strawberrychips Product #4 (#ff5fa2)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#ffa2c9" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#ffa2c9" fill-opacity="0.35" stroke="#ff78b0" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#ffa2c9" opacity="0.65"/></svg></div>
+          <div class="icon-slot ref" title="strawberrychips Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff78b0" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="strawberrychips Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff5fa2" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#ff5fa2" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">strawberrychips</span>
+          <span class="swatch-hex">#ff5fa2</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="flux Product #4 (#f5a623)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#f9cb7f" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#f9cb7f" fill-opacity="0.35" stroke="#f6b446" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#f9cb7f" opacity="0.65"/></svg></div>
+          <div class="icon-slot ref" title="flux Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f6b446" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="flux Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f5a623" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">flux</span>
+          <span class="swatch-hex">#f5a623</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="agentic-moment Product #4 (#f472b6)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#f8add4" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#f8add4" fill-opacity="0.35" stroke="#f588c1" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#f8add4" opacity="0.65"/></svg></div>
+          <div class="icon-slot ref" title="agentic-moment Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f588c1" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="agentic-moment Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f472b6" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">agentic-moment</span>
+          <span class="swatch-hex">#f472b6</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="dedicated Product #4 (#c084fc)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#dab7fd" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#dab7fd" fill-opacity="0.35" stroke="#ca97fc" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#dab7fd" opacity="0.65"/></svg></div>
+          <div class="icon-slot ref" title="dedicated Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ca97fc" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="dedicated Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#c084fc" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">dedicated</span>
+          <span class="swatch-hex">#c084fc</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="rig Product #4 (#94a3b8)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M8 4h10.5a2.5 2.5 0 0 1 2.5 2.5V16" stroke="#c0c9d5" stroke-width="1.75" stroke-linecap="round" opacity="0.72"/><rect x="3" y="8" width="13.5" height="12.5" rx="2.5" fill="#c0c9d5" fill-opacity="0.35" stroke="#a5b1c3" stroke-width="2"/><rect x="7" y="12" width="5.5" height="4.5" rx="1" fill="#c0c9d5" opacity="0.65"/></svg></div>
+          <div class="icon-slot ref" title="rig Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a5b1c3" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="rig Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#94a3b8" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">rig</span>
+          <span class="swatch-hex">#94a3b8</span>
+        </div>
+      </div></div>
+    </div>
+  </section>
+  <section class="variant-card" id="v5">
+    <div class="variant-head">
+      <label class="variant-title">
+        <input type="checkbox" data-variant="PRODUCT:concentric-ring" />
+        <span class="vnum">#5</span>
+        <span class="vname">Concentric Ring</span>
+      </label>
+      <div class="variant-badges">
+        <span class="spec">r=9 outer stroke + r=4 core dot</span>
+        <span class="shades">#74d8cd / #9fe4dc</span>
+      </div>
+    </div>
+    <p class="vnote">16px: highest geometric contrast against polygonal Pen/Agent glyphs. Fit: crisp target/service endpoint, slightly generic.</p>
+    <div class="scale-grid">
+      <div class="scale-block">
+        <div class="scale-label">16px favicon</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><circle cx="12" cy="12" r="9" stroke="#74d8cd" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#9fe4dc" opacity="0.52" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #5</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">24px UI</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="9" stroke="#74d8cd" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#9fe4dc" opacity="0.52" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #5</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">48px</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none"><circle cx="12" cy="12" r="9" stroke="#74d8cd" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#9fe4dc" opacity="0.52" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #5</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">96px</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none"><circle cx="12" cy="12" r="9" stroke="#74d8cd" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#9fe4dc" opacity="0.52" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #5</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div></div>
+    <div class="palette-bar">
+      <div class="palette-label">6 approved pen colors (Product / Pen #3 / Agent #4 at 24px)</div>
+      <div class="swatch-grid">
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="control-plane Product #5 (#5ad1c4)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="9" stroke="#74d8cd" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#9fe4dc" opacity="0.52" stroke="#9fe4dc" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="control-plane Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="control-plane Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">control-plane</span>
+          <span class="swatch-hex">#5ad1c4</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="strawberrychips Product #5 (#ff5fa2)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="9" stroke="#ff78b0" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#ffa2c9" opacity="0.52" stroke="#ffa2c9" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="strawberrychips Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff78b0" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="strawberrychips Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff5fa2" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#ff5fa2" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">strawberrychips</span>
+          <span class="swatch-hex">#ff5fa2</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="flux Product #5 (#f5a623)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="9" stroke="#f6b446" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#f9cb7f" opacity="0.52" stroke="#f9cb7f" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="flux Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f6b446" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="flux Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f5a623" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">flux</span>
+          <span class="swatch-hex">#f5a623</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="agentic-moment Product #5 (#f472b6)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="9" stroke="#f588c1" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#f8add4" opacity="0.52" stroke="#f8add4" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="agentic-moment Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f588c1" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="agentic-moment Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f472b6" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">agentic-moment</span>
+          <span class="swatch-hex">#f472b6</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="dedicated Product #5 (#c084fc)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="9" stroke="#ca97fc" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#dab7fd" opacity="0.52" stroke="#dab7fd" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="dedicated Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ca97fc" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="dedicated Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#c084fc" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">dedicated</span>
+          <span class="swatch-hex">#c084fc</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="rig Product #5 (#94a3b8)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="9" stroke="#a5b1c3" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#c0c9d5" opacity="0.52" stroke="#c0c9d5" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="rig Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a5b1c3" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="rig Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#94a3b8" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">rig</span>
+          <span class="swatch-hex">#94a3b8</span>
+        </div>
+      </div></div>
+    </div>
+  </section>
+  <section class="variant-card" id="v6">
+    <div class="variant-head">
+      <label class="variant-title">
+        <input type="checkbox" data-variant="PRODUCT:shield-badge" />
+        <span class="vnum">#6</span>
+        <span class="vname">Shield / Badge</span>
+      </label>
+      <div class="variant-badges">
+        <span class="spec">flat-top vertical emblem + inner core</span>
+        <span class="shades">#74d8cd / #9fe4dc</span>
+      </div>
+    </div>
+    <p class="vnote">16px: flat top edge anchors strongly with clear downward taper. Fit: evokes verified product/daemon, authoritative feel.</p>
+    <div class="scale-grid">
+      <div class="scale-block">
+        <div class="scale-label">16px favicon</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#74d8cd" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #6</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">24px UI</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#74d8cd" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #6</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">48px</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#74d8cd" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #6</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">96px</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#74d8cd" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #6</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div></div>
+    <div class="palette-bar">
+      <div class="palette-label">6 approved pen colors (Product / Pen #3 / Agent #4 at 24px)</div>
+      <div class="swatch-grid">
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="control-plane Product #6 (#5ad1c4)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#74d8cd" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="control-plane Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="control-plane Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">control-plane</span>
+          <span class="swatch-hex">#5ad1c4</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="strawberrychips Product #6 (#ff5fa2)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#ff78b0" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="strawberrychips Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff78b0" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="strawberrychips Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff5fa2" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#ff5fa2" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">strawberrychips</span>
+          <span class="swatch-hex">#ff5fa2</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="flux Product #6 (#f5a623)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#f6b446" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="flux Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f6b446" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="flux Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f5a623" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">flux</span>
+          <span class="swatch-hex">#f5a623</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="agentic-moment Product #6 (#f472b6)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#f588c1" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="agentic-moment Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f588c1" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="agentic-moment Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f472b6" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">agentic-moment</span>
+          <span class="swatch-hex">#f472b6</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="dedicated Product #6 (#c084fc)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#ca97fc" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="dedicated Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ca97fc" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="dedicated Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#c084fc" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">dedicated</span>
+          <span class="swatch-hex">#c084fc</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="rig Product #6 (#94a3b8)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M4.5 4h15v6.2c0 5.2-3.2 9-7.5 11.3-4.3-2.3-7.5-6.1-7.5-11.3V4z" stroke="#a5b1c3" stroke-width="2"/><path d="M8 7.5h8v2.8c0 3.1-1.7 5.5-4 7-2.3-1.5-4-3.9-4-7V7.5z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="rig Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a5b1c3" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="rig Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#94a3b8" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">rig</span>
+          <span class="swatch-hex">#94a3b8</span>
+        </div>
+      </div></div>
+    </div>
+  </section>
+  <section class="variant-card" id="v7">
+    <div class="variant-head">
+      <label class="variant-title">
+        <input type="checkbox" data-variant="PRODUCT:plus-box-aperture" />
+        <span class="vnum">#7</span>
+        <span class="vname">Plus-Box / Aperture</span>
+      </label>
+      <div class="variant-badges">
+        <span class="spec">rx 4 frame + center crosshair + core</span>
+        <span class="shades">#74d8cd / #9fe4dc</span>
+      </div>
+    </div>
+    <p class="vnote">16px: inner crosshair adds technical density that softens slightly at 16px. Fit: strong instrumentation/tool/app vibe.</p>
+    <div class="scale-grid">
+      <div class="scale-block">
+        <div class="scale-label">16px favicon</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#74d8cd" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#9fe4dc" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#9fe4dc" opacity="0.72"/></svg>
+            <span>Product #7</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">24px UI</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#74d8cd" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#9fe4dc" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#9fe4dc" opacity="0.72"/></svg>
+            <span>Product #7</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">48px</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#74d8cd" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#9fe4dc" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#9fe4dc" opacity="0.72"/></svg>
+            <span>Product #7</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">96px</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#74d8cd" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#9fe4dc" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#9fe4dc" opacity="0.72"/></svg>
+            <span>Product #7</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div></div>
+    <div class="palette-bar">
+      <div class="palette-label">6 approved pen colors (Product / Pen #3 / Agent #4 at 24px)</div>
+      <div class="swatch-grid">
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="control-plane Product #7 (#5ad1c4)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#74d8cd" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#9fe4dc" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#9fe4dc" opacity="0.72"/></svg></div>
+          <div class="icon-slot ref" title="control-plane Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="control-plane Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">control-plane</span>
+          <span class="swatch-hex">#5ad1c4</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="strawberrychips Product #7 (#ff5fa2)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#ff78b0" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#ffa2c9" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#ffa2c9" opacity="0.72"/></svg></div>
+          <div class="icon-slot ref" title="strawberrychips Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff78b0" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="strawberrychips Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff5fa2" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#ff5fa2" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">strawberrychips</span>
+          <span class="swatch-hex">#ff5fa2</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="flux Product #7 (#f5a623)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#f6b446" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#f9cb7f" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#f9cb7f" opacity="0.72"/></svg></div>
+          <div class="icon-slot ref" title="flux Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f6b446" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="flux Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f5a623" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">flux</span>
+          <span class="swatch-hex">#f5a623</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="agentic-moment Product #7 (#f472b6)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#f588c1" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#f8add4" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#f8add4" opacity="0.72"/></svg></div>
+          <div class="icon-slot ref" title="agentic-moment Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f588c1" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="agentic-moment Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f472b6" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">agentic-moment</span>
+          <span class="swatch-hex">#f472b6</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="dedicated Product #7 (#c084fc)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#ca97fc" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#dab7fd" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#dab7fd" opacity="0.72"/></svg></div>
+          <div class="icon-slot ref" title="dedicated Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ca97fc" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="dedicated Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#c084fc" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">dedicated</span>
+          <span class="swatch-hex">#c084fc</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="rig Product #7 (#94a3b8)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#a5b1c3" stroke-width="2"/><path d="M12 6.8v10.4M6.8 12h10.4" stroke="#c0c9d5" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.7" fill="#c0c9d5" opacity="0.72"/></svg></div>
+          <div class="icon-slot ref" title="rig Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a5b1c3" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="rig Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#94a3b8" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">rig</span>
+          <span class="swatch-hex">#94a3b8</span>
+        </div>
+      </div></div>
+    </div>
+  </section>
+  <section class="variant-card" id="v8">
+    <div class="variant-head">
+      <label class="variant-title">
+        <input type="checkbox" data-variant="PRODUCT:rounded-triangle-prism" />
+        <span class="vnum">#8</span>
+        <span class="vname">Rounded Triangle / Prism</span>
+      </label>
+      <div class="variant-badges">
+        <span class="spec">soft upward triad + inner prism core</span>
+        <span class="shades">#74d8cd / #9fe4dc</span>
+      </div>
+    </div>
+    <p class="vnote">16px: unmistakable 3-corner silhouette vs 4-corner Pen and 6-corner Agent. Fit: high-energy deployable primitive or engine.</p>
+    <div class="scale-grid">
+      <div class="scale-block">
+        <div class="scale-label">16px favicon</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#74d8cd" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #8</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">24px UI</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#74d8cd" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #8</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">48px</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#74d8cd" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #8</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div>
+      <div class="scale-block">
+        <div class="scale-label">96px</div>
+        <div class="scale-row">
+          <div class="scale-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#74d8cd" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Product #8</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg>
+            <span>Pen #3</span>
+          </div>
+          <div class="scale-item ref">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg>
+            <span>Agent #4</span>
+          </div>
+        </div>
+      </div></div>
+    <div class="palette-bar">
+      <div class="palette-label">6 approved pen colors (Product / Pen #3 / Agent #4 at 24px)</div>
+      <div class="swatch-grid">
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="control-plane Product #8 (#5ad1c4)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#74d8cd" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="control-plane Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#74d8cd" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#9fe4dc" opacity="0.45" stroke="#9fe4dc" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="control-plane Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#5ad1c4" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">control-plane</span>
+          <span class="swatch-hex">#5ad1c4</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="strawberrychips Product #8 (#ff5fa2)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#ff78b0" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="strawberrychips Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff78b0" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#ffa2c9" opacity="0.45" stroke="#ffa2c9" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="strawberrychips Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff5fa2" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#ff5fa2" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">strawberrychips</span>
+          <span class="swatch-hex">#ff5fa2</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="flux Product #8 (#f5a623)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#f6b446" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="flux Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f6b446" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f9cb7f" opacity="0.45" stroke="#f9cb7f" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="flux Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f5a623" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">flux</span>
+          <span class="swatch-hex">#f5a623</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="agentic-moment Product #8 (#f472b6)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#f588c1" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="agentic-moment Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f588c1" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#f8add4" opacity="0.45" stroke="#f8add4" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="agentic-moment Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#f472b6" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">agentic-moment</span>
+          <span class="swatch-hex">#f472b6</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="dedicated Product #8 (#c084fc)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#ca97fc" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="dedicated Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ca97fc" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#dab7fd" opacity="0.45" stroke="#dab7fd" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="dedicated Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#c084fc" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">dedicated</span>
+          <span class="swatch-hex">#c084fc</span>
+        </div>
+      </div>
+      <div class="swatch-cell">
+        <div class="swatch-icons">
+          <div class="icon-slot" title="rig Product #8 (#94a3b8)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linejoin="round"><path d="M10.45 4.2a1.8 1.8 0 0 1 3.1 0l7.4 13.05a1.8 1.8 0 0 1-1.56 2.7H4.61a1.8 1.8 0 0 1-1.56-2.7L10.45 4.2z" stroke="#a5b1c3" stroke-width="2"/><path d="M12 9.4l4.15 7.35h-8.3L12 9.4z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="rig Pen #3 Double-Diamond"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a5b1c3" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"/><path d="M12 7l-5 5 5 5 5-5-5-5z" fill="#c0c9d5" opacity="0.45" stroke="#c0c9d5" stroke-width="1"/></svg></div>
+          <div class="icon-slot ref" title="rig Agent #4 Hexagon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"><path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/><path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="#94a3b8" opacity="0.28" stroke="none"/></svg></div>
+        </div>
+        <div class="swatch-meta">
+          <span class="swatch-name">rig</span>
+          <span class="swatch-hex">#94a3b8</span>
+        </div>
+      </div></div>
+    </div>
+  </section>
+    </div>
+  </main>
+
+  <div class="bar">
+    <span class="count" id="count">0 selected</span>
+    <span class="readout" id="readout">Check any product candidate or matrix cell to compare selections.</span>
+    <button type="button" id="copyBtn">Copy selection</button>
+    <button type="button" class="ghost" id="clearBtn">Clear</button>
+  </div>
+
+<script>
+(() => {
+  const KEY = "pens:product-shape-showcase:v1";
+  const boxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-variant]'));
+  const countEl = document.getElementById("count");
+  const readoutEl = document.getElementById("readout");
+  const copyBtn = document.getElementById("copyBtn");
+  const clearBtn = document.getElementById("clearBtn");
+
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+      if (Array.isArray(saved)) {
+        const set = new Set(saved);
+        for (const box of boxes) {
+          box.checked = set.has(box.dataset.variant);
+        }
+      }
+    } catch (_err) {
+      // ignore storage errors
+    }
+  }
+
+  function update() {
+    const picked = boxes.filter((b) => b.checked).map((b) => b.dataset.variant);
+    countEl.textContent = picked.length + " selected";
+    readoutEl.textContent = picked.length ? picked.join(", ") : "Check any product candidate or matrix cell to compare selections.";
+    try {
+      localStorage.setItem(KEY, JSON.stringify(picked));
+    } catch (_err) {
+      // ignore storage errors
+    }
+  }
+
+  for (const box of boxes) {
+    box.addEventListener("change", update);
+  }
+
+  copyBtn.addEventListener("click", async () => {
+    const picked = boxes.filter((b) => b.checked).map((b) => b.dataset.variant);
+    const text = picked.length ? picked.join("\n") : "";
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      const prev = copyBtn.textContent;
+      copyBtn.textContent = "Copied";
+      setTimeout(() => { copyBtn.textContent = prev; }, 1200);
+    } catch (_err) {
+      readoutEl.textContent = text;
+    }
+  });
+
+  clearBtn.addEventListener("click", () => {
+    for (const box of boxes) box.checked = false;
+    update();
+  });
+
+  load();
+  update();
+})();
+</script>
+</body>
+</html>

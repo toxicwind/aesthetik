@@ -10,11 +10,17 @@ import { join } from "node:path";
 import { Context, Effect, Exit, Fiber, Layer, PubSub, Ref, Scope, Stream } from "effect";
 import {
   DEFAULT_DIAMOND_COLOR,
+  DEFAULT_DIAMOND_VARIANT,
+  DIAMOND_TINT_INNER,
+  DIAMOND_TINT_OUTER,
+  DIAMOND_VARIANTS,
   PEN_DIAMONDS,
   PENS_MAINLINE,
   auditContrast,
+  tintHex,
   type ContrastCheck,
 } from "./tokens.schema.ts";
+import { buildIsoMonolithJson } from "./favicon-stack.ts";
 
 export interface ThemeManifest {
   rev: string;
@@ -125,19 +131,33 @@ function writeTargetsAndBuildManifest(): ThemeManifest {
   ].join("\n");
   writeFileSync(join(OUT_DIR, "kodi.xml"), kodi);
 
+  const shades = Object.fromEntries(
+    Object.entries(PEN_DIAMONDS).map(([pen, hex]) => [
+      pen,
+      {
+        base: hex,
+        outer: tintHex(hex, DIAMOND_TINT_OUTER),
+        inner: tintHex(hex, DIAMOND_TINT_INNER),
+      },
+    ])
+  );
   const penDiamondsJson =
     JSON.stringify(
       {
         default: DEFAULT_DIAMOND_COLOR,
-        viewBox: "0 0 32 32",
-        points: "16,2 30,16 16,30 2,16",
+        defaultVariant: DEFAULT_DIAMOND_VARIANT,
+        viewBox: "0 0 24 24",
         background: PENS_MAINLINE.colors.background,
+        variants: DIAMOND_VARIANTS,
         pens: PEN_DIAMONDS,
+        shades,
       },
       null,
       2
     ) + "\n";
   writeFileSync(join(OUT_DIR, "pen-diamonds.json"), penDiamondsJson);
+  const isoMonolithJson = JSON.stringify(buildIsoMonolithJson(), null, 2) + "\n";
+  writeFileSync(join(OUT_DIR, "iso-monolith.json"), isoMonolithJson);
 
   const scrollCss = readFileSync(join(THEME_DIR, "scroll.css"), "utf8");
   const scrollJs = readFileSync(join(THEME_DIR, "scroll.js"), "utf8");
@@ -145,6 +165,7 @@ function writeTargetsAndBuildManifest(): ThemeManifest {
     .update(css)
     .update(tailwind)
     .update(penDiamondsJson)
+    .update(isoMonolithJson)
     .update(scrollCss)
     .update(scrollJs)
     .digest("hex")
@@ -163,6 +184,7 @@ function writeTargetsAndBuildManifest(): ThemeManifest {
       "/theme/tui.json",
       "/theme/kodi.xml",
       "/theme/pen-diamonds.json",
+      "/theme/iso-monolith.json",
       "/theme/scroll.css",
       "/theme/scroll.js",
     ],

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "aesthetik — on-demand hosted aesthetic page-mint + gallery. POST content (md/code/diff/json/table) → a permanent /p/<slug> page; gallery at /. JSONC look, Lua renderers + fluxling rewriter presets.",
+  "description": "aesthetik \u2014 on-demand hosted aesthetic page-mint + gallery. POST content (md/code/diff/json/table) \u2192 a permanent /p/<slug> page; gallery at /. JSONC look, Lua renderers + fluxling rewriter presets.",
   "license": "MIT",
   "engines": {
     "bun": ">=1.4.6"
@@ -12,7 +12,9 @@
     "start": "bun run src/index.ts",
     "mint": "bun run bin/aesthetik.ts",
     "typecheck": "tsc --noEmit",
-    "test": "bun test"
+    "test": "bun test",
+    "mirror:mint": "bun run bin/mint-mirror.ts",
+    "publish": "bun run bin/publish.ts"
   },
   "dependencies": {
     "@flux/fluxling": "file:../../../flux/product/fluxling",

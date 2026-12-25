@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>pens 8 Themed Icon Families | pens &gt; pen &gt; product | agent</title>
+<link id="live-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202L2%2012l10%2010%2010-10L12%202z%22%20stroke%3D%22%23ff78b0%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M12%202.9L19.6%2010.5L15.4%2012L12%208.6L8.6%2012L6%209.4Z%22%20fill%3D%22%23ffa2c9%22%20opacity%3D%220.75%22%2F%3E%3Cpath%20d%3D%22M2.9%2012L6%209.4L12%2015.4L12%2021.1L2.9%2012Z%22%20fill%3D%22%23ffa2c9%22%20opacity%3D%220.4%22%2F%3E%3Cpath%20d%3D%22M21.1%2012L12%2021.1L12%2015.4L15.4%2012L19.6%2010.5Z%22%20fill%3D%22%23ff78b0%22%20opacity%3D%220.22%22%2F%3E%3C%2Fsvg%3E" />
+<style>
+  :root {
+    color-scheme: dark;
+    --void: #040406;
+    --surface: #0b0e14;
+    --surface-2: #10151f;
+    --line: #18202f;
+    --line-hi: #29344b;
+    --fg: #f0f4f9;
+    --muted: #8b97ac;
+    --dim: #576278;
+    --accent: #ff5fa2;
+    --mono: ui-monospace, "JetBrains Mono", "Fira Code", SFMono-Regular, Menlo, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--void);
+    color: var(--fg);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body { min-height: 100vh; padding: 30px 22px 92px; }
+  .wrap { max-width: 1440px; margin: 0 auto; }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 18px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 8px;
+  }
+  .eyebrow span { color: var(--accent); }
+  h1 {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    color: #f8fafc;
+  }
+  h1 .hl { color: var(--accent); }
+  .lead {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 720px;
+    line-height: 1.5;
+  }
+  .top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 6px 10px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .pill.safe { border-color: rgba(74, 222, 128, 0.35); color: #4ade80; }
+  .btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 3px;
+    border: 1px solid var(--line-hi);
+    background: var(--void);
+    color: var(--fg);
+    cursor: pointer;
+    transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--surface-2); border-color: var(--muted); }
+  .btn.active { border-color: var(--accent); color: var(--accent); background: var(--surface-2); }
+  .btn.copied { border-color: #4ade80; color: #4ade80; }
+  .btn.mini { font-size: 9.5px; padding: 3px 7px; }
+
+  /* 17-pen palette switcher */
+  .palette-bar {
+    margin: 18px 0 28px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .palette-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .readout {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 3px;
+    background: var(--void);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    cursor: pointer;
+    transition: border-color 120ms ease, color 120ms ease;
+  }
+  .swatch:hover { border-color: var(--line-hi); color: var(--fg); }
+  .swatch.active { border-color: var(--fg); color: var(--fg); background: var(--surface-2); }
+  .swatch .dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+
+  /* Blind 16px matrix at top for instant scanning */
+  .matrix-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 16px;
+    margin-bottom: 30px;
+    overflow-x: auto;
+  }
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  .matrix-table th, .matrix-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+  }
+  .matrix-table th {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .matrix-table th:first-child, .matrix-table td:first-child {
+    text-align: left;
+    white-space: nowrap;
+    color: var(--fg);
+  }
+  .matrix-table tr:last-child td { border-bottom: none; }
+  .matrix-cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: var(--void);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+  }
+  .matrix-table td.tag-col {
+    text-align: right;
+    color: var(--dim);
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .matrix-table a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .matrix-table a:hover { color: var(--accent); }
+
+  /* Section header */
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin: 28px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #f8fafc;
+  }
+  .sec-head .hint {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--dim);
+  }
+
+  /* 8 Theme Cards Grid */
+  .themes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 1160px) {
+    .themes-grid { grid-template-columns: 1fr; }
+  }
+  .t-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: border-color 140ms ease;
+    scroll-margin-top: 20px;
+  }
+  .t-card:hover { border-color: var(--line-hi); }
+  .t-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .t-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .t-idx {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--void);
+    border: 1px solid var(--line-hi);
+    color: var(--fg);
+  }
+  .t-card h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    color: #f8fafc;
+  }
+  .t-dna {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--line-hi);
+    background: var(--void);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .t-thesis {
+    margin: 6px 0 3px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+    line-height: 1.45;
+  }
+  .t-rule {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--dim);
+    line-height: 1.4;
+  }
+
+  /* 4-tier row inside theme card */
+  .tier-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 600px) {
+    .tier-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .tier-cell {
+    background: var(--void);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 10px 8px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .cell-lbl {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--dim);
+  }
+  .cell-lbl strong { color: var(--fg); font-size: 10.5px; }
+  .hero-96 {
+    width: 100%;
+    height: 104px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+  }
+  .hero-96.show-grid {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 12px 12px;
+    background-position: center center;
+  }
+  .mini-ladder {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+  .ml-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-family: var(--mono);
+    font-size: 8.5px;
+    color: var(--dim);
+  }
+  .cell-desc {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--muted);
+    text-align: center;
+    min-height: 24px;
+    line-height: 1.25;
+  }
+
+  /* Mini Chrome Dark & Light 4-tab simulator per theme card */
+  .tabs-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 680px) {
+    .tabs-pair { grid-template-columns: 1fr; }
+  }
+  .chrome-mini {
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .chrome-strip {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    padding: 5px 5px 0;
+  }
+  .chrome-strip.dark { background: #202124; }
+  .chrome-strip.light { background: #dee1e6; }
+  .ctab {
+    flex: 1;
+    min-width: 0;
+    height: 24px;
+    padding: 0 5px;
+    border-radius: 5px 5px 0 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 9.5px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .chrome-strip.dark .ctab { color: #9aa0a6; }
+  .chrome-strip.dark .ctab.active { background: #323639; color: #e8eaed; }
+  .chrome-strip.light .ctab { color: #5f6368; }
+  .chrome-strip.light .ctab.active { background: #ffffff; color: #202124; }
+  .chrome-mode {
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+  }
+  .chrome-mini.dark .chrome-mode { background: #323639; color: #9aa0a6; }
+  .chrome-mini.light .chrome-mode { background: #ffffff; color: #5f6368; border-top: 1px solid #dadce0; }
+
+  .t-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .foot-note {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--dim);
+  }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--dim);
+  }
+
+  /* Orthogonal agent separation */
+  .tier-row-wrap {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr 14px 1fr;
+    gap: 6px;
+    align-items: stretch;
+  }
+  @media (max-width: 720px) {
+    .tier-row-wrap { grid-template-columns: 1fr 1fr; }
+    .spine-arrow, .ortho-div { display: none; }
+  }
+  .spine-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--dim);
+    user-select: none;
+  }
+  .ortho-div {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ortho-div::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 50%;
+    border-left: 1px dashed var(--line-hi);
+  }
+  .tier-cell.agent-oddity {
+    background: #07090f;
+    border-style: dashed;
+    border-color: var(--line-hi);
+  }
+  .tier-cell.agent-oddity .cell-lbl strong {
+    color: var(--accent);
+  }
+  .agent-tag {
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--dim);
+    padding: 2px 5px;
+    border: 1px dashed var(--line-hi);
+    border-radius: 2px;
+  }
+  .matrix-table th.sep-col, .matrix-table td.sep-col {
+    border-left: 1px dashed var(--line-hi);
+  }
+  .ctab-sep {
+    width: 1px;
+    height: 16px;
+    margin: 0 3px 4px;
+    border-left: 1px dashed rgba(148,163,184,0.45);
+    flex-shrink: 0;
+  }
+  .spine-caption {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 4px;
+    padding: 0 2px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">pens icon system <span>|</span> 8 cohesive 4-tier families</div>
+      <h1>Complete <span class="hl">Themed Sets</span>: pens &gt; pen &gt; product <span style="color:var(--dim);font-weight:400;">|</span> agent</h1>
+      <p class="lead">
+        Containment spine is 3 nested tiers (pens &gt; pen &gt; product). Agent is NOT a 4th child step: it is an orthogonal actor / disparate oddity that intentionally breaks the containment silhouette while matching each theme's material, stroke weight, and OLED finish.
+      </p>
+    </div>
+    <div class="top-controls">
+      <span class="pill safe">LIVE /theme/{diamond,product,hexagon}/ UNTOUCHED</span>
+      <button id="toggle-mix" class="btn" type="button">Mode: Single Pen</button>
+      <button id="toggle-grid" class="btn" type="button">Pixel Grid: Off</button>
+    </div>
+  </header>
+
+  <section class="palette-bar" aria-label="17-pen palette switcher">
+    <div class="palette-top">
+      <span class="kicker">Approved 17-Pen Palette</span>
+      <span class="readout" id="palette-readout">strawberrychips | #ff5fa2 | +16% #ff78b0 | +42% #ffa2c9</span>
+    </div>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <section class="matrix-box" aria-label="Blind 16px matrix across all 8 themes">
+    <div class="palette-top" style="margin-bottom:0;">
+      <span class="kicker">Blind 16px Matrix: [ pens &gt; pen &gt; product ] | agent (orthogonal)</span>
+      <span class="readout">Native Chrome tab size: judge instant separation before scrolling</span>
+    </div>
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th>Theme</th>
+          <th>pens</th>
+          <th>&gt; pen</th>
+          <th>&gt; product</th>
+          <th class="sep-col">agent (oddity)</th>
+          <th style="text-align:right;">Geometric DNA</th>
+        </tr>
+      </thead>
+      <tbody id="matrix-body"></tbody>
+    </table>
+  </section>
+
+  <div class="sec-head">
+    <h2>All 8 Themed Sets: [ pens &gt; pen &gt; product ] &nbsp;|&nbsp; agent</h2>
+    <span class="hint">Click Try in Tab under any icon to test in your real browser tab, or Copy Theme SVGs for all 4 payloads</span>
+  </div>
+  <section class="themes-grid" id="themes-grid"></section>
+
+  <footer>
+    <span>aesthetik :25270 | /s/product-shape-showcase/ | #040406 void / #0b0e14 matte cell</span>
+    <span>Backup preserved: index.html.bak-20261223-8themes | 32 unique vector SVGs | Zero em/en-dashes</span>
+  </footer>
+</div>
+
+<script>
+const PENS = [
+  ["control-plane", "#5ad1c4"],
+  ["strawberrychips", "#ff5fa2"],
+  ["flux", "#f5a623"],
+  ["geode", "#a78bfa"],
+  ["dedicated", "#c084fc"],
+  ["kelpie", "#38bdf8"],
+  ["hermes", "#fbbf24"],
+  ["olympus", "#e2e8f0"],
+  ["forge", "#fb7185"],
+  ["mosaic", "#818cf8"],
+  ["barn", "#a3e635"],
+  ["fathom", "#2dd4bf"],
+  ["llama", "#fb923c"],
+  ["army", "#4ade80"],
+  ["netrace", "#22d3ee"],
+  ["agentic-moment", "#f472b6"],
+  ["rig", "#94a3b8"]
+];
+
+const MIX_MAP = {
+  pens: "olympus",
+  pen: "control-plane",
+  product: "strawberrychips",
+  agent: "flux"
+};
+
+const LEVELS = ["pens", "pen", "product", "agent"];
+
+function tint(hex, amt) {
+  const h = hex.replace("#", "");
+  return "#" + [0, 2, 4].map((i) => {
+    const c = parseInt(h.slice(i, i + 2), 16);
+    return Math.floor(c + (255 - c) * amt).toString(16).padStart(2, "0");
+  }).join("");
+}
+
+function sized(svg, sz) {
+  return svg.replace("<svg ", '<svg width="' + sz + '" height="' + sz + '" ');
+}
+
+function escAttr(s) {
+  return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// 8 Complete Cohesive 4-Tier Themes (32 distinct pure-vector 24x24 SVGs)
+const THEMES = [
+  {
+    id: "penrose-continuum",
+    num: "01",
+    name: "Penrose Continuum",
+    dna: "impossible ribbon",
+    thesis: "Every tier folds out of twisted mitered Penrose ribbons with a crisp 3-step luminance ramp.",
+    rule: "4-arm woven ring-star (pens) > Mobius diamond frame (pen) > #6 twisted cube (product)  |  tri-bar triangle (agent oddity).",
+    labels: ["ring-star", "Mobius frame", "#6 twisted cube", "tri-bar"],
+    svgs: {
+      pens: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+          '<path d="M12 1.8L20 9.8L16.2 12L12 7.8L7.8 12L4 9.8Z" fill="' + i + '" opacity="0.82" stroke="' + o + '" stroke-width="1"/>' +
+          '<path d="M22.2 12L14.2 20L12 16.2L16.2 12L12 7.8L14.2 4Z" fill="' + i + '" opacity="0.48" stroke="' + o + '" stroke-width="1"/>' +
+          '<path d="M12 22.2L4 14.2L7.8 12L12 16.2L16.2 12L20 14.2Z" fill="' + o + '" opacity="0.28" stroke="' + i + '" stroke-width="1"/>' +
+          '<path d="M1.8 12L9.8 4L12 7.8L7.8 12L12 16.2L9.8 20Z" fill="' + i + '" opacity="0.22" stroke="' + i + '" stroke-width="1"/>' +
+          '<path d="M12 8.2L15.8 12L12 15.8L8.2 12Z" stroke="' + i + '" stroke-width="1.3"/>' +
+        '</svg>';
+      },
+      pen: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+          '<path d="M12 2.4L21.6 12L18.4 15.2L12 8.8L5.6 15.2L2.4 12Z" fill="' + i + '" opacity="0.62" stroke="' + o + '" stroke-width="1.2"/>' +
+          '<path d="M12 21.6L2.4 12L5.6 8.8L12 15.2L18.4 8.8L21.6 12Z" fill="' + o + '" opacity="0.26" stroke="' + i + '" stroke-width="1.2"/>' +
+          '<path d="M12 7.4L16.6 12L12 16.6L7.4 12Z" stroke="' + i + '" stroke-width="1.1"/>' +
+        '</svg>';
+      },
+      product: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+          '<path d="M12 2L2 12l10 10 10-10L12 2z" stroke="' + o + '" stroke-width="2"/>' +
+          '<path d="M12 2.9L19.6 10.5L15.4 12L12 8.6L8.6 12L6 9.4Z" fill="' + i + '" opacity="0.78" stroke="' + o + '" stroke-width="1.1"/>' +
+          '<path d="M2.9 12L6 9.4L12 15.4L12 21.1L2.9 12Z" fill="' + i + '" opacity="0.4" stroke="' + i + '" stroke-width="1.1"/>' +
+          '<path d="M21.1 12L12 21.1L12 15.4L15.4 12L19.6 10.5Z" fill="' + o + '" opacity="0.22" stroke="' + i + '" stroke-width="1.1"/>' +
+          '<path d="M12 8.6L15.4 12L12 15.4L8.6 12Z" stroke="' + i + '" stroke-width="1.4"/>' +
+        '</svg>';
+      },
+      agent: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+          '<path d="M12 3L21 19H16.6L12 10.6L7.4 19H3L12 3Z" fill="' + i + '" opacity="0.78" stroke="' + o + '" stroke-width="1.1"/>' +
+          '<path d="M3 19L7.4 19L12 10.6L14.2 14.7L9.6 14.7L7.4 19Z" fill="' + i + '" opacity="0.4" stroke="' + i + '" stroke-width="1"/>' +
+          '<path d="M21 19H7.4L9.6 14.7H14.2L12 10.6L16.6 19Z" fill="' + o + '" opacity="0.22" stroke="' + i + '" stroke-width="1.1"/>' +
+        '</svg>';
+      }
+    }
+  },
+  {
+    id: "origami-fold",
+    num: "02",
+    name: "Origami Fold",
+    dna: "planar-to-solid",
+    thesis: "A single sheet aesthetic evolving from radial pleat creases into a popped box corner and razor dart.",
+    rule: "4-way pleated star (pens) > notched folded sheet (pen) > 3D corner fold (product)  |  razor dart (agent oddity).",
+    labels: ["4-way pleat", "notched sheet", "box-corner fold", "razor dart"],
+    svgs: {
+      pens: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z" stroke="' + o + '" stroke-width="1.6"/>' +
+          '<path d="M12 2L14.8 9.2L12 12Z" fill="' + i + '" opacity="0.72"/>' +
+          '<path d="M22 12L14.8 14.8L12 12Z" fill="' + i + '" opacity="0.44"/>' +
+          '<path d="M12 22L9.2 14.8L12 12Z" fill="' + o + '" opacity="0.28"/>' +
+          '<path d="M2 12L9.2 9.2L12 12Z" fill="' + i + '" opacity="0.54"/>' +
+          '<path d="M12 2V22M2 12H22" stroke="' + i + '" stroke-width="1" opacity="0.65"/>' +
+        '</svg>';
+      },
+      pen: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<path d="M5 3H15L19 7V21H5V3Z" stroke="' + o + '" stroke-width="1.8" fill="' + o + '" fill-opacity="0.1"/>' +
+          '<path d="M15 3V7H19L15 3Z" fill="' + i + '" opacity="0.78" stroke="' + i + '" stroke-width="1.1"/>' +
+          '<path d="M8 12L12 16L16 12" stroke="' + i + '" stroke-width="1.35" stroke-linecap="round"/>' +
+        '</svg>';
+      },
+      product: (h, uid) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        const cid = uid || "orig-p";
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<defs><clipPath id="c-' + cid + '"><path d="M12 2L2 12l10 10 10-10L12 2z"/></clipPath></defs>' +
+          '<g clip-path="url(#c-' + cid + ')">' +
+            '<path d="M12 2L22 12L12 13.6L2 12Z" fill="' + i + '" opacity="0.22"/>' +
+            '<path d="M12 12L22 12L12 22Z" fill="' + i + '" opacity="0.62"/>' +
+            '<path d="M12 12L2 12L12 22Z" fill="' + o + '" opacity="0.28"/>' +
+            '<path d="M2 12H22M12 12V22" stroke="' + i + '" stroke-width="1.5"/>' +
+            '<path d="M17 12L12 17L17 17Z" fill="' + i + '" opacity="0.82" stroke="' + o + '" stroke-width="1"/>' +
+          '</g>' +
+          '<path d="M12 2L2 12l10 10 10-10L12 2z" stroke="' + o + '" stroke-width="2"/>' +
+        '</svg>';
+      },
+      agent: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<path d="M21 3L3 11L11 13L13 21L21 3Z" stroke="' + o + '" stroke-width="1.8"/>' +
+          '<path d="M21 3L11 13L3 11Z" fill="' + i + '" opacity="0.62"/>' +
+          '<path d="M21 3L13 21L11 13Z" fill="' + o + '" opacity="0.26"/>' +
+        '</svg>';
+      }
+    }
+  },
+  {
+    id: "orbital-astrolabe",
+    num: "03",
+    name: "Orbital Astrolabe",
+    dna: "celestial optics",
+    thesis: "Instrument rings and precision reticles tuned for ARGOS and constellation dashboards.",
+    rule: "armillary sphere (pens) > meridian ring + core (pen) > gimbal cube (product)  |  4-point star (agent oddity).",
+    labels: ["armillary", "meridian ring", "gimbal cube", "compass star"],
+    svgs: {
+      pens: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round">' +
+          '<circle cx="12" cy="12" r="9.5" stroke="' + o + '" stroke-width="1.6"/>' +
+          '<ellipse cx="12" cy="12" rx="9.5" ry="4" stroke="' + i + '" stroke-width="1.2" transform="rotate(-28 12 12)"/>' +
+          '<ellipse cx="12" cy="12" rx="9.5" ry="4" stroke="' + i + '" stroke-width="1.2" transform="rotate(28 12 12)" opacity="0.72"/>' +
+          '<circle cx="12" cy="12" r="2.2" fill="' + i + '"/>' +
+        '</svg>';
+      },
+      pen: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">' +
+          '<circle cx="12" cy="12" r="8.8" stroke="' + o + '" stroke-width="1.9"/>' +
+          '<path d="M12 2.2V5.6M12 18.4V21.8M2.2 12H5.6M18.4 12H21.8" stroke="' + i + '" stroke-width="1.4" stroke-linecap="round"/>' +
+          '<circle cx="12" cy="12" r="3" fill="' + i + '" opacity="0.75"/>' +
+        '</svg>';
+      },
+      product: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<circle cx="12" cy="12" r="9.4" stroke="' + o + '" stroke-width="1.65"/>' +
+          '<path d="M12 5.4L17.6 8.7V15.3L12 18.6L6.4 15.3V8.7Z" stroke="' + i + '" stroke-width="1.5"/>' +
+          '<path d="M12 5.4L17.6 8.7L12 12L6.4 8.7Z" fill="' + i + '" opacity="0.65"/>' +
+          '<path d="M6.4 8.7L12 12V18.6L6.4 15.3Z" fill="' + o + '" opacity="0.28"/>' +
+          '<path d="M12 12L17.6 8.7" stroke="' + i + '" stroke-width="1.2"/>' +
+        '</svg>';
+      },
+      agent: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4Z" fill="' + i + '" opacity="0.68" stroke="' + o + '" stroke-width="1.5"/>' +
+          '<circle cx="12" cy="12" r="1.8" fill="' + o + '"/>' +
+        '</svg>';
+      }
+    }
+  },
+  {
+    id: "isometric-monolith",
+    num: "04",
+    name: "Isometric Monolith",
+    dna: "30 deg axonometric",
+    thesis: "Zero flat-to-3D mismatch: every single level sits natively in 30 deg isometric space.",
+    rule: "3x3 iso plaza (pens) > open iso slab frame (pen) > solid monolith cube (product)  |  octahedron pylon (agent oddity).",
+    labels: ["iso plaza", "open slab", "monolith cube", "iso pylon"],
+    svgs: {
+      pens: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<path d="M12 3L21 8.2L12 13.4L3 8.2Z" stroke="' + o + '" stroke-width="1.6" fill="' + i + '" fill-opacity="0.2"/>' +
+          '<path d="M3 12.2L12 17.4L21 12.2" stroke="' + i + '" stroke-width="1.35"/>' +
+          '<path d="M3 16.2L12 21.4L21 16.2" stroke="' + o + '" stroke-width="1.35" opacity="0.68"/>' +
+          '<path d="M9 4.7L18 9.9M6 6.5L15 11.7M15 4.7L6 9.9M18 6.5L9 11.7" stroke="' + i + '" stroke-width="0.9" opacity="0.72"/>' +
+        '</svg>';
+      },
+      pen: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<path d="M12 6.5L21 11.5L12 16.5L3 11.5Z" stroke="' + o + '" stroke-width="2" fill="' + i + '" fill-opacity="0.26"/>' +
+          '<path d="M3 11.5V14.5L12 19.5L21 14.5V11.5" stroke="' + i + '" stroke-width="1.6"/>' +
+        '</svg>';
+      },
+      product: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<path d="M12 2.5L20.5 7.4L12 12.3L3.5 7.4Z" fill="' + i + '" opacity="0.78"/>' +
+          '<path d="M3.5 7.4L12 12.3V21.5L3.5 16.6Z" fill="' + i + '" opacity="0.38"/>' +
+          '<path d="M20.5 7.4L12 12.3V21.5L20.5 16.6Z" fill="' + o + '" opacity="0.18"/>' +
+          '<path d="M12 2.5L20.5 7.4V16.6L12 21.5L3.5 16.6V7.4Z" stroke="' + o + '" stroke-width="1.9"/>' +
+          '<path d="M3.5 7.4L12 12.3L20.5 7.4M12 12.3V21.5" stroke="' + i + '" stroke-width="1.2"/>' +
+        '</svg>';
+      },
+      agent: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<path d="M12 2L18.5 12L12 22L5.5 12Z" stroke="' + o + '" stroke-width="1.85"/>' +
+          '<path d="M12 2L18.5 12L12 14.5Z" fill="' + i + '" opacity="0.76"/>' +
+          '<path d="M12 2L5.5 12L12 14.5Z" fill="' + i + '" opacity="0.38"/>' +
+          '<path d="M12 14.5L18.5 12L12 22Z" fill="' + o + '" opacity="0.22"/>' +
+          '<path d="M5.5 12L12 14.5L18.5 12M12 2V22" stroke="' + i + '" stroke-width="1"/>' +
+        '</svg>';
+      }
+    }
+  },
+  {
+    id: "brutalist-aperture",
+    num: "05",
+    name: "Brutalist Aperture",
+    dna: "Swiss negative-space",
+    thesis: "Heavy architectural slabs built strictly for brutal 16x16 Chrome tab legibility.",
+    rule: "4-quadrant shutter cross (pens) > chamfered frame (pen) > L-bracket cube cutout (product)  |  slashed bolt (agent oddity).",
+    labels: ["shutter cross", "chamfer frame", "L-bracket cube", "slashed cut"],
+    svgs: {
+      pens: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">' +
+          '<rect x="3" y="3" width="7.2" height="7.2" fill="' + o + '"/>' +
+          '<rect x="13.8" y="3" width="7.2" height="7.2" fill="' + i + '" opacity="0.8"/>' +
+          '<rect x="3" y="13.8" width="7.2" height="7.2" fill="' + i + '" opacity="0.55"/>' +
+          '<rect x="13.8" y="13.8" width="7.2" height="7.2" fill="' + o + '" opacity="0.9"/>' +
+        '</svg>';
+      },
+      pen: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">' +
+          '<path d="M7 3H17L21 7V17L17 21H7L3 17V7Z" stroke="' + o + '" stroke-width="2.8" stroke-linejoin="miter"/>' +
+          '<rect x="9.5" y="9.5" width="5" height="5" fill="' + i + '"/>' +
+        '</svg>';
+      },
+      product: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">' +
+          '<path d="M3 3H14V8.5H8.5V14H3V3Z" fill="' + o + '"/>' +
+          '<path d="M10 10H21V21H15.5V15.5H10V10Z" fill="' + i + '" opacity="0.86"/>' +
+          '<rect x="10" y="10" width="4" height="4" fill="' + i + '" opacity="0.35"/>' +
+        '</svg>';
+      },
+      agent: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">' +
+          '<path d="M4 18L13.5 3H20L10.5 18H4Z" fill="' + o + '"/>' +
+          '<path d="M13 21L17.5 14H21L16.5 21H13Z" fill="' + i + '"/>' +
+        '</svg>';
+      }
+    }
+  },
+  {
+    id: "lattice-crystal",
+    num: "06",
+    name: "Lattice Crystal",
+    dna: "vertex-edge graph",
+    thesis: "Clean nodal engineering diagrams with unmistakable circular vertex anchors.",
+    rule: "constellation mesh (pens) > 4-node diamond (pen) > tesseract cube graph (product)  |  3-node triad (agent oddity).",
+    labels: ["constellation", "4-node diamond", "tesseract graph", "pulse triad"],
+    svgs: {
+      pens: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round">' +
+          '<path d="M12 3L20 9L17 19H7L4 9Z" stroke="' + o + '" stroke-width="1.3" opacity="0.8"/>' +
+          '<path d="M12 3L12 12M20 9L12 12M17 19L12 12M7 19L12 12M4 9L12 12" stroke="' + i + '" stroke-width="1" opacity="0.72"/>' +
+          '<circle cx="12" cy="12" r="2.2" fill="' + i + '"/>' +
+          '<circle cx="12" cy="3" r="1.7" fill="' + o + '"/>' +
+          '<circle cx="20" cy="9" r="1.5" fill="' + o + '"/>' +
+          '<circle cx="17" cy="19" r="1.5" fill="' + o + '"/>' +
+          '<circle cx="7" cy="19" r="1.5" fill="' + o + '"/>' +
+          '<circle cx="4" cy="9" r="1.5" fill="' + o + '"/>' +
+        '</svg>';
+      },
+      pen: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">' +
+          '<path d="M12 3L21 12L12 21L3 12Z" stroke="' + o + '" stroke-width="1.7" fill="' + i + '" fill-opacity="0.14"/>' +
+          '<path d="M12 3V21M3 12H21" stroke="' + i + '" stroke-width="1" opacity="0.55"/>' +
+          '<circle cx="12" cy="3" r="1.9" fill="' + i + '"/>' +
+          '<circle cx="21" cy="12" r="1.9" fill="' + i + '"/>' +
+          '<circle cx="12" cy="21" r="1.9" fill="' + i + '"/>' +
+          '<circle cx="3" cy="12" r="1.9" fill="' + i + '"/>' +
+        '</svg>';
+      },
+      product: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<path d="M4 4H20V20H4Z" stroke="' + o + '" stroke-width="1.5"/>' +
+          '<path d="M8.5 8.5H15.5V15.5H8.5Z" stroke="' + i + '" stroke-width="1.35" fill="' + i + '" fill-opacity="0.22"/>' +
+          '<path d="M4 4L8.5 8.5M20 4L15.5 8.5M20 20L15.5 15.5M4 20L8.5 15.5" stroke="' + i + '" stroke-width="1.15"/>' +
+          '<circle cx="4" cy="4" r="1.5" fill="' + o + '"/><circle cx="20" cy="4" r="1.5" fill="' + o + '"/>' +
+          '<circle cx="20" cy="20" r="1.5" fill="' + o + '"/><circle cx="4" cy="20" r="1.5" fill="' + o + '"/>' +
+        '</svg>';
+      },
+      agent: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">' +
+          '<path d="M12 4L20 18H4Z" stroke="' + o + '" stroke-width="1.7" fill="' + i + '" fill-opacity="0.2"/>' +
+          '<circle cx="12" cy="4" r="2.1" fill="' + i + '"/>' +
+          '<circle cx="20" cy="18" r="2.1" fill="' + o + '"/>' +
+          '<circle cx="4" cy="18" r="2.1" fill="' + o + '"/>' +
+        '</svg>';
+      }
+    }
+  },
+  {
+    id: "seal-sigil",
+    num: "07",
+    name: "Seal & Sigil",
+    dna: "monastic heraldry",
+    thesis: "Balanced hardware-badge stamps that stay timeless on dark OLED bezels and docs alike.",
+    rule: "double octagonal seal (pens) > lozenge crest (pen) > diamond-shield cube (product)  |  chevron sigil (agent oddity).",
+    labels: ["octagon seal", "lozenge crest", "shield cube", "chevron sigil"],
+    svgs: {
+      pens: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<path d="M8.3 2.5H15.7L21.5 8.3V15.7L15.7 21.5H8.3L2.5 15.7V8.3Z" stroke="' + o + '" stroke-width="1.8"/>' +
+          '<path d="M9.6 5.5H14.4L18.5 9.6V14.4L14.4 18.5H9.6L5.5 14.4V9.6Z" stroke="' + i + '" stroke-width="1.2" fill="' + i + '" fill-opacity="0.2"/>' +
+          '<path d="M12 8.5L15.5 12L12 15.5L8.5 12Z" fill="' + i + '" opacity="0.8"/>' +
+        '</svg>';
+      },
+      pen: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<path d="M12 2L19 12L12 22L5 12Z" stroke="' + o + '" stroke-width="2" fill="' + o + '" fill-opacity="0.1"/>' +
+          '<path d="M12 6.8L15.6 12L12 17.2L8.4 12Z" fill="' + i + '" opacity="0.62" stroke="' + i + '" stroke-width="1"/>' +
+        '</svg>';
+      },
+      product: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<path d="M12 2.2L20.5 6.8V13.2L12 21.8L3.5 13.2V6.8Z" stroke="' + o + '" stroke-width="1.9"/>' +
+          '<path d="M12 2.2L20.5 6.8L12 11.4L3.5 6.8Z" fill="' + i + '" opacity="0.72"/>' +
+          '<path d="M3.5 6.8L12 11.4V21.8L3.5 13.2Z" fill="' + i + '" opacity="0.34"/>' +
+          '<path d="M20.5 6.8L12 11.4V21.8L20.5 13.2Z" fill="' + o + '" opacity="0.16"/>' +
+          '<path d="M3.5 6.8L12 11.4L20.5 6.8M12 11.4V21.8" stroke="' + i + '" stroke-width="1.2"/>' +
+        '</svg>';
+      },
+      agent: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+          '<path d="M4 15.5L12 6.5L20 15.5L16.5 17.5L12 12.2L7.5 17.5Z" fill="' + i + '" opacity="0.72" stroke="' + o + '" stroke-width="1.6"/>' +
+          '<path d="M12 16.5L14.2 19H9.8Z" fill="' + o + '"/>' +
+        '</svg>';
+      }
+    }
+  },
+  {
+    id: "kinetic-slice",
+    num: "08",
+    name: "Kinetic Slice",
+    dna: "layered wafer stack",
+    thesis: "Stepped silicon dies and offset horizontal blades signaling stack depth at a glance.",
+    rule: "4-stack bus wafer (pens) > 2-layer offset plate (pen) > 3-layer diamond chip (product)  |  single blade die (agent oddity).",
+    labels: ["4-stack wafer", "2-layer plate", "3-layer chip", "blade die"],
+    svgs: {
+      pens: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<path d="M12 2.5L21 6.5L12 10.5L3 6.5Z" fill="' + i + '" opacity="0.78" stroke="' + o + '" stroke-width="1.4"/>' +
+          '<path d="M3 10.2L12 14.2L21 10.2" stroke="' + i + '" stroke-width="1.7" stroke-linecap="round"/>' +
+          '<path d="M3 13.8L12 17.8L21 13.8" stroke="' + i + '" stroke-width="1.5" stroke-linecap="round" opacity="0.72"/>' +
+          '<path d="M3 17.4L12 21.4L21 17.4" stroke="' + o + '" stroke-width="1.4" stroke-linecap="round" opacity="0.48"/>' +
+        '</svg>';
+      },
+      pen: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<path d="M12 4.5L21 9.5L12 14.5L3 9.5Z" fill="' + i + '" opacity="0.62" stroke="' + o + '" stroke-width="1.8"/>' +
+          '<path d="M3 14.2L12 19.2L21 14.2" stroke="' + i + '" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>' +
+        '</svg>';
+      },
+      product: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+          '<path d="M3.2 8.2V15.8M20.8 8.2V15.8M12 12.8V20.6" stroke="' + o + '" stroke-width="1.15" opacity="0.58"/>' +
+          '<path d="M12 11.2L20.8 15.8L12 20.6L3.2 15.8Z" fill="' + h + '" fill-opacity="0.1" stroke="' + h + '" stroke-width="1.4" opacity="0.55"/>' +
+          '<path d="M12 7.3L20.8 12L12 16.7L3.2 12Z" fill="' + i + '" opacity="0.32" stroke="' + i + '" stroke-width="1.4" stroke-opacity="0.85"/>' +
+          '<path d="M12 3.4L20.8 8.2L12 12.8L3.2 8.2Z" fill="' + i + '" fill-opacity="0.62" stroke="' + o + '" stroke-width="1.9"/>' +
+        '</svg>';
+      },
+      agent: (h) => {
+        const o = tint(h, 0.16), i = tint(h, 0.42);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round">' +
+          '<path d="M12 6.5L21 12L12 17.5L3 12Z" fill="' + i + '" fill-opacity="0.58" stroke="' + o + '" stroke-width="2"/>' +
+          '<path d="M12 9.5L16 12L12 14.5L8 12Z" fill="' + o + '"/>' +
+        '</svg>';
+      }
+    }
+  }
+];
+
+let activePen = "strawberrychips";
+let mixMode = false;
+let showGrid = false;
+let activeFavKey = null;
+
+function getHex(pen) {
+  const f = PENS.find((p) => p[0] === pen);
+  return f ? f[1] : "#ff5fa2";
+}
+
+function hexForLevel(lvl) {
+  return getHex(mixMode ? MIX_MAP[lvl] : activePen);
+}
+
+function renderSwatches() {
+  const el = document.getElementById("swatches");
+  el.innerHTML = "";
+  for (const [name, hex] of PENS) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "swatch" + (!mixMode && activePen === name ? " active" : "");
+    b.innerHTML = '<span class="dot" style="background:' + hex + '"></span><span>' + name + '</span>';
+    b.addEventListener("click", () => {
+      activePen = name;
+      mixMode = false;
+      updateAll();
+    });
+    el.appendChild(b);
+  }
+}
+
+function renderMatrix() {
+  const tbody = document.getElementById("matrix-body");
+  tbody.innerHTML = THEMES.map((t) => {
+    const cells = LEVELS.map((lvl) => {
+      const svg = t.svgs[lvl](hexForLevel(lvl), "mx-" + t.id + "-" + lvl);
+      const cls = lvl === "agent" ? ' class="sep-col"' : "";
+      return '<td' + cls + '><span class="matrix-cell">' + sized(svg, 16) + '</span></td>';
+    }).join("");
+    return '<tr>' +
+      '<td><a href="#' + t.id + '">' + t.num + ' ' + t.name + '</a></td>' +
+      cells +
+      '<td class="tag-col">' + t.dna + '</td>' +
+    '</tr>';
+  }).join("");
+}
+
+function renderThemes() {
+  const grid = document.getElementById("themes-grid");
+  grid.innerHTML = THEMES.map((t) => {
+    const tierBadges = ["estate", "domain", "artifact", "oddity"];
+    const tierParts = LEVELS.map((lvl, i) => {
+      const h = hexForLevel(lvl);
+      const raw = t.svgs[lvl](h, t.id + "-" + lvl + "-raw");
+      const hero = t.svgs[lvl](h, t.id + "-" + lvl + "-96");
+      const ladders = [16, 24, 48].map((sz) =>
+        '<div class="ml-item">' + sized(t.svgs[lvl](h, t.id + "-" + lvl + "-" + sz), sz) + '<span>' + sz + '</span></div>'
+      ).join("");
+      const favKey = t.id + "-" + lvl;
+      const isAgent = lvl === "agent";
+      const cell = '<div class="tier-cell' + (isAgent ? " agent-oddity" : "") + '">' +
+        '<div class="cell-lbl"><strong>' + lvl + '</strong>' + (isAgent ? '<span class="agent-tag">orthogonal</span>' : '<span>' + tierBadges[i] + '</span>') + '</div>' +
+        '<div class="hero-96' + (showGrid ? " show-grid" : "") + '">' + sized(hero, 88) + '</div>' +
+        '<div class="cell-desc">' + t.labels[i] + '</div>' +
+        '<div class="mini-ladder">' + ladders + '</div>' +
+        '<button class="btn mini' + (activeFavKey === favKey ? " active" : "") + '" type="button" data-fav-key="' + favKey + '" data-fav-svg="' + escAttr(raw) + '">' + (activeFavKey === favKey ? "In Tab" : "Try in Tab") + '</button>' +
+      '</div>';
+      if (i === 0 || i === 1) return cell + '<div class="spine-arrow">&gt;</div>';
+      if (i === 2) return cell + '<div class="ortho-div" title="Orthogonal actor divider"></div>';
+      return cell;
+    }).join("");
+
+    const makeTabStrip = (mode) => {
+      const tabs = LEVELS.map((lvl, idx) => {
+        const h = hexForLevel(lvl);
+        const svg = t.svgs[lvl](h, t.id + "-" + lvl + "-" + mode);
+        const tab = '<div class="ctab' + (idx === 2 ? " active" : "") + '">' + sized(svg, 16) + '<span>' + lvl + '</span></div>';
+        return idx === 3 ? '<span class="ctab-sep" aria-hidden="true"></span>' + tab : tab;
+      }).join("");
+      return '<div class="chrome-mini ' + mode + '">' +
+        '<div class="chrome-strip ' + mode + '">' + tabs + '</div>' +
+        '<div class="chrome-mode">' + (mode === "dark" ? "Chrome Dark (16px)" : "Chrome Light (16px)") + '</div>' +
+      '</div>';
+    };
+
+    const bundle = JSON.stringify({
+      theme: t.id,
+      name: t.name,
+      pen: mixMode ? MIX_MAP : activePen,
+      svgs: {
+        pens: t.svgs.pens(hexForLevel("pens"), t.id + "-pens"),
+        pen: t.svgs.pen(hexForLevel("pen"), t.id + "-pen"),
+        product: t.svgs.product(hexForLevel("product"), t.id + "-product"),
+        agent: t.svgs.agent(hexForLevel("agent"), t.id + "-agent")
+      }
+    }, null, 2);
+
+    return '<article class="t-card" id="' + t.id + '">' +
+      '<div class="t-head">' +
+        '<div>' +
+          '<div class="t-title-row"><span class="t-idx">' + t.num + '</span><h3>' + t.name + '</h3></div>' +
+          '<p class="t-thesis">' + t.thesis + '</p>' +
+          '<p class="t-rule">' + t.rule + '</p>' +
+        '</div>' +
+        '<span class="t-dna">' + t.dna + '</span>' +
+      '</div>' +
+      '<div class="spine-caption"><span>containment spine: pens &gt; pen &gt; product</span><span>orthogonal actor</span></div><div class="tier-row-wrap">' + tierParts + '</div>' +
+      '<div class="tabs-pair">' + makeTabStrip("dark") + makeTabStrip("light") + '</div>' +
+      '<div class="t-foot">' +
+        '<span class="foot-note">4 cohesive vector SVGs | 24x24 viewBox | zero filters</span>' +
+        '<button class="btn copy-theme" type="button" data-bundle="' + escAttr(bundle) + '">Copy Theme SVGs</button>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+
+  grid.querySelectorAll("[data-fav-svg]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.getElementById("live-favicon").href = "data:image/svg+xml," + encodeURIComponent(btn.getAttribute("data-fav-svg"));
+      activeFavKey = btn.getAttribute("data-fav-key");
+      updateAll();
+    });
+  });
+
+  grid.querySelectorAll(".copy-theme").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const txt = btn.getAttribute("data-bundle");
+      try {
+        await navigator.clipboard.writeText(txt);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      btn.textContent = "Copied 4 SVGs";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = "Copy Theme SVGs";
+        btn.classList.remove("copied");
+      }, 1400);
+    });
+  });
+}
+
+function updateAll() {
+  const hex = getHex(activePen);
+  document.documentElement.style.setProperty("--accent", mixMode ? "#ff5fa2" : hex);
+  document.getElementById("palette-readout").textContent = mixMode
+    ? "multi-pen mix | pens=olympus | pen=control-plane | product=strawberrychips | agent=flux"
+    : activePen + " | " + hex + " | +16% " + tint(hex, 0.16) + " | +42% " + tint(hex, 0.42);
+  document.getElementById("toggle-mix").textContent = mixMode ? "Mode: Multi-Pen Mix" : "Mode: Single Pen";
+  document.getElementById("toggle-mix").classList.toggle("active", mixMode);
+  document.getElementById("toggle-grid").textContent = showGrid ? "Pixel Grid: On" : "Pixel Grid: Off";
+  document.getElementById("toggle-grid").classList.toggle("active", showGrid);
+
+  renderSwatches();
+  renderMatrix();
+  renderThemes();
+}
+
+document.getElementById("toggle-mix").addEventListener("click", () => {
+  mixMode = !mixMode;
+  updateAll();
+});
+
+document.getElementById("toggle-grid").addEventListener("click", () => {
+  showGrid = !showGrid;
+  updateAll();
+});
+
+updateAll();
+</script>
+</body>
+</html>

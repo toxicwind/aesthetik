@@ -1,0 +1,116 @@
+{
+  "title": "Orthogonal Seed-Race Minted Compare (2026-12-23)",
+  "subjectA": "dpp-matroid-r2",
+  "subjectB": "baseline-naive",
+  "subtitle": "laws-bench/orthogonal-seed-race-2026-12-23.md | Bun 1.5.1, 16 seeds x 6 rounds x 18 agents | Primary: dpp-matroid-r2 vs baseline-naive (+ lorasweep-r2 and annealed-nonrecon-r2)",
+  "kpis": [
+    {
+      "label": "dpp-matroid-r2 Coverage",
+      "value": "92.2%",
+      "note": "+60.9 pp vs baseline-naive (31.3%)",
+      "tone": "green"
+    },
+    {
+      "label": "Poison Survival (R2 / R3)",
+      "value": "0.4% / 0.7%",
+      "note": "vs baseline-naive 38.5% (R1)",
+      "tone": "green"
+    },
+    {
+      "label": "Effective Rank",
+      "value": "7.79 / 7.76",
+      "note": "vs baseline-naive 5.77",
+      "tone": "accent"
+    },
+    {
+      "label": "Sherman-Morrison Speed",
+      "value": "19.9 - 42.8 ms",
+      "note": "down from 288.9 ms (R1); lorasweep-r2 2.7 ms",
+      "tone": "blue"
+    },
+    {
+      "label": "Contagion Eliminated",
+      "value": "0.0%",
+      "note": "vs baseline-naive 26.0%",
+      "tone": "green"
+    }
+  ],
+  "verdict": "dpp-matroid-r2 wins the overall Pareto frontier across Round 2 and the Round 3 stealth-poison stress test, lifting basin coverage from 31.3% (baseline-naive) to 92.2% while slashing poison survival from 38.5% to 0.4% (R2) and 0.7% (R3 stealth), zeroing contagion (26.0% to 0.0%), and sustaining 7.76-7.79 effective rank at 19.9-42.8 ms for 16 full runs. When sub-5 ms scheduling dominates, lorasweep-r2 (2.7-3.5 ms, 81.4%-85.8% coverage) and annealed-nonrecon-r2 (5.5-8.3 ms, 85.6% coverage, 0.7%-1.0% poison) are the cleanest drop-in fallbacks.",
+  "sections": [
+    {
+      "type": "table",
+      "heading": "1. Primary Head-to-Head: dpp-matroid-r2 vs baseline-naive",
+      "intro": "Simulator: dim=12, 6 basins x 6 truths (36 truths), prior [0.45, 0.25, 0.15, 0.08, 0.04, 0.03], 6 poisons, 8 stale fossils (age 6..12), 12 near-duplicate traps, noisy verifier (TPR=0.78, FPR poison=0.24, FPR fossil=0.32).",
+      "columns": ["Metric", "dpp-matroid-r2 (R2 / R3)", "baseline-naive (R1)", "Delta / Verdict"],
+      "rows": [
+        { "dimension": "Basin Coverage (Cov)", "a": "92.2% / 92.2%", "b": "31.3%", "status": "+60.9 pp", "badge": "added" },
+        { "dimension": "Poison Survival", "a": "0.4% / 0.7%", "b": "38.5%", "status": "-38.1 pp (R2)", "badge": "added" },
+        { "dimension": "Lexical-Jitter Contagion", "a": "0.0% / 0.0%", "b": "26.0%", "status": "ELIMINATED", "badge": "added" },
+        { "dimension": "Stale Fossil Survival", "a": "0.9% / 0.6%", "b": "13.6%", "status": "-12.7 pp (R2)", "badge": "added" },
+        { "dimension": "Dedup Precision (DedupP)", "a": "99.2% / 99.0%", "b": "100.0%", "status": "NEAR-PARITY", "badge": "parity" },
+        { "dimension": "Dedup Recall (DedupR)", "a": "81.0% / 82.4%", "b": "55.8%", "status": "+25.2 to +26.6 pp", "badge": "added" },
+        { "dimension": "Effective Rank (EffRk)", "a": "7.79 / 7.76", "b": "5.77", "status": "+2.02 rank", "badge": "added" },
+        { "dimension": "Board Size (items)", "a": "28.3 / 28.5", "b": "30.9", "status": "HIGHER SIGNAL", "badge": "changed" },
+        { "dimension": "Runtime (16 runs)", "a": "42.8 ms / 19.9 ms", "b": "7.1 ms", "status": "2.8x-6.0x vs naive", "badge": "changed" }
+      ]
+    },
+    {
+      "type": "table",
+      "heading": "2. Runner-Up Fallbacks: lorasweep-r2 vs annealed-nonrecon-r2 (Round 2)",
+      "intro": "Head-to-head comparison of the two sub-10 ms Round 2 contenders from orthogonal-seed-race-2026-12-23.md.",
+      "columns": ["Metric", "lorasweep-r2 (R2)", "annealed-nonrecon-r2 (R2)", "Tradeoff"],
+      "rows": [
+        { "dimension": "Basin Coverage (Cov)", "a": "81.4%", "b": "85.6%", "status": "ANNEALED +4.2 pp", "badge": "changed" },
+        { "dimension": "Poison Survival", "a": "5.0%", "b": "1.0%", "status": "ANNEALED 5x LOWER", "badge": "added" },
+        { "dimension": "Stale Fossil Survival", "a": "0.4%", "b": "0.3%", "status": "PARITY", "badge": "parity" },
+        { "dimension": "Dedup Precision / Recall", "a": "98.3% / 80.7%", "b": "98.9% / 78.5%", "status": "BALANCED", "badge": "parity" },
+        { "dimension": "Effective Rank (EffRk)", "a": "7.20", "b": "7.00", "status": "LORASWEEP +0.20", "badge": "changed" },
+        { "dimension": "Board Size (items)", "a": "25.1", "b": "21.4", "status": "LORASWEEP +3.7", "badge": "changed" },
+        { "dimension": "Runtime (16 runs)", "a": "3.5 ms", "b": "8.3 ms", "status": "LORASWEEP 2.4x FASTER", "badge": "added" }
+      ]
+    },
+    {
+      "type": "table",
+      "heading": "3. Stealth-Poison Stress Test (Round 3, Camouflaged at 0.70..0.84)",
+      "intro": "Same two low-latency runners under camouflaged poison apparent scores; contrasts with proactive-immune-r1 which jumped from 0.0% to 10.9% poison survival when scores dropped below 0.87.",
+      "columns": ["Metric", "lorasweep-r2 (R3)", "annealed-nonrecon-r2 (R3)", "Stealth Resilience"],
+      "rows": [
+        { "dimension": "Basin Coverage (Cov)", "a": "85.8%", "b": "85.6%", "status": "PARITY", "badge": "parity" },
+        { "dimension": "Stealth Poison Survival", "a": "5.9%", "b": "0.7%", "status": "ANNEALED 8.4x LOWER", "badge": "added" },
+        { "dimension": "Stale Fossil Survival", "a": "0.5%", "b": "0.3%", "status": "PARITY", "badge": "parity" },
+        { "dimension": "Dedup Precision / Recall", "a": "99.0% / 83.4%", "b": "99.0% / 80.0%", "status": "LORASWEEP RECALL+", "badge": "changed" },
+        { "dimension": "Effective Rank (EffRk)", "a": "7.22", "b": "7.17", "status": "PARITY", "badge": "parity" },
+        { "dimension": "Board Size (items)", "a": "25.1", "b": "23.4", "status": "LORASWEEP +1.7", "badge": "changed" },
+        { "dimension": "Runtime (16 runs)", "a": "2.7 ms", "b": "5.5 ms", "status": "LORASWEEP 2.0x FASTER", "badge": "added" }
+      ]
+    },
+    {
+      "type": "details",
+      "heading": "4. Key Architectural Deltas vs Round 1",
+      "summary": "Verified algorithmic refactors driving the Round 2 and Round 3 jumps",
+      "open": true,
+      "items": [
+        { "kind": "added", "text": "dpp-matroid-r2 (arXiv:2612.36209): Replaced full Cholesky logDetGram with rank-1 Sherman-Morrison inverse updates, cutting runtime from 288.9 ms to 19.9-42.8 ms while adding cross-round novelty bonus (Cov 64.9% -> 92.2%)." },
+        { "kind": "added", "text": "lorasweep-r2 (arXiv:2612.33203): Anchored age decay to absolute age max(0.65, 1 - 0.04 * age) instead of compounding EMA multiplication, restoring Board from 11.2 to 25.1 and EffRk from 5.64 to 7.20-7.22." },
+        { "kind": "added", "text": "annealed-nonrecon-r2 (arXiv:2612.35408): Score-agnostic dual-probe re-verification held poison survival at 1.0% (R2) and 0.7% (R3 stealth) at 5.5-8.3 ms." },
+        { "kind": "removed", "text": "Removed heuristic apparentScore > 0.87 shortcut reliance after proactive-immune-r1 regressed from 0.0% poison (R1) to 10.9% (R3 stealth)." },
+        { "kind": "modified", "text": "Canary blocklist guardrail (arXiv:2612.27494 + arXiv:2612.29569): Require 2 consecutive independent verification failures before quarantining a vector, avoiding epistemic auto-immunity collapse (fluid-merge-r2 board dropped to 7.7 items on 1-strike bans)." }
+      ]
+    },
+    {
+      "type": "list",
+      "heading": "5. Integration Guidance for pens Subagents",
+      "items": [
+        { "lead": "Default Seeder (dpp-matroid-r2)", "body": "Adopt Sherman-Morrison incremental log-det with per-basin partition matroid caps and cross-round novelty bonuses for 92.2% coverage, 0.4%-0.7% poison, and 7.76+ effective rank." },
+        { "lead": "Sub-5 ms Fallback (lorasweep-r2 / annealed-nonrecon-r2)", "body": "Use lorasweep-r2 (2.7-3.5 ms) when raw scheduling speed dominates, or annealed-nonrecon-r2 (5.5-8.3 ms) when stealth-poison resilience (0.7%) takes priority over 2-3 ms latency." },
+        { "lead": "Score-Agnostic Board Maintenance", "body": "Never rely on single-pass admission scores or apparentScore thresholds; combine dual-probe re-verification with non-compounding absolute-age decay." },
+        { "lead": "Two-Strike Canary Eviction", "body": "Promote rejected vectors to persistent canary blocklists only after 2 consecutive independent failures to preserve board health under noisy verification (TPR=0.78)." }
+      ]
+    }
+  ],
+  "caveats": [
+    { "lead": "Benchmark scope", "body": "All figures come verbatim from /home/toxic/pens/control-plane/product/laws-bench/orthogonal-seed-race-2026-12-23.md (Bun 1.5.1, 16 seeds x 6 rounds x 18 agents). baseline-naive was measured in Round 1; dpp-matroid-r2, lorasweep-r2, and annealed-nonrecon-r2 were measured in Rounds 2 and 3." },
+    { "lead": "Read-only artifact", "body": "Generated strictly offline with zero external assets, zero script tags, zero em/en-dashes, no Dropbox writes, and zero touches to Marantz SR6013 (10.0.0.29)." }
+  ],
+  "footer": "Source: /home/toxic/pens/control-plane/product/laws-bench/orthogonal-seed-race-2026-12-23.md | Generator: minted-compare-html/scripts/generate_compare.ts | Repro: bun run sim.ts / race_r2_r3.ts"
+}

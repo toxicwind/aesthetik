@@ -1,0 +1,8 @@
+# Explicit versioned publish allowlist for https://mint.mildlyawesome.com/
+# Managed by `bun run publish <slug>`. Keep unpublished drafts local on :25270.
+dune-crafting-u1-slot
+dune-crafting-u2-drop
+dune-crafting-u3-dial
+dune-crafting-u4-toybox
+dune-crafting-yield-analysis
+product-shape-showcase

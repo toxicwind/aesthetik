@@ -57,3 +57,23 @@ bun start
 ```
 
 State on disk under `stateDir` (`~/.local/state/aesthetik`): `pages/*.html`, `index.json`, `sites/<slug>/`, `sites.json`, and `rewrite-winners.jsonl`.
+
+## `#pens-manifest` Contract
+
+Static sites deployed to `/s/<slug>/` may include an optional embedded manifest in `index.html` for progressive upgrade from static snapshots to live endpoints and actions:
+
+```html
+<script type="application/json" id="pens-manifest">
+{
+  "version": "1",
+  "slug": "example-site",
+  "title": "Example Site",
+  "sourceDocs": ["docs/example.md"],
+  "endpoints": [{ "id": "health", "method": "GET", "url": "/api/pens-health", "fallbackKey": "health" }],
+  "actions": [{ "id": "refresh", "label": "Refresh", "endpointId": "health", "confirm": false }],
+  "snapshotMode": "static-first"
+}
+</script>
+```
+
+Inspect a deployed site's manifest via `GET /api/manifest/<slug>`. Returns `{ ok, slug, hasManifest, manifest? }` (or `422` when malformed). Keep manifests free of credentials and secrets.

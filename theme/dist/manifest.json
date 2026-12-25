@@ -1,6 +1,6 @@
 {
-  "rev": "27869b46283f",
-  "updatedAt": "2026-12-23T03:11:45.795Z",
+  "rev": "9a308e5c21c1",
+  "updatedAt": "2026-12-25T05:10:54.379Z",
   "source": "control-plane/product/pens-dashboard/src/index.css",
   "targets": [
     "/theme/tokens.css",
@@ -9,6 +9,7 @@
     "/theme/tui.json",
     "/theme/kodi.xml",
     "/theme/pen-diamonds.json",
+    "/theme/iso-monolith.json",
     "/theme/scroll.css",
     "/theme/scroll.js"
   ],

@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>pens Hierarchy Monograph | Shape Grammar &amp; Penrose Cut Lab</title>
+<link id="live-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202L2%2012l10%2010%2010-10L12%202z%22%20stroke%3D%22%23ff78b0%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M12%202.9L19.6%2010.5L15.4%2012L12%208.6L8.6%2012L6%209.4Z%22%20fill%3D%22%23ffa2c9%22%20opacity%3D%220.72%22%2F%3E%3Cpath%20d%3D%22M2.9%2012L6%209.4L12%2015.4L12%2021.1L2.9%2012Z%22%20fill%3D%22%23ffa2c9%22%20opacity%3D%220.4%22%2F%3E%3Cpath%20d%3D%22M21.1%2012L12%2021.1L12%2015.4L15.4%2012L19.6%2010.5Z%22%20fill%3D%22%23ff78b0%22%20opacity%3D%220.24%22%2F%3E%3Cpath%20d%3D%22M12%208.6L15.4%2012L12%2015.4L8.6%2012Z%22%20stroke%3D%22%23ffa2c9%22%20stroke-width%3D%221.35%22%2F%3E%3C%2Fsvg%3E" />
+<style>
+  :root {
+    color-scheme: dark;
+    --void: #040406;
+    --surface: #0b0e14;
+    --surface-2: #0f131c;
+    --line: #18202f;
+    --line-hi: #29334a;
+    --fg: #f0f4f9;
+    --muted: #8b97ac;
+    --dim: #576278;
+    --accent: #ff5fa2;
+    --mono: ui-monospace, "JetBrains Mono", "Fira Code", SFMono-Regular, Menlo, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--void);
+    color: var(--fg);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body { min-height: 100vh; padding: 36px 24px 96px; }
+  .wrap { max-width: 1380px; margin: 0 auto; }
+
+  /* Monograph Header */
+  .hero-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 900px) {
+    .hero-header { grid-template-columns: 1fr; align-items: start; }
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 10px;
+  }
+  .eyebrow span { color: var(--accent); }
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 3.6vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: #f8fafc;
+  }
+  h1 .sep {
+    color: var(--dim);
+    font-weight: 400;
+    margin: 0 6px;
+  }
+  h1 .hl { color: var(--accent); }
+  .lead {
+    margin: 12px 0 0;
+    font-size: 14.5px;
+    color: var(--muted);
+    max-width: 680px;
+    line-height: 1.6;
+  }
+  .header-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  @media (max-width: 900px) {
+    .header-meta { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+  }
+  .pill {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    padding: 6px 11px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--surface);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .pill.safe {
+    border-color: rgba(74, 222, 128, 0.35);
+    color: #4ade80;
+  }
+  .controls-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 11px;
+    border-radius: 3px;
+    border: 1px solid var(--line-hi);
+    background: var(--void);
+    color: var(--fg);
+    cursor: pointer;
+    transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--surface-2); border-color: var(--muted); }
+  .btn.active { border-color: var(--accent); color: var(--accent); background: var(--surface-2); }
+  .btn.copied { border-color: #4ade80; color: #4ade80; }
+
+  /* 17-Pen Palette Bar */
+  .palette-strip {
+    margin: 22px 0 36px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .palette-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--dim);
+  }
+  .readout {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    background: var(--void);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color 120ms ease, color 120ms ease;
+  }
+  .swatch:hover { border-color: var(--line-hi); color: var(--fg); }
+  .swatch.active { border-color: var(--fg); color: var(--fg); background: var(--surface-2); }
+  .swatch .dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+
+  /* Section Titles */
+  .sec-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin: 44px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-bar h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: #f8fafc;
+  }
+  .sec-bar .note {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--dim);
+  }
+
+  /* 4-Tier Vertical / Stepped Progression */
+  .tiers {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .tier {
+    display: grid;
+    grid-template-columns: 74px 220px 1fr 270px;
+    gap: 24px;
+    padding: 28px 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: none;
+    align-items: center;
+    position: relative;
+  }
+  .tier:first-child { border-top: 1px solid var(--line); border-radius: 4px 4px 0 0; }
+  .tier:last-child { border-radius: 0 0 4px 4px; }
+  .tier.featured {
+    background: #0d111a;
+    border-color: var(--line-hi);
+  }
+  .tier-0 { margin-left: 0; }
+  .tier-1 { margin-left: 20px; }
+  .tier-2 { margin-left: 40px; }
+  .tier-3 { margin-left: 60px; }
+  @media (max-width: 1100px) {
+    .tier { grid-template-columns: 56px 180px 1fr; }
+    .tier-ladder { grid-column: 1 / -1; }
+    .tier-1, .tier-2, .tier-3 { margin-left: 0; }
+  }
+  @media (max-width: 700px) {
+    .tier { grid-template-columns: 1fr; gap: 16px; padding: 22px 16px; }
+  }
+  .tier-index {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--mono);
+  }
+  .lvl-num {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--fg);
+    letter-spacing: -0.04em;
+  }
+  .lvl-tag {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .tier-hero {
+    width: 100%;
+    height: 200px;
+    background: var(--void);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .tier-hero.show-grid {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 16px 16px;
+    background-position: center center;
+  }
+  .hero-cap {
+    position: absolute;
+    left: 8px;
+    bottom: 6px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--dim);
+  }
+  .tier-body h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tier-role {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+    padding: 2px 8px;
+    border: 1px solid var(--line-hi);
+    border-radius: 3px;
+    background: var(--void);
+  }
+  .tier-role.accent {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .tier-desc {
+    margin: 10px 0 8px;
+    font-size: 13.5px;
+    color: #cbd5e1;
+    line-height: 1.55;
+    max-width: 560px;
+  }
+  .tier-why {
+    margin: 0 0 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .tier-why strong { color: var(--fg); font-weight: 600; }
+  .examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .ex-chip {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    background: var(--void);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 3px 8px;
+  }
+  .tier-route {
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--dim);
+  }
+  .tier-ladder {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ladder-box {
+    background: var(--void);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 12px;
+  }
+  .ladder-strip {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .sc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .sc span {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--dim);
+  }
+  .tier-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  /* 3 Penrose Weight/Cut Variants */
+  .penrose-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 1020px) {
+    .penrose-grid { grid-template-columns: 1fr; }
+  }
+  .p-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: border-color 120ms ease;
+  }
+  .p-card:hover { border-color: var(--line-hi); }
+  .p-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .p-head h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #f8fafc;
+  }
+  .p-sub {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .p-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--line-hi);
+    background: var(--void);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .p-stage {
+    height: 190px;
+    background: #0b0e14;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .p-stage.show-grid {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 16px 16px;
+    background-position: center center;
+  }
+  .p-specs {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--dim);
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Shape Evolution & Penrose Anatomy Plate */
+  .anatomy-plate {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 980px) {
+    .anatomy-plate { grid-template-columns: 1fr; }
+  }
+  .plate {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 20px;
+  }
+  .morph-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+    gap: 8px;
+    align-items: center;
+    margin-top: 16px;
+  }
+  @media (max-width: 680px) {
+    .morph-row { grid-template-columns: 1fr; text-align: center; }
+    .morph-arrow { transform: rotate(90deg); }
+  }
+  .morph-node {
+    background: var(--void);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .morph-node .m-lbl {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--fg);
+  }
+  .morph-node .m-sub {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--dim);
+  }
+  .morph-arrow {
+    font-family: var(--mono);
+    font-size: 16px;
+    color: var(--dim);
+    text-align: center;
+  }
+  .anatomy-wrap {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 18px;
+    align-items: center;
+    margin-top: 12px;
+  }
+  @media (max-width: 560px) {
+    .anatomy-wrap { grid-template-columns: 1fr; }
+  }
+  .legend {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .leg-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .leg-swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+  .leg-item strong { color: var(--fg); font-family: var(--mono); font-size: 11px; display: block; }
+
+  /* Full 4-Level Chrome Tab-Strip Simulator */
+  .tab-lab {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 960px) {
+    .tab-lab { grid-template-columns: 1fr; }
+  }
+  .chrome-window {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .chrome-strip {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 8px 10px 0;
+    overflow-x: auto;
+  }
+  .chrome-strip.dark { background: #202124; }
+  .chrome-strip.light { background: #dee1e6; }
+  .ctab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 6px 6px 0 0;
+    font-size: 11.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .chrome-strip.dark .ctab { color: #9aa0a6; }
+  .chrome-strip.dark .ctab.active { background: #323639; color: #e8eaed; }
+  .chrome-strip.light .ctab { color: #5f6368; }
+  .chrome-strip.light .ctab.active { background: #ffffff; color: #202124; }
+  .ctab .lvl-mini {
+    font-family: var(--mono);
+    font-size: 9px;
+    opacity: 0.65;
+  }
+  .chrome-bar-foot {
+    padding: 9px 12px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .chrome-window.dark .chrome-bar-foot { background: #323639; color: #9aa0a6; }
+  .chrome-window.light .chrome-bar-foot { background: #ffffff; color: #5f6368; border-top-color: #dadce0; }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--dim);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero-header">
+    <div>
+      <div class="eyebrow">pens design system <span>|</span> architecture monograph</div>
+      <h1>pens<span class="sep">&gt;</span>pen<span class="sep">&gt;</span><span class="hl">product</span><span class="sep">&gt;</span>agent</h1>
+      <p class="lead">
+        A four-level geometric grammar for developer infrastructure on matte-dark OLED surfaces. Every icon shares a single 24x24 vector vocabulary, zero blur or filters, and two calibrated luminance tints (+16% outer, +42% inner) so hierarchy stays unmistakable from 160px hero plates down to a crowded 16px Chrome tab strip.
+      </p>
+    </div>
+    <div class="header-meta">
+      <span class="pill safe">LIVE /theme/product/&lt;pen&gt;.svg UNTOUCHED</span>
+      <div class="controls-row">
+        <button id="toggle-mix" class="btn" type="button">Mode: Single Pen</button>
+        <button id="toggle-grid" class="btn" type="button">Pixel Grid: Off</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="palette-strip" aria-label="Approved 17-pen palette switcher">
+    <div class="palette-top">
+      <span class="kicker">Approved 17-Pen Palette</span>
+      <span class="readout" id="palette-readout">strawberrychips | #ff5fa2 | +16% #ff78b0 | +42% #ffa2c9</span>
+    </div>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <div class="sec-bar">
+    <h2>I. The 4-Level Architectural Hierarchy</h2>
+    <span class="note">Stepped progression from root estate platform to autonomous runtime actor</span>
+  </div>
+  <section class="tiers" id="tiers"></section>
+
+  <div class="sec-bar">
+    <h2>II. Penrose Product Cut Selection (Level 2)</h2>
+    <span class="note">Compare 3 weight and contrast cuts before promoting GET /theme/product/&lt;pen&gt;.svg</span>
+  </div>
+  <section class="penrose-grid" id="penrose-cuts"></section>
+
+  <div class="sec-bar">
+    <h2>III. Geometry Evolution &amp; Penrose Anatomy</h2>
+    <span class="note">Why each silhouette mutates cleanly from the Double-Diamond core</span>
+  </div>
+  <section class="anatomy-plate">
+    <div class="plate">
+      <span class="kicker">Morph Sequence (Left to Right)</span>
+      <div class="morph-row" id="morph-row"></div>
+    </div>
+    <div class="plate">
+      <span class="kicker">Penrose Twisted Diamond-Cube Anatomy</span>
+      <div class="anatomy-wrap">
+        <div id="anatomy-svg" style="display:flex;align-items:center;justify-content:center;background:#040406;border:1px solid var(--line);border-radius:3px;height:190px;"></div>
+        <div class="legend" id="anatomy-legend"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-bar">
+    <h2>IV. Real-World 16px Chrome Tab-Strip Simulator</h2>
+    <span class="note">All 4 levels side by side at native 16x16 favicon size (dark and light chrome)</span>
+  </div>
+  <section class="tab-lab" id="tab-lab"></section>
+
+  <footer>
+    <span>aesthetik :25270 | /s/product-shape-showcase/ | #040406 void / #0b0e14 matte cell</span>
+    <span>Backup preserved: index.html.bak-20261223-penrose4tier | Zero em/en-dashes</span>
+  </footer>
+</div>
+
+<script>
+const PENS = [
+  ["control-plane", "#5ad1c4"],
+  ["strawberrychips", "#ff5fa2"],
+  ["flux", "#f5a623"],
+  ["geode", "#a78bfa"],
+  ["dedicated", "#c084fc"],
+  ["kelpie", "#38bdf8"],
+  ["hermes", "#fbbf24"],
+  ["olympus", "#e2e8f0"],
+  ["forge", "#fb7185"],
+  ["mosaic", "#818cf8"],
+  ["barn", "#a3e635"],
+  ["fathom", "#2dd4bf"],
+  ["llama", "#fb923c"],
+  ["army", "#4ade80"],
+  ["netrace", "#22d3ee"],
+  ["agentic-moment", "#f472b6"],
+  ["rig", "#94a3b8"]
+];
+
+const MIX_MAP = {
+  pens: "olympus",
+  pen: "control-plane",
+  product: "strawberrychips",
+  agent: "flux"
+};
+
+const CUT_MIX = ["strawberrychips", "kelpie", "geode"];
+
+function tintHex(hex, amount) {
+  const h = hex.replace("#", "");
+  return (
+    "#" +
+    [0, 2, 4]
+      .map((i) => {
+        const c = parseInt(h.slice(i, i + 2), 16);
+        return Math.floor(c + (255 - c) * amount)
+          .toString(16)
+          .padStart(2, "0");
+      })
+      .join("")
+  );
+}
+
+function sized(svg, sz) {
+  return svg.replace("<svg ", '<svg width="' + sz + '" height="' + sz + '" ');
+}
+
+// Level 0: pens (Root Estate / Constellation Double-Diamond)
+function svgPensRoot(hex) {
+  const o = tintHex(hex, 0.16);
+  const i = tintHex(hex, 0.42);
+  // Compound nested double-diamond with 4 constellation apex ticks
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+    '<path d="M12 1.8L22.2 12 12 22.2 1.8 12Z" stroke="' + o + '" stroke-width="1.65"/>' +
+    '<path d="M12 5.4L18.6 12 12 18.6 5.4 12Z" stroke="' + i + '" stroke-width="1.25" fill="' + i + '" fill-opacity="0.16"/>' +
+    '<path d="M12 9L15 12 12 15 9 12Z" fill="' + i + '" opacity="0.72" stroke="none"/>' +
+    '<path d="M12 1.8v3.6M22.2 12h-3.6M12 22.2v-3.6M1.8 12h3.6" stroke="' + o + '" stroke-width="1.35" opacity="0.82"/>' +
+  '</svg>';
+}
+
+// Level 1: pen (Approved double-lighter)
+function svgPenDiamond(hex) {
+  const o = tintHex(hex, 0.16);
+  const i = tintHex(hex, 0.42);
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + o + '" stroke-width="2">' +
+    '<path d="M12 2L2 12l10 10 10-10L12 2z"/>' +
+    '<path d="M12 7l-5 5 5 5 5-5-5-5z" fill="' + i + '" opacity="0.45" stroke="' + i + '" stroke-width="1"/>' +
+  '</svg>';
+}
+
+// Level 2: product (3 Penrose Twisted Diamond-Cube cuts)
+function svgPenroseOriginal(hex) {
+  const o = tintHex(hex, 0.16);
+  const i = tintHex(hex, 0.42);
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+    '<path d="M12 2L2 12l10 10 10-10L12 2z" stroke="' + o + '" stroke-width="2"/>' +
+    '<path d="M12 2.9L19.6 10.5L15.4 12L12 8.6L8.6 12L6 9.4Z" fill="' + i + '" opacity="0.72" stroke="' + o + '" stroke-width="1.15"/>' +
+    '<path d="M2.9 12L6 9.4L12 15.4L12 21.1L2.9 12Z" fill="' + i + '" opacity="0.4" stroke="' + i + '" stroke-width="1.15"/>' +
+    '<path d="M21.1 12L12 21.1L12 15.4L15.4 12L19.6 10.5Z" fill="' + o + '" opacity="0.24" stroke="' + i + '" stroke-width="1.15"/>' +
+    '<path d="M12 8.6L15.4 12L12 15.4L8.6 12Z" stroke="' + i + '" stroke-width="1.35"/>' +
+  '</svg>';
+}
+
+function svgPenroseBold(hex) {
+  const o = tintHex(hex, 0.16);
+  const i = tintHex(hex, 0.42);
+  // Optimized for 16px tab crispness: heavier outer 2.2, stark 3-step contrast, wider inner void ring
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+    '<path d="M12 2L2 12l10 10 10-10L12 2z" stroke="' + o + '" stroke-width="2.2"/>' +
+    '<path d="M12 2.8L20.1 10.9L15.9 12L12 8.1L8.1 12L5.5 9.4Z" fill="' + i + '" opacity="0.88" stroke="none"/>' +
+    '<path d="M2.8 12L5.5 9.4L12 15.9L12 21.2L2.8 12Z" fill="' + i + '" opacity="0.44" stroke="none"/>' +
+    '<path d="M21.2 12L12 21.2L12 15.9L15.9 12L20.1 10.9Z" fill="' + o + '" opacity="0.18" stroke="none"/>' +
+    '<path d="M12 8.1L15.9 12L12 15.9L8.1 12Z" stroke="' + i + '" stroke-width="1.75"/>' +
+    '<path d="M12 15.9V21.2M15.9 12L20.1 10.9M8.1 12L5.5 9.4" stroke="' + o + '" stroke-width="1.2"/>' +
+  '</svg>';
+}
+
+function svgPenroseHairline(hex) {
+  const o = tintHex(hex, 0.16);
+  const i = tintHex(hex, 0.42);
+  // Precision architectural display cut: tighter deep void, crisp 0.9px mitered ridges
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+    '<path d="M12 2L2 12l10 10 10-10L12 2z" stroke="' + o + '" stroke-width="1.8"/>' +
+    '<path d="M12 3.1L19.1 10.2L14.8 12L12 9.2L9.2 12L6.6 9.4Z" fill="' + i + '" opacity="0.68" stroke="' + o + '" stroke-width="0.9"/>' +
+    '<path d="M3.1 12L6.6 9.4L12 14.8L12 20.9L3.1 12Z" fill="' + i + '" opacity="0.36" stroke="' + i + '" stroke-width="0.9"/>' +
+    '<path d="M20.9 12L12 20.9L12 14.8L14.8 12L19.1 10.2Z" fill="' + o + '" opacity="0.16" stroke="' + i + '" stroke-width="0.9"/>' +
+    '<path d="M12 9.2L14.8 12L12 14.8L9.2 12Z" stroke="' + i + '" stroke-width="1.1"/>' +
+    '<path d="M12 2L12 9.2M12 14.8L12 22" stroke="' + o + '" stroke-width="0.7" opacity="0.5"/>' +
+  '</svg>';
+}
+
+// Level 3: agent (Approved agent-hexagon)
+function svgAgentHex(hex) {
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + hex + '" stroke-width="2" stroke-linejoin="round">' +
+    '<path d="M12 2L20.66 7v10L12 22 3.34 17V7L12 2z"/>' +
+    '<path d="M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z" fill="' + hex + '" opacity="0.28" stroke="none"/>' +
+  '</svg>';
+}
+
+const PENROSE_CUTS = [
+  {
+    id: "penrose-original",
+    title: "Original #6",
+    badge: "balanced",
+    sub: "Your approved #6 baseline: 2.0 outer hull, 1.15 mitered ribbon strokes, and 0.72 / 0.40 / 0.24 luminance ramp.",
+    specs: "outer 2.0 | ribbon 1.15 | void 1.35",
+    render: svgPenroseOriginal
+  },
+  {
+    id: "penrose-bold",
+    title: "16px Bold-Ribbon Cut",
+    badge: "tab-optimized",
+    sub: "Maximum 16x16 Chrome tab crispness: heavier 2.2 hull, starker 0.88 / 0.44 / 0.18 solid fills with zero internal stroke clutter.",
+    specs: "outer 2.2 | ribbon 0 (pure fill) | void 1.75",
+    render: svgPenroseBold
+  },
+  {
+    id: "penrose-hairline",
+    title: "Deep-Void Hairline",
+    badge: "hero display",
+    sub: "Precision architectural cut: tighter inner diamond void, 0.9px mitered seams, and subtle center-axis guide ticks for large surfaces.",
+    specs: "outer 1.8 | ribbon 0.9 | void 1.1",
+    render: svgPenroseHairline
+  }
+];
+
+let activePen = "strawberrychips";
+let mixMode = false;
+let showGrid = false;
+let selectedCut = "penrose-original";
+let activeTabFav = null;
+
+function getHex(pen) {
+  const f = PENS.find((p) => p[0] === pen);
+  return f ? f[1] : "#ff5fa2";
+}
+
+function penForLevel(level) {
+  return mixMode ? MIX_MAP[level] : activePen;
+}
+
+function getSelectedCutObj() {
+  return PENROSE_CUTS.find((c) => c.id === selectedCut) || PENROSE_CUTS[0];
+}
+
+function renderSwatches() {
+  const el = document.getElementById("swatches");
+  el.innerHTML = "";
+  for (const [name, hex] of PENS) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "swatch" + (!mixMode && activePen === name ? " active" : "");
+    b.innerHTML = '<span class="dot" style="background:' + hex + '"></span><span>' + name + '</span>';
+    b.addEventListener("click", () => {
+      activePen = name;
+      mixMode = false;
+      updateAll();
+    });
+    el.appendChild(b);
+  }
+}
+
+function attachCopyAndFav(container) {
+  container.querySelectorAll("[data-copy-svg]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const raw = btn.getAttribute("data-copy-svg");
+      try {
+        await navigator.clipboard.writeText(raw);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = raw;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      const prev = btn.textContent;
+      btn.textContent = "Copied";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = prev;
+        btn.classList.remove("copied");
+      }, 1300);
+    });
+  });
+
+  container.querySelectorAll("[data-fav-svg]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const raw = btn.getAttribute("data-fav-svg");
+      const key = btn.getAttribute("data-fav-key");
+      document.getElementById("live-favicon").href = "data:image/svg+xml," + encodeURIComponent(raw);
+      activeTabFav = key;
+      updateAll();
+    });
+  });
+}
+
+function escAttr(s) {
+  return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function renderTiers() {
+  const cut = getSelectedCutObj();
+  const levels = [
+    {
+      key: "pens",
+      num: "0",
+      tag: "Level 0",
+      title: "pens",
+      role: "Root Platform / Estate",
+      roleAccent: false,
+      desc: "The overarching platform containing every pen, shipped product, and autonomous agent across the homelab estate.",
+      why: "<strong>Geometry origin:</strong> Compound nested Double-Diamond with 4 cardinal constellation ticks locking the entire ecosystem inside one balanced root frame.",
+      examples: ["pens-dashboard", "control-dash", "aesthetik"],
+      route: "Proposed: GET /theme/pens.svg",
+      svg: svgPensRoot(getHex(penForLevel("pens"))),
+      pen: penForLevel("pens"),
+      featured: false
+    },
+    {
+      key: "pen",
+      num: "1",
+      tag: "Level 1",
+      title: "pen",
+      role: "Domain / Studio",
+      roleAccent: false,
+      desc: "A focused creative or engineering domain owning its own accent hue, docs, and deployed artifacts.",
+      why: "<strong>Geometry evolution:</strong> Strips the outer constellation ticks to leave the pure approved double-lighter Double-Diamond (+16% outer stroke, +42% inner core).",
+      examples: ["strawberrychips", "control-plane", "flux", "geode", "kelpie", "barn"],
+      route: "Live: GET /theme/diamond/<pen>.svg",
+      svg: svgPenDiamond(getHex(penForLevel("pen"))),
+      pen: penForLevel("pen"),
+      featured: false
+    },
+    {
+      key: "product",
+      num: "2",
+      tag: "Level 2",
+      title: "product",
+      role: "Penrose Cube (" + cut.title + ")",
+      roleAccent: true,
+      desc: "A concrete shipped application, service, or CLI tool built inside a pen and used directly by humans or agents.",
+      why: "<strong>Geometry evolution:</strong> Folds the flat Pen diamond into an impossible 3-ribbon Penrose loop wrapping an inner void, giving unmistakable 3D cube depth while honoring the diamond hull.",
+      examples: ["gwanghwang", "haetae", "twin-lens-kit", "rig-city", "fluxling", "chip-breaker", "skillfolio"],
+      route: "Pending pick: GET /theme/product/<pen>.svg (currently untouched)",
+      svg: cut.render(getHex(penForLevel("product"))),
+      pen: penForLevel("product"),
+      featured: true
+    },
+    {
+      key: "agent",
+      num: "3",
+      tag: "Level 3",
+      title: "agent",
+      role: "Autonomous Actor",
+      roleAccent: false,
+      desc: "An active daemon, index, or autonomous worker operating across products and pens on your behalf.",
+      why: "<strong>Geometry evolution:</strong> Steps off the 4-vertex diamond lattice onto the approved 6-sided agent-hexagon so live actors read immediately apart from static containers.",
+      examples: ["argos", "hyper-rig", "squawk"],
+      route: "Live: GET /theme/hexagon/<pen>.svg",
+      svg: svgAgentHex(getHex(penForLevel("agent"))),
+      pen: penForLevel("agent"),
+      featured: false
+    }
+  ];
+
+  const el = document.getElementById("tiers");
+  el.innerHTML = levels.map((lv, idx) => {
+    const ladder = [16, 24, 32, 64].map((sz) =>
+      '<div class="sc">' + sized(lv.svg, sz) + '<span>' + sz + '</span></div>'
+    ).join("");
+    const chips = lv.examples.map((ex) => '<span class="ex-chip">' + ex + '</span>').join("");
+    const favOn = activeTabFav === lv.key;
+    return '<article class="tier tier-' + idx + (lv.featured ? " featured" : "") + '">' +
+      '<div class="tier-index">' +
+        '<span class="lvl-num">0' + lv.num + '</span>' +
+        '<span class="lvl-tag">' + lv.tag + '</span>' +
+      '</div>' +
+      '<div class="tier-hero' + (showGrid ? " show-grid" : "") + '">' +
+        sized(lv.svg, 160) +
+        '<span class="hero-cap">160px | ' + lv.pen + '</span>' +
+      '</div>' +
+      '<div class="tier-body">' +
+        '<h3>' + lv.title + ' <span class="tier-role' + (lv.roleAccent ? " accent" : "") + '">' + lv.role + '</span></h3>' +
+        '<p class="tier-desc">' + lv.desc + '</p>' +
+        '<p class="tier-why">' + lv.why + '</p>' +
+        '<div class="examples">' + chips + '</div>' +
+        '<div class="tier-route">' + lv.route + '</div>' +
+      '</div>' +
+      '<div class="tier-ladder">' +
+        '<div class="ladder-box">' +
+          '<span class="kicker">Size Ladder (px)</span>' +
+          '<div class="ladder-strip">' + ladder + '</div>' +
+        '</div>' +
+        '<div class="tier-actions">' +
+          '<button class="btn' + (favOn ? " active" : "") + '" type="button" data-fav-key="' + lv.key + '" data-fav-svg="' + escAttr(lv.svg) + '">' + (favOn ? "Tab Active" : "Try in Tab") + '</button>' +
+          '<button class="btn" type="button" data-copy-svg="' + escAttr(lv.svg) + '">Copy SVG</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+
+  attachCopyAndFav(el);
+}
+
+function renderPenroseCuts() {
+  const el = document.getElementById("penrose-cuts");
+  el.innerHTML = PENROSE_CUTS.map((c, idx) => {
+    const pen = mixMode ? CUT_MIX[idx] : activePen;
+    const hex = getHex(pen);
+    const svg = c.render(hex);
+    const isSelected = selectedCut === c.id;
+    const favOn = activeTabFav === c.id;
+    const ladder = [16, 24, 32, 64].map((sz) =>
+      '<div class="sc">' + sized(svg, sz) + '<span>' + sz + '</span></div>'
+    ).join("");
+    return '<article class="p-card" style="' + (isSelected ? "border-color: var(--accent);" : "") + '">' +
+      '<div class="p-head">' +
+        '<div>' +
+          '<h3>' + c.title + '</h3>' +
+          '<p class="p-sub">' + c.sub + '</p>' +
+        '</div>' +
+        '<span class="p-badge">' + c.badge + '</span>' +
+      '</div>' +
+      '<div class="p-stage' + (showGrid ? " show-grid" : "") + '">' +
+        sized(svg, 160) +
+        '<span class="hero-cap">160px | ' + pen + ' ' + hex + '</span>' +
+      '</div>' +
+      '<div class="ladder-box">' +
+        '<div class="ladder-strip" style="margin-top:0;">' + ladder + '</div>' +
+      '</div>' +
+      '<div class="tier-actions">' +
+        '<button class="btn' + (isSelected ? " active" : "") + '" type="button" data-select-cut="' + c.id + '">' + (isSelected ? "Selected in Lab" : "Preview in Level 2") + '</button>' +
+        '<button class="btn' + (favOn ? " active" : "") + '" type="button" data-fav-key="' + c.id + '" data-fav-svg="' + escAttr(svg) + '">' + (favOn ? "Tab Active" : "Try in Tab") + '</button>' +
+        '<button class="btn" type="button" data-copy-svg="' + escAttr(svg) + '">Copy SVG</button>' +
+      '</div>' +
+      '<div class="p-specs"><span>' + c.specs + '</span><span>viewBox 24x24</span></div>' +
+    '</article>';
+  }).join("");
+
+  el.querySelectorAll("[data-select-cut]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedCut = btn.getAttribute("data-select-cut");
+      updateAll();
+    });
+  });
+
+  attachCopyAndFav(el);
+}
+
+function renderAnatomy() {
+  const cut = getSelectedCutObj();
+  const morph = document.getElementById("morph-row");
+  const nodes = [
+    { lbl: "pens", sub: "compound hull", svg: svgPensRoot(getHex(penForLevel("pens"))) },
+    { lbl: "pen", sub: "2D diamond", svg: svgPenDiamond(getHex(penForLevel("pen"))) },
+    { lbl: "product", sub: "Penrose fold", svg: cut.render(getHex(penForLevel("product"))) },
+    { lbl: "agent", sub: "6-sided node", svg: svgAgentHex(getHex(penForLevel("agent"))) }
+  ];
+  morph.innerHTML = nodes.map((n, i) =>
+    '<div class="morph-node">' + sized(n.svg, 56) + '<span class="m-lbl">' + n.lbl + '</span><span class="m-sub">' + n.sub + '</span></div>' +
+    (i < nodes.length - 1 ? '<span class="morph-arrow">&rarr;</span>' : '')
+  ).join("");
+
+  const hex = getHex(penForLevel("product"));
+  const o = tintHex(hex, 0.16);
+  const i = tintHex(hex, 0.42);
+  document.getElementById("anatomy-svg").innerHTML = sized(cut.render(hex), 160);
+  document.getElementById("anatomy-legend").innerHTML =
+    '<div class="leg-item"><span class="leg-swatch" style="background:' + o + ';"></span><div><strong>Outer Diamond Hull (+16%)</strong>Preserves instant family continuity with Level 1 pen diamonds.</div></div>' +
+    '<div class="leg-item"><span class="leg-swatch" style="background:' + i + ';opacity:0.88;"></span><div><strong>Ribbon A (Top Cap)</strong>Brightest luminance step locking the upper cube plane forward.</div></div>' +
+    '<div class="leg-item"><span class="leg-swatch" style="background:' + i + ';opacity:0.42;"></span><div><strong>Ribbon B (Left Wall)</strong>Mid-tone plane establishing the continuous impossible fold.</div></div>' +
+    '<div class="leg-item"><span class="leg-swatch" style="background:' + o + ';opacity:0.24;"></span><div><strong>Ribbon C (Return Loop) + Void</strong>Darker shadow return framing the crisp inner diamond aperture.</div></div>';
+}
+
+function renderTabLab() {
+  const cut = getSelectedCutObj();
+  const tabs = [
+    { lbl: "pens-dash", lvl: "L0", svg: svgPensRoot(getHex(penForLevel("pens"))), active: false },
+    { lbl: penForLevel("pen"), lvl: "L1", svg: svgPenDiamond(getHex(penForLevel("pen"))), active: false },
+    { lbl: "gwanghwang", lvl: "L2", svg: cut.render(getHex(penForLevel("product"))), active: true },
+    { lbl: "argos", lvl: "L3", svg: svgAgentHex(getHex(penForLevel("agent"))), active: false }
+  ];
+  const makeWindow = (mode) => {
+    const inner = tabs.map((t) =>
+      '<div class="ctab' + (t.active ? " active" : "") + '">' +
+        sized(t.svg, 16) +
+        '<span>' + t.lbl + '</span>' +
+        '<span class="lvl-mini">' + t.lvl + '</span>' +
+      '</div>'
+    ).join("");
+    return '<div class="chrome-window ' + mode + '">' +
+      '<div class="chrome-strip ' + mode + '">' + inner + '</div>' +
+      '<div class="chrome-bar-foot">' + (mode === "dark" ? "Chrome Dark Tab Bar (#202124 / active #323639)" : "Chrome Light Tab Bar (#dee1e6 / active #ffffff)") + ' | Active cut: ' + cut.title + '</div>' +
+    '</div>';
+  };
+  document.getElementById("tab-lab").innerHTML = makeWindow("dark") + makeWindow("light");
+}
+
+function updateAll() {
+  const hex = getHex(activePen);
+  document.documentElement.style.setProperty("--accent", mixMode ? "#ff5fa2" : hex);
+  document.getElementById("palette-readout").textContent = mixMode
+    ? "multi-pen mix | pens=olympus | pen=control-plane | product=strawberrychips | agent=flux"
+    : activePen + " | " + hex + " | +16% " + tintHex(hex, 0.16) + " | +42% " + tintHex(hex, 0.42);
+  document.getElementById("toggle-mix").textContent = mixMode ? "Mode: Multi-Pen Mix" : "Mode: Single Pen";
+  document.getElementById("toggle-mix").classList.toggle("active", mixMode);
+  document.getElementById("toggle-grid").textContent = showGrid ? "Pixel Grid: On" : "Pixel Grid: Off";
+  document.getElementById("toggle-grid").classList.toggle("active", showGrid);
+
+  renderSwatches();
+  renderTiers();
+  renderPenroseCuts();
+  renderAnatomy();
+  renderTabLab();
+}
+
+document.getElementById("toggle-mix").addEventListener("click", () => {
+  mixMode = !mixMode;
+  updateAll();
+});
+
+document.getElementById("toggle-grid").addEventListener("click", () => {
+  showGrid = !showGrid;
+  updateAll();
+});
+
+updateAll();
+</script>
+</body>
+</html>

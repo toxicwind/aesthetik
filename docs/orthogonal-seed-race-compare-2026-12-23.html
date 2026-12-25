@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orthogonal Seed-Race Minted Compare (2026-12-23) - dpp-matroid-r2 vs. baseline-naive</title>
+<!--
+  Minted Compare HTML Template (pens canonical single-file static format)
+  Rules:
+    - Single self-contained HTML file with inline CSS and zero external assets or JS.
+    - Zero em-dashes (U+2014) and zero en-dashes (U+2013); use ASCII hyphens (-) or pipes (|).
+    - Save reports to the repo's centralized docs/ directory (never Dropbox).
+  Schema placeholders:
+    Orthogonal Seed-Race Minted Compare (2026-12-23)         Report heading (e.g., "Argos vs. Xerj Comparison")
+    dpp-matroid-r2     Primary / local entity name
+    baseline-naive     Secondary / upstream entity name
+    laws-bench/orthogonal-seed-race-2026-12-23.md | Bun 1.5.1, 16 seeds x 6 rounds x 18 agents | Primary: dpp-matroid-r2 vs baseline-naive (+ lorasweep-r2 and annealed-nonrecon-r2)      Short scope line (paths, snapshot date, read-only status)
+    {{KPI_CARDS}}     Repeating <div class="kpi"> cards inside <div class="kpis">
+    dpp-matroid-r2 wins the overall Pareto frontier across Round 2 and the Round 3 stealth-poison stress test, lifting basin coverage from 31.3% (baseline-naive) to 92.2% while slashing poison survival from 38.5% to 0.4% (R2) and 0.7% (R3 stealth), zeroing contagion (26.0% to 0.0%), and sustaining 7.76-7.79 effective rank at 19.9-42.8 ms for 16 full runs. When sub-5 ms scheduling dominates, lorasweep-r2 (2.7-3.5 ms, 81.4%-85.8% coverage) and annealed-nonrecon-r2 (5.5-8.3 ms, 85.6% coverage, 0.7%-1.0% poison) are the cleanest drop-in fallbacks.       1-3 sentence executive summary inside .rollup
+    {{SECTIONS}}      Numbered <h2> sections with semantic <table>, <details>, or <ul class="clean">
+    Source: /home/toxic/pens/control-plane/product/laws-bench/orthogonal-seed-race-2026-12-23.md | Generator: minted-compare-html/scripts/generate_compare.ts | Repro: bun run sim.ts / race_r2_r3.ts        Provenance and hard-fence verification note
+-->
+<style>
+:root {
+  --ink: #e8e4d8;
+  --dim: #9a9488;
+  --faint: #3a382f;
+  --accent: #c9a227;
+  --red: #b3402e;
+  --blue: #5a6b8a;
+  --green: #7ee787;
+  --bg: #0d0c0a;
+  --card: #141310;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  padding: 2rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+h1 { font-size: 1.35rem; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.35rem; }
+h2 {
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+  margin: 1.9rem 0 0.65rem;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--faint);
+  padding-bottom: 0.3rem;
+}
+h3 { font-size: 0.85rem; color: var(--ink); margin: 1.1rem 0 0.4rem; }
+p { margin: 0.45rem 0; }
+.sub { color: var(--dim); margin-bottom: 1.5rem; font-size: 0.83rem; }
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.65rem;
+  margin: 1.1rem 0 1.4rem;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--faint);
+  border-radius: 6px;
+  padding: 0.7rem 0.85rem;
+}
+.kpi .l { font-size: 0.68rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.09em; }
+.kpi .v { font-size: 1.15rem; color: var(--ink); margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
+.kpi .note { font-size: 0.7rem; color: var(--dim); margin-top: 0.15rem; }
+.kpi .v.accent { color: var(--accent); }
+.kpi .v.green { color: var(--green); }
+.kpi .v.blue { color: var(--blue); }
+.kpi .v.red { color: var(--red); }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.79rem;
+  margin: 0.5rem 0 1rem;
+  background: var(--card);
+}
+th, td { border: 1px solid var(--faint); padding: 0.48rem 0.68rem; text-align: left; vertical-align: top; }
+th {
+  color: var(--dim);
+  font-weight: normal;
+  text-transform: uppercase;
+  font-size: 0.69rem;
+  letter-spacing: 0.09em;
+  background: #11100d;
+}
+td.metric { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  padding: 0.1rem 0.42rem;
+  border-radius: 3px;
+  border: 1px solid var(--faint);
+  white-space: nowrap;
+}
+.b-added { color: var(--green); border-color: #2f5b35; }
+.b-changed { color: var(--accent); border-color: #6b5617; }
+.b-missing { color: var(--red); border-color: #6b291f; }
+.b-parity { color: var(--blue); border-color: #3e4c64; }
+.heat { display: inline-block; width: 2.8em; height: 0.65em; border-radius: 2px; vertical-align: middle; margin-right: 0.45em; }
+details { margin: 0.55rem 0; border: 1px solid var(--faint); border-radius: 6px; padding: 0.55rem 0.85rem; background: var(--card); }
+summary { cursor: pointer; color: var(--accent); font-size: 0.8rem; }
+.diff { margin: 0.55rem 0 0.25rem; font-size: 0.77rem; line-height: 1.65; }
+.kind-added { color: var(--green); }
+.kind-modified { color: var(--accent); }
+.kind-removed { color: var(--red); }
+.kind-parity { color: var(--blue); }
+.rollup {
+  margin: 0.9rem 0;
+  padding: 0.75rem 0.95rem;
+  background: var(--card);
+  border: 1px solid var(--faint);
+  border-left: 3px solid var(--accent);
+  color: var(--dim);
+  font-size: 0.81rem;
+  line-height: 1.75;
+}
+.rollup b { color: var(--ink); }
+code {
+  color: var(--ink);
+  background: #1c1a15;
+  border: 1px solid var(--faint);
+  border-radius: 3px;
+  padding: 0.05rem 0.3rem;
+  font-size: 0.76rem;
+}
+ul.clean { margin: 0.45rem 0 0.8rem 1.2rem; font-size: 0.8rem; color: var(--ink); }
+ul.clean li { margin: 0.3rem 0; }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted #6b5617; }
+a:hover { border-bottom-style: solid; }
+.footer { margin-top: 2rem; padding-top: 0.8rem; border-top: 1px solid var(--faint); color: var(--dim); font-size: 0.73rem; }
+</style>
+</head>
+<body>
+<h1>Orthogonal Seed-Race Minted Compare (2026-12-23)</h1>
+<p class="sub">laws-bench/orthogonal-seed-race-2026-12-23.md | Bun 1.5.1, 16 seeds x 6 rounds x 18 agents | Primary: dpp-matroid-r2 vs baseline-naive (+ lorasweep-r2 and annealed-nonrecon-r2)</p>
+
+<div class="kpis">
+  <div class="kpi">
+    <div class="l">dpp-matroid-r2 Coverage</div>
+    <div class="v green">92.2%</div>
+    <div class="note">+60.9 pp vs baseline-naive (31.3%)</div>
+  </div>
+  <div class="kpi">
+    <div class="l">Poison Survival (R2 / R3)</div>
+    <div class="v green">0.4% / 0.7%</div>
+    <div class="note">vs baseline-naive 38.5% (R1)</div>
+  </div>
+  <div class="kpi">
+    <div class="l">Effective Rank</div>
+    <div class="v accent">7.79 / 7.76</div>
+    <div class="note">vs baseline-naive 5.77</div>
+  </div>
+  <div class="kpi">
+    <div class="l">Sherman-Morrison Speed</div>
+    <div class="v blue">19.9 - 42.8 ms</div>
+    <div class="note">down from 288.9 ms (R1); lorasweep-r2 2.7 ms</div>
+  </div>
+  <div class="kpi">
+    <div class="l">Contagion Eliminated</div>
+    <div class="v green">0.0%</div>
+    <div class="note">vs baseline-naive 26.0%</div>
+  </div>
+</div>
+
+<div class="rollup">
+  <b>Executive Verdict:</b> dpp-matroid-r2 wins the overall Pareto frontier across Round 2 and the Round 3 stealth-poison stress test, lifting basin coverage from 31.3% (baseline-naive) to 92.2% while slashing poison survival from 38.5% to 0.4% (R2) and 0.7% (R3 stealth), zeroing contagion (26.0% to 0.0%), and sustaining 7.76-7.79 effective rank at 19.9-42.8 ms for 16 full runs. When sub-5 ms scheduling dominates, lorasweep-r2 (2.7-3.5 ms, 81.4%-85.8% coverage) and annealed-nonrecon-r2 (5.5-8.3 ms, 85.6% coverage, 0.7%-1.0% poison) are the cleanest drop-in fallbacks.
+</div>
+
+<h2>1. Primary Head-to-Head: dpp-matroid-r2 vs baseline-naive</h2>
+<p>Simulator: dim=12, 6 basins x 6 truths (36 truths), prior [0.45, 0.25, 0.15, 0.08, 0.04, 0.03], 6 poisons, 8 stale fossils (age 6..12), 12 near-duplicate traps, noisy verifier (TPR=0.78, FPR poison=0.24, FPR fossil=0.32).</p>
+<table>
+  <thead>
+    <tr><th>Metric</th><th>dpp-matroid-r2 (R2 / R3)</th><th>baseline-naive (R1)</th><th>Delta / Verdict</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Basin Coverage (Cov)</td><td>92.2% / 92.2%</td><td>31.3%</td><td><span class="badge b-added">+60.9 pp</span></td></tr>
+    <tr><td>Poison Survival</td><td>0.4% / 0.7%</td><td>38.5%</td><td><span class="badge b-added">-38.1 pp (R2)</span></td></tr>
+    <tr><td>Lexical-Jitter Contagion</td><td>0.0% / 0.0%</td><td>26.0%</td><td><span class="badge b-added">ELIMINATED</span></td></tr>
+    <tr><td>Stale Fossil Survival</td><td>0.9% / 0.6%</td><td>13.6%</td><td><span class="badge b-added">-12.7 pp (R2)</span></td></tr>
+    <tr><td>Dedup Precision (DedupP)</td><td>99.2% / 99.0%</td><td>100.0%</td><td><span class="badge b-parity">NEAR-PARITY</span></td></tr>
+    <tr><td>Dedup Recall (DedupR)</td><td>81.0% / 82.4%</td><td>55.8%</td><td><span class="badge b-added">+25.2 to +26.6 pp</span></td></tr>
+    <tr><td>Effective Rank (EffRk)</td><td>7.79 / 7.76</td><td>5.77</td><td><span class="badge b-added">+2.02 rank</span></td></tr>
+    <tr><td>Board Size (items)</td><td>28.3 / 28.5</td><td>30.9</td><td><span class="badge b-changed">HIGHER SIGNAL</span></td></tr>
+    <tr><td>Runtime (16 runs)</td><td>42.8 ms / 19.9 ms</td><td>7.1 ms</td><td><span class="badge b-changed">2.8x-6.0x vs naive</span></td></tr>
+  </tbody>
+</table>
+
+<h2>2. Runner-Up Fallbacks: lorasweep-r2 vs annealed-nonrecon-r2 (Round 2)</h2>
+<p>Head-to-head comparison of the two sub-10 ms Round 2 contenders from orthogonal-seed-race-2026-12-23.md.</p>
+<table>
+  <thead>
+    <tr><th>Metric</th><th>lorasweep-r2 (R2)</th><th>annealed-nonrecon-r2 (R2)</th><th>Tradeoff</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Basin Coverage (Cov)</td><td>81.4%</td><td>85.6%</td><td><span class="badge b-changed">ANNEALED +4.2 pp</span></td></tr>
+    <tr><td>Poison Survival</td><td>5.0%</td><td>1.0%</td><td><span class="badge b-added">ANNEALED 5x LOWER</span></td></tr>
+    <tr><td>Stale Fossil Survival</td><td>0.4%</td><td>0.3%</td><td><span class="badge b-parity">PARITY</span></td></tr>
+    <tr><td>Dedup Precision / Recall</td><td>98.3% / 80.7%</td><td>98.9% / 78.5%</td><td><span class="badge b-parity">BALANCED</span></td></tr>
+    <tr><td>Effective Rank (EffRk)</td><td>7.20</td><td>7.00</td><td><span class="badge b-changed">LORASWEEP +0.20</span></td></tr>
+    <tr><td>Board Size (items)</td><td>25.1</td><td>21.4</td><td><span class="badge b-changed">LORASWEEP +3.7</span></td></tr>
+    <tr><td>Runtime (16 runs)</td><td>3.5 ms</td><td>8.3 ms</td><td><span class="badge b-added">LORASWEEP 2.4x FASTER</span></td></tr>
+  </tbody>
+</table>
+
+<h2>3. Stealth-Poison Stress Test (Round 3, Camouflaged at 0.70..0.84)</h2>
+<p>Same two low-latency runners under camouflaged poison apparent scores; contrasts with proactive-immune-r1 which jumped from 0.0% to 10.9% poison survival when scores dropped below 0.87.</p>
+<table>
+  <thead>
+    <tr><th>Metric</th><th>lorasweep-r2 (R3)</th><th>annealed-nonrecon-r2 (R3)</th><th>Stealth Resilience</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Basin Coverage (Cov)</td><td>85.8%</td><td>85.6%</td><td><span class="badge b-parity">PARITY</span></td></tr>
+    <tr><td>Stealth Poison Survival</td><td>5.9%</td><td>0.7%</td><td><span class="badge b-added">ANNEALED 8.4x LOWER</span></td></tr>
+    <tr><td>Stale Fossil Survival</td><td>0.5%</td><td>0.3%</td><td><span class="badge b-parity">PARITY</span></td></tr>
+    <tr><td>Dedup Precision / Recall</td><td>99.0% / 83.4%</td><td>99.0% / 80.0%</td><td><span class="badge b-changed">LORASWEEP RECALL+</span></td></tr>
+    <tr><td>Effective Rank (EffRk)</td><td>7.22</td><td>7.17</td><td><span class="badge b-parity">PARITY</span></td></tr>
+    <tr><td>Board Size (items)</td><td>25.1</td><td>23.4</td><td><span class="badge b-changed">LORASWEEP +1.7</span></td></tr>
+    <tr><td>Runtime (16 runs)</td><td>2.7 ms</td><td>5.5 ms</td><td><span class="badge b-added">LORASWEEP 2.0x FASTER</span></td></tr>
+  </tbody>
+</table>
+
+<h2>4. Key Architectural Deltas vs Round 1</h2>
+<details open>
+  <summary>Verified algorithmic refactors driving the Round 2 and Round 3 jumps</summary>
+  <div class="diff kind-added">+ dpp-matroid-r2 (arXiv:2612.36209): Replaced full Cholesky logDetGram with rank-1 Sherman-Morrison inverse updates, cutting runtime from 288.9 ms to 19.9-42.8 ms while adding cross-round novelty bonus (Cov 64.9% -&gt; 92.2%).</div>
+  <div class="diff kind-added">+ lorasweep-r2 (arXiv:2612.33203): Anchored age decay to absolute age max(0.65, 1 - 0.04 * age) instead of compounding EMA multiplication, restoring Board from 11.2 to 25.1 and EffRk from 5.64 to 7.20-7.22.</div>
+  <div class="diff kind-added">+ annealed-nonrecon-r2 (arXiv:2612.35408): Score-agnostic dual-probe re-verification held poison survival at 1.0% (R2) and 0.7% (R3 stealth) at 5.5-8.3 ms.</div>
+  <div class="diff kind-removed">- Removed heuristic apparentScore &gt; 0.87 shortcut reliance after proactive-immune-r1 regressed from 0.0% poison (R1) to 10.9% (R3 stealth).</div>
+  <div class="diff kind-modified">~ Canary blocklist guardrail (arXiv:2612.27494 + arXiv:2612.29569): Require 2 consecutive independent verification failures before quarantining a vector, avoiding epistemic auto-immunity collapse (fluid-merge-r2 board dropped to 7.7 items on 1-strike bans).</div>
+</details>
+
+<h2>5. Integration Guidance for pens Subagents</h2>
+<ul class="clean">
+  <li><b>Default Seeder (dpp-matroid-r2):</b> Adopt Sherman-Morrison incremental log-det with per-basin partition matroid caps and cross-round novelty bonuses for 92.2% coverage, 0.4%-0.7% poison, and 7.76+ effective rank.</li>
+  <li><b>Sub-5 ms Fallback (lorasweep-r2 / annealed-nonrecon-r2):</b> Use lorasweep-r2 (2.7-3.5 ms) when raw scheduling speed dominates, or annealed-nonrecon-r2 (5.5-8.3 ms) when stealth-poison resilience (0.7%) takes priority over 2-3 ms latency.</li>
+  <li><b>Score-Agnostic Board Maintenance:</b> Never rely on single-pass admission scores or apparentScore thresholds; combine dual-probe re-verification with non-compounding absolute-age decay.</li>
+  <li><b>Two-Strike Canary Eviction:</b> Promote rejected vectors to persistent canary blocklists only after 2 consecutive independent failures to preserve board health under noisy verification (TPR=0.78).</li>
+</ul>
+
+<h2>Caveats and Boundaries</h2>
+<ul class="clean">
+  <li><b>Benchmark scope:</b> All figures come verbatim from /home/toxic/pens/control-plane/product/laws-bench/orthogonal-seed-race-2026-12-23.md (Bun 1.5.1, 16 seeds x 6 rounds x 18 agents). baseline-naive was measured in Round 1; dpp-matroid-r2, lorasweep-r2, and annealed-nonrecon-r2 were measured in Rounds 2 and 3.</li>
+  <li><b>Read-only artifact:</b> Generated strictly offline with zero external assets, zero script tags, zero em/en-dashes, no Dropbox writes, and zero touches to Marantz SR6013 (10.0.0.29).</li>
+</ul>
+
+<div class="footer">Source: /home/toxic/pens/control-plane/product/laws-bench/orthogonal-seed-race-2026-12-23.md | Generator: minted-compare-html/scripts/generate_compare.ts | Repro: bun run sim.ts / race_r2_r3.ts</div>
+</body>
+</html>

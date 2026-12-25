@@ -1,8 +1,46 @@
 {
   "default": "#5ad1c4",
-  "viewBox": "0 0 32 32",
-  "points": "16,2 30,16 16,30 2,16",
+  "defaultVariant": "double-lighter",
+  "viewBox": "0 0 24 24",
   "background": "#0b0e14",
+  "variants": {
+    "double-lighter": {
+      "number": 3,
+      "label": "Double-Diamond (2 Lighter Shades)",
+      "viewBox": "0 0 24 24",
+      "outerPath": "M12 2L2 12l10 10 10-10L12 2z",
+      "outerStrokeWidth": 2,
+      "outerTint": 0.16,
+      "innerPath": "M12 7l-5 5 5 5 5-5-5-5z",
+      "innerStrokeWidth": 1,
+      "innerOpacity": 0.45,
+      "innerTint": 0.42
+    },
+    "agent-hexagon": {
+      "number": 4,
+      "label": "Agent Hexagon",
+      "viewBox": "0 0 24 24",
+      "outerPath": "M12 2L20.66 7v10L12 22 3.34 17V7L12 2z",
+      "outerStrokeWidth": 2,
+      "outerStrokeLinejoin": "round",
+      "innerPath": "M12 6.5l5.2 3v6L12 18.5l-5.2-3v-6L12 6.5z",
+      "innerOpacity": 0.28
+    },
+    "product-cube": {
+      "number": 3,
+      "label": "Isometric Cube",
+      "viewBox": "0 0 24 24",
+      "outerPath": "M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z",
+      "outerStrokeWidth": 2,
+      "outerStrokeLinejoin": "round",
+      "outerTint": 0.16,
+      "topFacePath": "M12 2.5l8.2 4.75L12 12 3.8 7.25 12 2.5z",
+      "topFaceOpacity": 0.45,
+      "innerEdgePath": "M3.8 7.25L12 12l8.2-4.75M12 12v9.5",
+      "innerStrokeWidth": 1.4,
+      "innerTint": 0.42
+    }
+  },
   "pens": {
     "control-plane": "#5ad1c4",
     "strawberrychips": "#ff5fa2",
@@ -21,5 +59,92 @@
     "netrace": "#22d3ee",
     "agentic-moment": "#f472b6",
     "rig": "#94a3b8"
+  },
+  "shades": {
+    "control-plane": {
+      "base": "#5ad1c4",
+      "outer": "#74d8cd",
+      "inner": "#9fe4dc"
+    },
+    "strawberrychips": {
+      "base": "#ff5fa2",
+      "outer": "#ff78b0",
+      "inner": "#ffa2c9"
+    },
+    "flux": {
+      "base": "#f5a623",
+      "outer": "#f6b446",
+      "inner": "#f9cb7f"
+    },
+    "geode": {
+      "base": "#a78bfa",
+      "outer": "#b59dfa",
+      "inner": "#cbbbfc"
+    },
+    "dedicated": {
+      "base": "#c084fc",
+      "outer": "#ca97fc",
+      "inner": "#dab7fd"
+    },
+    "kelpie": {
+      "base": "#38bdf8",
+      "outer": "#57c7f9",
+      "inner": "#8bd8fa"
+    },
+    "hermes": {
+      "base": "#fbbf24",
+      "outer": "#fbc947",
+      "inner": "#fcd97f"
+    },
+    "olympus": {
+      "base": "#e2e8f0",
+      "outer": "#e6ebf2",
+      "inner": "#eef1f6"
+    },
+    "forge": {
+      "base": "#fb7185",
+      "outer": "#fb8798",
+      "inner": "#fcacb8"
+    },
+    "mosaic": {
+      "base": "#818cf8",
+      "outer": "#959ef9",
+      "inner": "#b5bcfa"
+    },
+    "barn": {
+      "base": "#a3e635",
+      "outer": "#b1ea55",
+      "inner": "#c9f089"
+    },
+    "fathom": {
+      "base": "#2dd4bf",
+      "outer": "#4edac9",
+      "inner": "#85e6d9"
+    },
+    "llama": {
+      "base": "#fb923c",
+      "outer": "#fba35b",
+      "inner": "#fcbf8d"
+    },
+    "army": {
+      "base": "#4ade80",
+      "outer": "#66e394",
+      "inner": "#96ebb5"
+    },
+    "netrace": {
+      "base": "#22d3ee",
+      "outer": "#45daf0",
+      "inner": "#7ee5f5"
+    },
+    "agentic-moment": {
+      "base": "#f472b6",
+      "outer": "#f588c1",
+      "inner": "#f8add4"
+    },
+    "rig": {
+      "base": "#94a3b8",
+      "outer": "#a5b1c3",
+      "inner": "#c0c9d5"
+    }
   }
 }
